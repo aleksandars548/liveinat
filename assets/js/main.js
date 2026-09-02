@@ -3,7 +3,7 @@
   var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function pathPrefix() {
-    return (window.location.pathname.indexOf("/articles/") !== -1 || window.location.pathname.indexOf("/cities/") !== -1) ? "../" : "";
+    return (window.location.pathname.indexOf("/articles/") !== -1 || window.location.pathname.indexOf("/cities/") !== -1 || window.location.pathname.indexOf("/comparisons/") !== -1) ? "../" : "";
   }
 
   function localPath(url) {
@@ -72,10 +72,12 @@
     var prefix = pathPrefix();
     var navItems = [
       ["start-here.html", "Move to Austria"],
-      ["articles/jobs-in-austria-foreigners.html", "Work"],
-      ["articles/cost-of-living-austria.html", "Money"],
+      ["articles/jobs-in-austria-foreigners.html", "Work & Taxes"],
+      ["comparisons/bank-accounts-austria.html", "Money"],
       ["articles/apartment-vienna.html", "Housing"],
-      ["blog.html?category=Life%20in%20Austria", "Life in Austria"]
+      ["living-in-austria.html", "Life in Austria"],
+      ["cities/vienna.html", "Cities"],
+      ["tools.html", "Tools"]
     ];
     var page = currentPage();
     host.innerHTML =
@@ -109,7 +111,7 @@
       '<div class="footer-col"><h2>Popular guides</h2><ul>' +
       '<li><a href="' + prefix + 'articles/meldezettel-austria.html">Meldezettel</a></li>' +
       '<li><a href="' + prefix + 'articles/health-insurance-austria.html">Health insurance</a></li>' +
-      '<li><a href="' + prefix + 'articles/bank-account-austria-foreigners.html">Bank accounts</a></li>' +
+      '<li><a href="' + prefix + 'comparisons/bank-accounts-austria.html">Bank accounts</a></li>' +
       '<li><a href="' + prefix + 'articles/taxes-austria-newcomers.html">Taxes in Austria</a></li>' +
       '<li><a href="' + prefix + 'articles/residence-permits-austria.html">Residence permits</a></li></ul></div>' +
       '<div class="footer-col"><h2>About</h2><ul>' +
@@ -515,6 +517,68 @@
     });
   }
 
+
+  function setupPrivacyConsent() {
+    var key = "lia_analytics_consent";
+    var choice = safeGetItem(key);
+    function loadAnalytics() {
+      if (window.__liaAnalyticsLoaded) return;
+      window.__liaAnalyticsLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-CCPTVZJSXR', { anonymize_ip: true });
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-CCPTVZJSXR';
+      document.head.appendChild(script);
+    }
+    if (choice === 'accepted') { loadAnalytics(); return; }
+    if (choice === 'rejected') return;
+    var banner = document.createElement('div');
+    banner.className = 'consent-banner';
+    banner.setAttribute('role','dialog');
+    banner.setAttribute('aria-label','Analytics privacy choice');
+    banner.innerHTML = '<div><strong>Your privacy, your choice</strong><p>LiveInAustria uses optional Google Analytics to understand which guides are useful. Analytics will not load unless you accept.</p></div><div class="consent-actions"><button class="button secondary" type="button" data-consent="reject">Reject analytics</button><button class="button" type="button" data-consent="accept">Accept analytics</button><a href="' + pathPrefix() + 'privacy-policy.html">Privacy</a></div>';
+    document.body.appendChild(banner);
+    banner.addEventListener('click', function(event){
+      var action = event.target.getAttribute('data-consent');
+      if (!action) return;
+      safeSetItem(key, action === 'accept' ? 'accepted' : 'rejected');
+      banner.remove();
+      if (action === 'accept') loadAnalytics();
+    });
+  }
+
+  function setupPersonaBuilder() {
+    var host = document.querySelector('[data-persona-builder]');
+    if (!host) return;
+    var citizenship = host.querySelector('[name="citizenship"]');
+    var purpose = host.querySelector('[name="purpose"]');
+    var result = host.querySelector('[data-persona-result]');
+    function render(){
+      var residence = citizenship.value === 'eu'
+        ? '<strong>Your residence reminder:</strong> If you are an EU/EEA/Swiss citizen staying longer than 3 months, check whether you need an <a href="articles/residence-permits-austria.html">Anmeldebescheinigung</a> within 4 months of entering Austria.'
+        : '<strong>Your residence reminder:</strong> Your right to live/work in Austria depends on your specific non-EU residence route. Start with the <a href="articles/residence-permits-austria.html">residence permit guide</a> and official migration information.';
+      var purposeText = {work:'For work, also prepare employment and payroll documents.',study:'For study, keep admission/enrolment and insurance documents ready.',family:'For family moves, civil-status documents may become important.', 'self-employed':'For self-employment, verify residence, tax and social-insurance obligations before relying on a checklist.'}[purpose.value];
+      result.innerHTML = residence + '<span>' + purposeText + '</span>';
+      safeSetItem('lia_persona_citizenship', citizenship.value);
+      safeSetItem('lia_persona_purpose', purpose.value);
+    }
+    citizenship.value = safeGetItem('lia_persona_citizenship') || citizenship.value;
+    purpose.value = safeGetItem('lia_persona_purpose') || purpose.value;
+    citizenship.addEventListener('change',render); purpose.addEventListener('change',render); render();
+  }
+
+  function setupSiteSearch() {
+    document.querySelectorAll('[data-site-search]').forEach(function(form){
+      form.addEventListener('submit', function(event){
+        var input = form.querySelector('input[name="search"]');
+        if (!input || !input.value.trim()) { event.preventDefault(); input && input.focus(); }
+      });
+    });
+  }
+
   if (prefersReducedMotion) {
     root.style.scrollBehavior = "auto";
   }
@@ -529,4 +593,7 @@
   setupMovingChecklist();
   setupBackToTop();
   setupToc();
+  setupPersonaBuilder();
+  setupSiteSearch();
+  setupPrivacyConsent();
 })();

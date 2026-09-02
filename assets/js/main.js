@@ -3,7 +3,7 @@
   var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function pathPrefix() {
-    return window.location.pathname.indexOf("/articles/") !== -1 ? "../" : "";
+    return (window.location.pathname.indexOf("/articles/") !== -1 || window.location.pathname.indexOf("/cities/") !== -1) ? "../" : "";
   }
 
   function localPath(url) {
@@ -71,30 +71,27 @@
     if (!host) return;
     var prefix = pathPrefix();
     var navItems = [
-      ["start-here.html", "Start Here"],
-      ["austria-moving-checklist.html", "Checklist"],
-      ["tools.html", "Tools"],
-      ["blog.html?category=Moving", "Moving"],
-      ["blog.html?category=Documents", "Documents"],
-      ["blog.html?category=Housing", "Housing"],
-      ["blog.html?category=Work", "Work"],
-      ["blog.html?category=Money", "Money"],
-      ["blog.html?category=Health", "Health"],
-      ["blog.html?category=German%20Courses", "German Courses"],
-      ["blog.html", "Blog"]
+      ["start-here.html", "Move to Austria"],
+      ["articles/jobs-in-austria-foreigners.html", "Work"],
+      ["articles/cost-of-living-austria.html", "Money"],
+      ["articles/apartment-vienna.html", "Housing"],
+      ["blog.html?category=Life%20in%20Austria", "Life in Austria"]
     ];
     var page = currentPage();
     host.innerHTML =
       '<header class="site-header">' +
       '<div class="container nav-wrap">' +
-      '<a class="brand" href="' + prefix + 'index.html" aria-label="Live in Austria home"><span class="brand-mark" aria-hidden="true">AT</span><span>Live in Austria</span></a>' +
+      '<a class="brand" href="' + prefix + 'index.html" aria-label="LiveInAustria home">' +
+      '<span class="brand-mark" aria-hidden="true"><img src="' + prefix + 'assets/img/logo-mark.svg" alt="" width="38" height="38"></span>' +
+      '<span class="brand-copy"><strong>LiveInAustria.com</strong><small>Everything you need to live in Austria</small></span></a>' +
       '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span aria-hidden="true"></span></button>' +
       '<nav class="site-nav" id="site-nav" aria-label="Main navigation"><ul>' +
       navItems.map(function (item) {
         var href = prefix + item[0];
-        var active = page === item[0].split("?")[0] ? ' aria-current="page"' : "";
+        var active = page === item[0].split("?")[0].split("/").pop() ? ' aria-current="page"' : "";
         return '<li><a href="' + href + '"' + active + '>' + item[1] + '</a></li>';
       }).join("") +
+      '<li><a class="nav-search" href="' + prefix + 'blog.html#blog-search" aria-label="Search LiveInAustria guides"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg><span>Search</span></a></li>' +
       '</ul></nav></div></header>';
   }
 
@@ -103,18 +100,27 @@
     if (!host) return;
     var prefix = pathPrefix();
     host.innerHTML =
-      '<footer class="site-footer"><div class="container footer-grid">' +
-      '<div><a class="brand" href="' + prefix + 'index.html"><span class="brand-mark" aria-hidden="true">AT</span><span>Live in Austria</span></a>' +
-      '<p class="footer-summary">Austria made simple for newcomers. Practical English-language guides for moving, working and settling in Austria.</p>' +
-      '<p><small>Information is general and may change. Always verify legal, tax, visa and government topics with official Austrian sources.</small></p></div>' +
-      '<ul class="footer-links">' +
-      '<li><a href="' + prefix + 'about.html">About</a></li>' +
+      '<footer class="site-footer"><div class="container">' +
+      '<div class="footer-main">' +
+      '<div class="footer-col footer-brand-col"><a class="brand" href="' + prefix + 'index.html">' +
+      '<span class="brand-mark" aria-hidden="true"><img src="' + prefix + 'assets/img/logo-mark.svg" alt="" width="38" height="38"></span>' +
+      '<span class="brand-copy"><strong>LiveInAustria.com</strong><small>Everything you need to live in Austria</small></span></a>' +
+      '<p class="footer-summary">Practical, independent English-language guides for moving, working and building everyday life in Austria.</p></div>' +
+      '<div class="footer-col"><h2>Popular guides</h2><ul>' +
+      '<li><a href="' + prefix + 'articles/meldezettel-austria.html">Meldezettel</a></li>' +
+      '<li><a href="' + prefix + 'articles/health-insurance-austria.html">Health insurance</a></li>' +
+      '<li><a href="' + prefix + 'articles/bank-account-austria-foreigners.html">Bank accounts</a></li>' +
+      '<li><a href="' + prefix + 'articles/taxes-austria-newcomers.html">Taxes in Austria</a></li>' +
+      '<li><a href="' + prefix + 'articles/residence-permits-austria.html">Residence permits</a></li></ul></div>' +
+      '<div class="footer-col"><h2>About</h2><ul>' +
+      '<li><a href="' + prefix + 'about.html">About us</a></li>' +
+      '<li><a href="' + prefix + 'editorial-policy.html">Editorial policy</a></li>' +
       '<li><a href="' + prefix + 'contact.html">Contact</a></li>' +
-      '<li><a href="' + prefix + 'privacy-policy.html">Privacy Policy</a></li>' +
-      '<li><a href="' + prefix + 'affiliate-disclosure.html">Affiliate Disclosure</a></li>' +
-      '<li><a href="' + prefix + 'disclaimer.html">Disclaimer</a></li>' +
-      '<li><a href="' + prefix + 'editorial-policy.html">Editorial Policy</a></li>' +
-      '</ul></div></footer>';
+      '<li><a href="' + prefix + 'affiliate-disclosure.html">How we may make money</a></li></ul></div>' +
+      '<div class="footer-col footer-cta-col"><div class="footer-cta"><strong>New to Austria?</strong><p>Use the step-by-step moving checklist and keep your setup in one place.</p><a href="' + prefix + 'austria-moving-checklist.html">Open free checklist →</a></div></div>' +
+      '</div>' +
+      '<div class="footer-bottom"><span>© 2026 LiveInAustria.com</span><span>Independent guide — not a government website.</span><span><a href="' + prefix + 'privacy-policy.html">Privacy</a> · <a href="' + prefix + 'disclaimer.html">Disclaimer</a></span></div>' +
+      '</div></footer>';
   }
 
   function setupNav() {

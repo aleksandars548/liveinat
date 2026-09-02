@@ -102,9 +102,46 @@ window.LIA_ARTICLES = [
     slug: "best-apps-websites-austria",
     title: "Best Apps and Websites for Living in Austria",
     description: "Useful tools for transport, housing, translation, government information, banking, weather and everyday life.",
-    category: "Life in Vienna",
+    category: "Life in Austria",
     readingTime: "6 min read",
     updated: "2026-05-06",
     url: "/articles/best-apps-websites-austria.html"
+  }
+  ,
+  {
+    slug: "sim-card-internet-austria",
+    title: "SIM Cards and Internet in Austria",
+    description: "A newcomer-friendly guide to SIM cards, eSIMs, mobile plans and home internet in Austria, including contracts, coverage and setup.",
+    category: "Life in Austria",
+    readingTime: "9 min read",
+    updated: "2026-09-02",
+    url: "/articles/sim-card-internet-austria.html"
+  },
+  {
+    slug: "taxes-austria-newcomers",
+    title: "Taxes in Austria for Newcomers: The Basics",
+    description: "A plain-English introduction to payroll tax, employee tax assessment, FinanzOnline and when professional advice may help.",
+    category: "Money",
+    readingTime: "10 min read",
+    updated: "2026-09-02",
+    url: "/articles/taxes-austria-newcomers.html"
+  },
+  {
+    slug: "residence-permits-austria",
+    title: "Residence Permits in Austria: EU and Non-EU Basics",
+    description: "Separate address registration from immigration permission and understand the basic EU/EEA and non-EU residence paths.",
+    category: "Documents",
+    readingTime: "11 min read",
+    updated: "2026-09-02",
+    url: "/articles/residence-permits-austria.html"
+  },
+  {
+    slug: "electricity-utilities-austria",
+    title: "Electricity and Utilities in Austria: Moving-In Guide",
+    description: "A practical guide to electricity and household utilities, including handover records, contracts and comparison basics.",
+    category: "Money",
+    readingTime: "8 min read",
+    updated: "2026-09-02",
+    url: "/articles/electricity-utilities-austria.html"
   }
 ];

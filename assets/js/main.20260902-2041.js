@@ -74,7 +74,7 @@
       ["start-here.html", "Move to Austria"],
       ["articles/jobs-in-austria-foreigners.html", "Work & Taxes"],
       ["comparisons/bank-accounts-austria.html", "Money"],
-      ["articles/apartment-vienna.html", "Housing"],
+      ["articles/renting-in-austria.html", "Housing"],
       ["living-in-austria.html", "Life in Austria"],
       ["cities/vienna.html", "Cities"],
       ["tools.html", "Tools"]
@@ -113,7 +113,8 @@
       '<li><a href="' + prefix + 'articles/health-insurance-austria.html">Health insurance</a></li>' +
       '<li><a href="' + prefix + 'comparisons/bank-accounts-austria.html">Bank accounts</a></li>' +
       '<li><a href="' + prefix + 'articles/taxes-austria-newcomers.html">Taxes in Austria</a></li>' +
-      '<li><a href="' + prefix + 'articles/residence-permits-austria.html">Residence permits</a></li></ul></div>' +
+      '<li><a href="' + prefix + 'articles/residence-permits-austria.html">Residence permits</a></li>' +
+      '<li><a href="' + prefix + 'articles/anmeldebescheinigung-austria.html">Anmeldebescheinigung</a></li></ul></div>' +
       '<div class="footer-col"><h2>About</h2><ul>' +
       '<li><a href="' + prefix + 'about.html">About us</a></li>' +
       '<li><a href="' + prefix + 'editorial-policy.html">Editorial policy</a></li>' +

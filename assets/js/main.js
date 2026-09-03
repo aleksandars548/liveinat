@@ -74,7 +74,7 @@
       ["start-here.html", "Move to Austria"],
       ["articles/jobs-in-austria-foreigners.html", "Work & Taxes"],
       ["comparisons/bank-accounts-austria.html", "Money"],
-      ["articles/apartment-vienna.html", "Housing"],
+      ["articles/renting-in-austria.html", "Housing"],
       ["living-in-austria.html", "Life in Austria"],
       ["cities/vienna.html", "Cities"],
       ["tools.html", "Tools"]
@@ -93,7 +93,7 @@
         var active = page === item[0].split("?")[0].split("/").pop() ? ' aria-current="page"' : "";
         return '<li><a href="' + href + '"' + active + '>' + item[1] + '</a></li>';
       }).join("") +
-      '<li><a class="nav-search" href="' + prefix + 'blog.html#blog-search" aria-label="Search LiveInAustria guides"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg><span>Search</span></a></li>' +
+      '<li><a class="nav-search" href="' + prefix + 'blog.html#blog-search" aria-label="Search LiveInAustria guides"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none"></circle><path d="m16.5 16.5 4 4" fill="none"></path></svg><span>Search</span></a></li>' +
       '</ul></nav></div></header>';
   }
 
@@ -113,7 +113,8 @@
       '<li><a href="' + prefix + 'articles/health-insurance-austria.html">Health insurance</a></li>' +
       '<li><a href="' + prefix + 'comparisons/bank-accounts-austria.html">Bank accounts</a></li>' +
       '<li><a href="' + prefix + 'articles/taxes-austria-newcomers.html">Taxes in Austria</a></li>' +
-      '<li><a href="' + prefix + 'articles/residence-permits-austria.html">Residence permits</a></li></ul></div>' +
+      '<li><a href="' + prefix + 'articles/residence-permits-austria.html">Residence permits</a></li>' +
+      '<li><a href="' + prefix + 'articles/anmeldebescheinigung-austria.html">Anmeldebescheinigung</a></li></ul></div>' +
       '<div class="footer-col"><h2>About</h2><ul>' +
       '<li><a href="' + prefix + 'about.html">About us</a></li>' +
       '<li><a href="' + prefix + 'editorial-policy.html">Editorial policy</a></li>' +

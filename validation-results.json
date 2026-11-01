@@ -1,0 +1,19 @@
+{
+  "article_content_checks": 26,
+  "article_template_checks": 26,
+  "preserved_page_urls": 48,
+  "preserved_seo_pages": 48,
+  "new_broken_internal_links": 0,
+  "preexisting_broken_internal_links": [],
+  "browser_layout_checks": {
+    "pages": 48,
+    "widths": [
+      320,
+      390,
+      768,
+      1280
+    ],
+    "tested": 192,
+    "failures": []
+  }
+}

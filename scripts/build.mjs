@@ -74,7 +74,8 @@ const staticBlogCards = renderStaticBlogCards();
 
 for (const p of walkHtml(root)) {
   let raw = fs.readFileSync(p, 'utf8');
-  const prefix = path.dirname(p) === root ? '.' : '..';
+  const is404 = path.basename(p) === '404.html' && path.dirname(p) === root;
+  const prefix = is404 ? '' : (path.dirname(p) === root ? '.' : '..');
   raw = raw.replace(/<noscript><style>\.gov-nav[\s\S]*?<\/noscript>\s*/g, '');
   raw = raw.replace(
     /<div data-include="header"><\/div>|<header class="gov-header">[\s\S]*?<\/header>/,

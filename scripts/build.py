@@ -15,7 +15,7 @@ for path in sorted((root/'content/articles').glob('*.json')):
 # Other existing pages retain their main content and SEO.
 for path in root.rglob('*.html'):
     if any(part in ('templates','articles','dist') for part in path.relative_to(root).parts):continue
-    raw=path.read_text(encoding='utf-8');raw=re.sub(r'<noscript><style>\.gov-nav.*?</noscript>\s*','',raw,flags=re.S);prefix='.' if path.parent==root else '..'
+    raw=path.read_text(encoding='utf-8');raw=re.sub(r'<noscript><style>\.gov-nav.*?</noscript>\s*','',raw,flags=re.S);prefix='' if path.name=='404.html' and path.parent==root else ('.' if path.parent==root else '..')
     raw=re.sub(r'<div data-include="header"></div>|<header class="gov-header">.*?</header>',lambda _:template('header.html',prefix=prefix),raw,flags=re.S)
     raw=re.sub(r'<div data-include="footer"></div>|<footer class="gov-footer">.*?</footer>',lambda _:template('footer.html',prefix=prefix),raw,flags=re.S)
     raw=re.sub(r'<head>(.*?)</head>',lambda m:'<head>'+head_styles(m[1],prefix)+'</head>',raw,flags=re.S)

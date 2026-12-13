@@ -180,7 +180,7 @@
     return '<a class="card-link" href="' + url + '">' +
       '<article class="card"><div class="tag-row">' + catIconSvg(article.category) + '<span class="tag">' + escapeHtml(article.category) + '</span>' + typePill + '</div>' +
       '<h3>' + escapeHtml(article.title) + '</h3><p>' + escapeHtml(article.description) + '</p>' +
-      '<div class="meta"><span>' + escapeHtml(article.readingTime) + ' · ' + escapeHtml(article.updated) + '</span><span class="card-read-cue">Read →</span></div>' +
+      '<div class="meta"><span>' + escapeHtml(article.readingTime) + '</span><span>Updated ' + escapeHtml(article.updated) + '</span></div>' +
       '</article></a>';
   }
 

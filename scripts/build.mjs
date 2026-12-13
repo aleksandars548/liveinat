@@ -23,7 +23,7 @@ function escapeHtml(value) {
   }[ch]));
 }
 
-const ASSET_VER = '20261213v6';
+const ASSET_VER = '20261213v7';
 
 function headStyles(head, prefix) {
   const cleaned = head.replace(/<link[^>]*href="[^"]*design\.css[^"]*"[^>]*>/g, '').trimEnd();
@@ -61,7 +61,7 @@ function renderStaticBlogCards() {
     const typePill = isCompare
       ? '<span class="tag type-compare">Comparison</span>'
       : (isTool ? '<span class="tag type-tool">Interactive Tool</span>' : '');
-    return `<a class="card-link" href="${escapeHtml(href)}"><article class="card"><div class="tag-row">${catIconSvg(a.category)}<span class="tag">${escapeHtml(a.category)}</span>${typePill}</div><h3>${escapeHtml(a.title)}</h3><p>${escapeHtml(a.description)}</p><div class="meta"><span>${escapeHtml(a.readingTime)} · ${escapeHtml(a.updated)}</span><span class="card-read-cue">Read →</span></div></article></a>`;
+    return `<a class="card-link" href="${escapeHtml(href)}"><article class="card"><div class="tag-row">${catIconSvg(a.category)}<span class="tag">${escapeHtml(a.category)}</span>${typePill}</div><h3>${escapeHtml(a.title)}</h3><p>${escapeHtml(a.description)}</p><div class="meta"><span>${escapeHtml(a.readingTime)}</span><span>Updated ${escapeHtml(a.updated)}</span></div></article></a>`;
   }).join('\n');
 }
 

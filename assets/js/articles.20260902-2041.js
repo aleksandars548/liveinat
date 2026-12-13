@@ -340,5 +340,50 @@ window.LIA_ARTICLES = [
     readingTime: "6 min read",
     updated: "2026-12-13",
     url: "/articles/permanent-residence-citizenship-austria.html"
+  },
+  {
+    slug: "cost-of-living-vienna",
+    title: "Cost of Living in Vienna: Monthly Budgets & Everyday Prices",
+    description: "Realistic Vienna budgets for students, singles, couples and families — rent, utilities, Wiener Linien €461 pass and salaries.",
+    category: "Money",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/articles/cost-of-living-vienna.html"
+  },
+  {
+    slug: "ma35-vienna-residence-permit",
+    title: "MA 35 Vienna Guide: Appointments, Renewals & Processing",
+    description: "3-month renewal window, online booking, legal stay while waiting, travel stickers and document checklists for Vienna MA 35.",
+    category: "Documents",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/articles/ma35-vienna-residence-permit.html"
+  },
+  {
+    slug: "austrian-pension-system-expats",
+    title: "Austrian Pension System for Expats: PVA, Vesting & Treaties",
+    description: "22.8% pension contributions, 180-month (15-year) vesting rule, PVA Pensionskonto via ID Austria and EU/US/UK social treaties.",
+    category: "Money",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/articles/austrian-pension-system-expats.html"
+  },
+  {
+    slug: "bringing-a-car-to-austria",
+    title: "Bringing a Car to Austria: NoVA Tax, Plates & Pickerl",
+    description: "1-month foreign-plate deadline, COC database entry, NoVA CO2 tax, § 57a Pickerl inspection and digital-only 2027 Vignette.",
+    category: "Life in Austria",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/articles/bringing-a-car-to-austria.html"
+  },
+  {
+    slug: "childcare-kindergarten-austria",
+    title: "Childcare & Kindergarten in Austria: Costs & Registration",
+    description: "Free public Kindergarten tuition in Vienna (€99.49/mo meals), compulsory age-5 year, Krippe, Tageseltern and MA 10 Kindernummer.",
+    category: "Life in Austria",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/articles/childcare-kindergarten-austria.html"
   }
 ];

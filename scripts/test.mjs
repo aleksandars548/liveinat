@@ -111,6 +111,7 @@ for (const p of pages) {
   }
 
   // Canonical & sitemap parity
+  const isNoindex = /noindex/i.test(metaMap['robots'] || '');
   let canonical = '';
   for (const m of raw.matchAll(/<link\b[^>]*>/gi)) {
     if ((getAttr(m[0], 'rel') || '').includes('canonical')) canonical = getAttr(m[0], 'href') || '';
@@ -118,8 +119,12 @@ for (const p of pages) {
   if (!canonical) errors.push(`${rel}: missing canonical`);
   else {
     canonicals.add(canonical);
-    if (rel !== '404.html' && !sitemapUrls.has(canonical)) {
-      errors.push(`${rel}: canonical not in sitemap.xml (${canonical})`);
+    if (canonical.endsWith('/index.html')) errors.push(`${rel}: canonical should use / instead of /index.html`);
+    if (rel !== '404.html' && !isNoindex && !sitemapUrls.has(canonical)) {
+      errors.push(`${rel}: indexable canonical not in sitemap.xml (${canonical})`);
+    }
+    if (isNoindex && sitemapUrls.has(canonical)) {
+      errors.push(`${rel}: noindex page should not be in sitemap.xml (${canonical})`);
     }
   }
 
@@ -151,9 +156,11 @@ for (const p of pages) {
       if (frag && !pageIds[rel].has(frag)) errors.push(`${rel}: broken same-page anchor #${frag}`);
       continue;
     }
-    const target = cleanPath.startsWith('/')
-      ? path.join(root, cleanPath.slice(1))
-      : path.resolve(path.dirname(p), decodeURIComponent(cleanPath));
+    const target = cleanPath === '/'
+      ? path.join(root, 'index.html')
+      : (cleanPath.startsWith('/')
+        ? path.join(root, cleanPath.slice(1))
+        : path.resolve(path.dirname(p), decodeURIComponent(cleanPath)));
     if (!fs.existsSync(target)) {
       errors.push(`${rel}: broken local asset/link "${href}"`);
     } else if (m[0].toLowerCase().startsWith('<a')) {
@@ -170,9 +177,11 @@ for (const p of pages) {
     if (!href || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('#')) continue;
     const cleanPath = href.split('#')[0].split('?')[0];
     if (!cleanPath) continue;
-    const target = cleanPath.startsWith('/')
-      ? path.join(root, cleanPath.slice(1))
-      : path.resolve(path.dirname(p), decodeURIComponent(cleanPath));
+    const target = cleanPath === '/'
+      ? path.join(root, 'index.html')
+      : (cleanPath.startsWith('/')
+        ? path.join(root, cleanPath.slice(1))
+        : path.resolve(path.dirname(p), decodeURIComponent(cleanPath)));
     if (fs.existsSync(target)) {
       const trel = path.relative(root, target).replace(/\\/g, '/');
       inlinksMain[trel] = (inlinksMain[trel] || 0) + 1;

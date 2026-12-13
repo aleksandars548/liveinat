@@ -2,7 +2,7 @@ window.LIA_ARTICLES = [
   {
     slug: "meldezettel-austria",
     title: "Meldezettel in Austria: 3-Day Rule & Step-by-Step Guide",
-    description: "Register your address on time, download the official form, get your landlord's signature, and avoid common mistakes.",
+    description: "Register your address within 3 days: online (ID Austria) vs. in-person Meldeamt, landlord signature, and Vienna MA 62 tips.",
     category: "Documents",
     readingTime: "5 min read",
     updated: "2026-12-13",

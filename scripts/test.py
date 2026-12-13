@@ -34,7 +34,7 @@ for p in (root/'content/articles').glob('*.json'):
  assert not len(Page(out).ids)!=len(set(Page(out).ids)),f'Duplicate IDs {p}'
  for script in re.findall(r'<script type="application/ld\+json">(.*?)</script>',out,re.S):json.loads(script)
  count+=1
-assert count==26
+assert count==29
 baseline=Path(sys.argv[1]) if len(sys.argv)>1 else None
 result={'article_content_checks':count,'article_template_checks':count}
 if baseline:

@@ -268,5 +268,32 @@ window.LIA_ARTICLES = [
     readingTime: "4 min read",
     updated: "2026-09-03",
     url: "/articles/best-apps-websites-austria.html"
+  },
+  {
+    slug: "id-austria-guide",
+    title: "ID Austria for Foreigners: Setup & Registration Guide",
+    description: "How non-Austrian citizens register for ID Austria at a Landespolizeidirektion or Finanzamt and what digital services it unlocks.",
+    category: "Documents",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/articles/id-austria-guide.html"
+  },
+  {
+    slug: "orf-beitrag-austria",
+    title: "ORF-Beitrag Austria (2026 & 2027): Costs & Exemptions",
+    description: "Austria's mandatory household broadcasting fee (€15.30/month base + state levies), shared WG rules, SEPA payment and exemptions.",
+    category: "Life in Austria",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/articles/orf-beitrag-austria.html"
+  },
+  {
+    slug: "klimaticket-public-transport-austria",
+    title: "KlimaTicket & Public Transport in Austria",
+    description: "Compare KlimaTicket Ö (€1,400 Classic / €1,050 Jugend), regional passes, Vienna Jahreskarte and ÖBB Vorteilscard (€73 / €21).",
+    category: "Life in Austria",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/articles/klimaticket-public-transport-austria.html"
   }
 ];

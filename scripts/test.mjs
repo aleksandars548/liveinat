@@ -45,7 +45,7 @@ for (const jsFile of ['assets/js/partners.js', 'assets/js/articles.20260902-2041
 
 // 2. Article JSON integrity checks
 const jsonFiles = fs.readdirSync(path.join(root, 'content/articles')).filter(f => f.endsWith('.json')).sort();
-if (jsonFiles.length < 26) errors.push(`Expected >=26 article JSONs, found ${jsonFiles.length}`);
+if (jsonFiles.length < 29) errors.push(`Expected >=29 article JSONs, found ${jsonFiles.length}`);
 for (const f of jsonFiles) {
   const stem = path.basename(f, '.json');
   const d = JSON.parse(fs.readFileSync(path.join(root, 'content/articles', f), 'utf8'));
@@ -56,7 +56,7 @@ for (const f of jsonFiles) {
 
 // 3. Full 48-page HTML & SEO checks
 const pages = walkHtml(root);
-if (pages.length < 48) errors.push(`Expected >=48 HTML pages, found ${pages.length}`);
+if (pages.length < 51) errors.push(`Expected >=51 HTML pages, found ${pages.length}`);
 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const sitemapUrls = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]));
@@ -210,7 +210,7 @@ if (!mainJsCode.includes('setupSalaryCalculator')) {
 // Check static blog.html links
 const blogRaw = fs.readFileSync(path.join(root, 'blog.html'), 'utf8');
 const blogCards = (blogRaw.match(/class="card-link"/g) || []).length;
-if (blogCards < 30) errors.push(`blog.html has only ${blogCards} pre-rendered static guide cards (expected >= 30)`);
+if (blogCards < 33) errors.push(`blog.html has only ${blogCards} pre-rendered static guide cards (expected >= 33)`);
 
 // Check orphans (pages with < 2 total static inlinks excluding 404)
 const orphans = pages

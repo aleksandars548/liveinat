@@ -24,4 +24,4 @@ for path in root.rglob('*.html'):
     raw=re.sub(r'(<script[^>]*main\.20260902-2041\.js[^>]*></script>)',lambda m:f'<script src="{prefix}/assets/js/partners.js" defer></script>'+m[1],raw)
     raw=raw.replace('</body>',f'<script src="{prefix}/assets/js/design.js" defer></script></body>')
     path.write_text(raw,encoding='utf-8')
-print('Built 26 article pages and shared navigation/footer.')
+print(f'Built {len(list((root/"content/articles").glob("*.json")))} article pages and shared navigation/footer.')

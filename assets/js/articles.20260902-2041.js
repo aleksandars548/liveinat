@@ -295,5 +295,50 @@ window.LIA_ARTICLES = [
     readingTime: "6 min read",
     updated: "2026-12-13",
     url: "/articles/klimaticket-public-transport-austria.html"
+  },
+  {
+    slug: "drivers-license-exchange-austria",
+    title: "Exchanging a Foreign Driver's License in Austria",
+    description: "6-month non-EU deadline, exam-exempt countries, €90 fee, medical check and Vienna/district authority steps.",
+    category: "Life in Austria",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/articles/drivers-license-exchange-austria.html"
+  },
+  {
+    slug: "freelancing-self-employment-austria",
+    title: "Freelancing & Self-Employment in Austria (EPU, Gewerbe & SVS)",
+    description: "Gewerbeschein vs. Neue Selbständige, SVS 26.83% contribution rates, €55,000 VAT small-business limit and Year 3 Nachzahlung.",
+    category: "Work",
+    readingTime: "7 min read",
+    updated: "2026-12-13",
+    url: "/articles/freelancing-self-employment-austria.html"
+  },
+  {
+    slug: "family-benefits-austria",
+    title: "Family Benefits in Austria (2026 & 2027): Familienbeihilfe & KBG",
+    description: "Verified 2026 & 2027 Familienbeihilfe monthly rates (€138.40–€200.40), €70.90 Kinderabsetzbetrag and Kinderbetreuungsgeld options.",
+    category: "Life in Austria",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/articles/family-benefits-austria.html"
+  },
+  {
+    slug: "studying-in-austria-student-visa",
+    title: "Studying in Austria & Student Residence Permit Guide",
+    description: "Aufenthaltsbewilligung – Student financial proof (€722.58 / €1,308.39), public tuition, €78.84 ÖGK insurance and 20-hour work rules.",
+    category: "Work",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/articles/studying-in-austria-student-visa.html"
+  },
+  {
+    slug: "permanent-residence-citizenship-austria",
+    title: "Permanent Residence (Daueraufenthalt – EU) & Austrian Citizenship",
+    description: "5-year permanent stay (B1 German / Modul 2), 6-year vs. 10-year citizenship tracks, income rules and dual-citizenship restrictions.",
+    category: "Documents",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/articles/permanent-residence-citizenship-austria.html"
   }
 ];

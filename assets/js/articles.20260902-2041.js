@@ -1,162 +1,272 @@
 window.LIA_ARTICLES = [
   {
+    slug: "meldezettel-austria",
+    title: "Meldezettel in Austria: 3-Day Rule & Step-by-Step Guide",
+    description: "Register your address on time, download the official form, get your landlord's signature, and avoid common mistakes.",
+    category: "Documents",
+    readingTime: "5 min read",
+    updated: "2026-12-13",
+    url: "/articles/meldezettel-austria.html"
+  },
+  {
+    slug: "anmeldebescheinigung-austria",
+    title: "Anmeldebescheinigung in Austria: EU/EEA Guide",
+    description: "The 4-month deadline, €44 fee, MA 35 documents, and how the EU registration certificate differs from a Meldezettel.",
+    category: "Documents",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/articles/anmeldebescheinigung-austria.html"
+  },
+  {
+    slug: "red-white-red-card-austria",
+    title: "Red-White-Red Card Austria: Points & Eligibility",
+    description: "Who qualifies, points thresholds (55/70), key-worker salary floors, shortage jobs, and official migration links.",
+    category: "Documents",
+    readingTime: "7 min read",
+    updated: "2026-12-13",
+    url: "/articles/red-white-red-card-austria.html"
+  },
+  {
+    slug: "residence-permits-austria",
+    title: "Residence Permits in Austria: EU and Non-EU Basics",
+    description: "Separate address registration from immigration permission and understand the core EU/EEA and non-EU residence routes.",
+    category: "Documents",
+    readingTime: "4 min read",
+    updated: "2026-09-02",
+    url: "/articles/residence-permits-austria.html"
+  },
+  {
+    slug: "residence-registration-austria",
+    title: "Residence Registration: Hauptwohnsitz, Ummeldung & Abmeldung",
+    description: "Understand main vs. secondary residence, changing your address when moving, deregistering when leaving, and Meldebestätigung.",
+    category: "Documents",
+    readingTime: "5 min read",
+    updated: "2026-12-13",
+    url: "/articles/residence-registration-austria.html"
+  },
+  {
     slug: "moving-to-austria-checklist",
     title: "Moving to Austria: Complete Checklist for Foreigners",
     description: "A practical, plain-English checklist for planning your move, registering, finding housing and setting up daily life in Austria.",
     category: "Moving",
-    readingTime: "4 min read",
-    updated: "2026-05-06",
+    readingTime: "5 min read",
+    updated: "2026-09-03",
     url: "/articles/moving-to-austria-checklist.html"
-  },
-  {
-    slug: "meldezettel-austria",
-    title: "Meldezettel in Austria: Step-by-Step Guide",
-    description: "Understand what the Meldezettel is, why it matters and how newcomers usually prepare for residence registration.",
-    category: "Documents",
-    readingTime: "4 min read",
-    updated: "2026-05-06",
-    url: "/articles/meldezettel-austria.html"
   },
   {
     slug: "first-week-in-austria",
     title: "First Week in Austria: What You Need to Do",
     description: "A calm first-week plan for registration, banking, transport, phone setup, health insurance and essential paperwork.",
     category: "Moving",
-    readingTime: "3 min read",
-    updated: "2026-05-06",
+    readingTime: "4 min read",
+    updated: "2026-09-03",
     url: "/articles/first-week-in-austria.html"
   },
   {
-    slug: "apartment-vienna",
-    title: "How to Find an Apartment in Vienna",
-    description: "Where to search, how to read listings, what costs to expect and how to avoid common housing mistakes in Vienna.",
-    category: "Housing",
-    readingTime: "3 min read",
-    updated: "2026-05-06",
-    url: "/articles/apartment-vienna.html"
+    slug: "salary-calculator-austria",
+    title: "Austria Salary Calculator (2026 & 2027): Gross-to-Net",
+    description: "Estimate regular monthly net pay, 13th and 14th salaries, and annual take-home pay using verified 2026 & 2027 BMF and ÖGK rates.",
+    category: "Money",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/articles/salary-calculator-austria.html"
+  },
+  {
+    slug: "salary-in-austria",
+    title: "Salary in Austria: Gross, Net & 14 Salaries Explained",
+    description: "How collective agreements (Kollektivvertrag), gross vs. net pay, and Austria's 13th and 14th bonus payments work.",
+    category: "Work",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/articles/salary-in-austria.html"
   },
   {
     slug: "cost-of-living-austria",
-    title: "Cost of Living in Austria",
-    description: "A realistic overview of common living costs in Austria, with safe planning ranges and reminders to verify current prices.",
+    title: "Cost of Living in Austria: Realistic Monthly Budgets",
+    description: "Realistic monthly budgets for students, singles, couples, and families across Vienna and regional Austrian cities.",
     category: "Money",
-    readingTime: "3 min read",
-    updated: "2026-05-06",
+    readingTime: "7 min read",
+    updated: "2026-12-13",
     url: "/articles/cost-of-living-austria.html"
   },
   {
     slug: "bank-account-austria-foreigners",
     title: "Opening a Bank Account in Austria as a Foreigner",
-    description: "What documents banks may ask for, how online banks compare and how to prepare before opening an Austrian account.",
+    description: "Documents banks ask for, AT-IBAN vs. DE-IBAN, Meldezettel rules, online vs. branch banks, and international transfers.",
     category: "Money",
-    readingTime: "3 min read",
-    updated: "2026-05-06",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
     url: "/articles/bank-account-austria-foreigners.html"
   },
   {
+    slug: "bank-accounts-austria",
+    title: "Best Bank Accounts in Austria: Current Comparison",
+    description: "Compare Austrian bank accounts using published fees, AT-IBAN availability, online opening, and eligibility conditions.",
+    category: "Money",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/comparisons/bank-accounts-austria.html"
+  },
+  {
+    slug: "taxes-austria-newcomers",
+    title: "Taxes in Austria for Newcomers: Brackets & Refunds",
+    description: "Plain-English guide to 2026 & 2027 Austrian income tax brackets, payroll withholding, FinanzOnline, and annual tax refunds.",
+    category: "Money",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/articles/taxes-austria-newcomers.html"
+  },
+  {
+    slug: "finanzonline-austria",
+    title: "FinanzOnline Austria: English Setup & Tax Refund Guide",
+    description: "How to activate FinanzOnline with ID Austria or an activation letter and submit your employee tax assessment.",
+    category: "Money",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/articles/finanzonline-austria.html"
+  },
+  {
     slug: "health-insurance-austria",
-    title: "Health Insurance in Austria Explained",
-    description: "A newcomer-friendly overview of public and private health insurance paths, with reminders to check official sources.",
+    title: "Health Insurance in Austria: ÖGK, SVS & Private Plans",
+    description: "How Austria's public insurers (ÖGK, SVS, BVAEB), €78.84 student self-insurance, co-insurance, and private visa plans work.",
     category: "Health",
-    readingTime: "3 min read",
-    updated: "2026-05-06",
+    readingTime: "7 min read",
+    updated: "2026-12-13",
     url: "/articles/health-insurance-austria.html"
   },
   {
+    slug: "e-card-austria",
+    title: "Austrian e-card: How to Get & Use Your Health Card",
+    description: "How Austria's health insurance card works, photo rules for non-Austrian citizens, and visiting a doctor while waiting.",
+    category: "Health",
+    readingTime: "5 min read",
+    updated: "2026-09-03",
+    url: "/articles/e-card-austria.html"
+  },
+  {
+    slug: "doctors-healthcare-austria",
+    title: "Doctors & Healthcare in Austria: Kassenarzt vs. Wahlarzt",
+    description: "How to find an English-speaking GP, understand public vs. private doctors, referrals, prescriptions, and emergencies.",
+    category: "Health",
+    readingTime: "5 min read",
+    updated: "2026-09-03",
+    url: "/articles/doctors-healthcare-austria.html"
+  },
+  {
+    slug: "renting-in-austria",
+    title: "Renting in Austria: Deposits, Contracts & Bestellerprinzip",
+    description: "Understand Austria's Bestellerprinzip (no tenant broker fee), 3-month Kaution rules, Betriebskosten, and fixed-term leases.",
+    category: "Housing",
+    readingTime: "7 min read",
+    updated: "2026-12-13",
+    url: "/articles/renting-in-austria.html"
+  },
+  {
+    slug: "apartment-vienna",
+    title: "How to Find an Apartment in Vienna",
+    description: "Best Vienna listing portals, Gemeindebau vs. Genossenschaft vs. private flats, viewing checklists, and scam red flags.",
+    category: "Housing",
+    readingTime: "6 min read",
+    updated: "2026-12-13",
+    url: "/articles/apartment-vienna.html"
+  },
+  {
+    slug: "vienna-districts-transport",
+    title: "Vienna Districts & Public Transport: 23 Bezirke Guide",
+    description: "Understand Vienna's 23 districts, U-Bahn/tram connections, Wiener Linien annual pass rules, and commute-first housing.",
+    category: "Housing",
+    readingTime: "6 min read",
+    updated: "2026-09-03",
+    url: "/articles/vienna-districts-transport.html"
+  },
+  {
     slug: "jobs-in-austria-foreigners",
-    title: "Jobs in Austria for Foreigners",
-    description: "How to approach the Austrian job market, prepare applications and understand language expectations as a foreigner.",
+    title: "Jobs in Austria for Foreigners: Market & Applications",
+    description: "How to approach the Austrian job market, prepare Austrian-style CVs, understand work permits, and find openings.",
     category: "Work",
-    readingTime: "3 min read",
-    updated: "2026-05-06",
+    readingTime: "5 min read",
+    updated: "2026-09-03",
     url: "/articles/jobs-in-austria-foreigners.html"
+  },
+  {
+    slug: "english-speaking-jobs-vienna",
+    title: "English-Speaking Jobs in Vienna: Where to Apply",
+    description: "Where to search for English-speaking roles in Vienna, international organizations, tech hubs, and realistic German expectations.",
+    category: "Work",
+    readingTime: "6 min read",
+    updated: "2026-09-03",
+    url: "/articles/english-speaking-jobs-vienna.html"
   },
   {
     slug: "ams-waff-support-austria",
     title: "AMS and WAFF Support in Austria",
-    description: "What AMS and WAFF can help with, who they may support and how newcomers can prepare for appointments.",
+    description: "What AMS and WAFF help with, unemployment registration, funded training and German courses, and how to prepare.",
     category: "Work",
-    readingTime: "3 min read",
-    updated: "2026-05-06",
+    readingTime: "4 min read",
+    updated: "2026-09-03",
     url: "/articles/ams-waff-support-austria.html"
   },
   {
     slug: "german-courses-austria",
-    title: "German Courses in Austria",
-    description: "How to choose a German course in Austria, compare formats and build language learning into everyday life.",
+    title: "German Courses in Austria: Schools, Online & Funding",
+    description: "Compare classroom and online German courses (A1–C1), VHS/ÖIF integration options, and AMS or WAFF course funding.",
     category: "German Courses",
-    readingTime: "3 min read",
-    updated: "2026-05-06",
+    readingTime: "5 min read",
+    updated: "2026-12-13",
     url: "/articles/german-courses-austria.html"
   },
   {
-    slug: "residence-registration-austria",
-    title: "Residence Registration in Austria",
-    description: "A practical overview of residence registration concepts and documents newcomers may need to understand.",
-    category: "Documents",
-    readingTime: "3 min read",
-    updated: "2026-05-06",
-    url: "/articles/residence-registration-austria.html"
-  },
-  {
-    slug: "best-apps-websites-austria",
-    title: "Best Apps and Websites for Living in Austria",
-    description: "Useful tools for transport, housing, translation, government information, banking, weather and everyday life.",
-    category: "Life in Austria",
-    readingTime: "3 min read",
-    updated: "2026-05-06",
-    url: "/articles/best-apps-websites-austria.html"
-  }
-  ,
-  {
     slug: "sim-card-internet-austria",
-    title: "SIM Cards and Internet in Austria",
-    description: "A newcomer-friendly guide to SIM cards, eSIMs, mobile plans and home internet in Austria, including contracts, coverage and setup.",
+    title: "SIM Cards and Home Internet in Austria",
+    description: "Newcomer guide to Austrian SIM cards, eSIMs, mandatory prepaid ID registration, mobile networks, and home broadband.",
     category: "Life in Austria",
-    readingTime: "3 min read",
+    readingTime: "4 min read",
     updated: "2026-09-02",
     url: "/articles/sim-card-internet-austria.html"
   },
   {
-    slug: "taxes-austria-newcomers",
-    title: "Taxes in Austria for Newcomers: The Basics",
-    description: "A plain-English introduction to payroll tax, employee tax assessment, FinanzOnline and when professional advice may help.",
-    category: "Money",
-    readingTime: "3 min read",
-    updated: "2026-09-02",
-    url: "/articles/taxes-austria-newcomers.html"
+    slug: "sim-cards-austria",
+    title: "Best SIM Cards in Austria: Prepaid & eSIM Comparison",
+    description: "Compare no-contract Austrian SIM cards (HoT, spusu, Magenta KLAX, yesss!) and arrival eSIMs with ID registration tips.",
+    category: "Life in Austria",
+    readingTime: "5 min read",
+    updated: "2026-12-13",
+    url: "/comparisons/sim-cards-austria.html"
   },
   {
-    slug: "residence-permits-austria",
-    title: "Residence Permits in Austria: EU and Non-EU Basics",
-    description: "Separate address registration from immigration permission and understand the basic EU/EEA and non-EU residence paths.",
-    category: "Documents",
-    readingTime: "3 min read",
-    updated: "2026-09-02",
-    url: "/articles/residence-permits-austria.html"
+    slug: "home-internet-austria",
+    title: "Home Internet in Austria: Provider Comparison",
+    description: "Compare A1, Magenta, Drei, and mobile internet cubes with address availability checks and total 24-month contract costs.",
+    category: "Life in Austria",
+    readingTime: "5 min read",
+    updated: "2026-12-13",
+    url: "/comparisons/home-internet-austria.html"
   },
   {
     slug: "electricity-utilities-austria",
     title: "Electricity and Utilities in Austria: Moving-In Guide",
-    description: "A practical guide to electricity and household utilities, including handover records, contracts and comparison basics.",
+    description: "Meter handovers, supplier vs. grid operator, heating costs, and how to compare electricity tariffs safely.",
     category: "Money",
-    readingTime: "2 min read",
+    readingTime: "4 min read",
     updated: "2026-09-02",
     url: "/articles/electricity-utilities-austria.html"
+  },
+  {
+    slug: "electricity-austria",
+    title: "Electricity in Austria: Compare Providers Safely",
+    description: "Use Austria's official E-Control Tarifkalkulator to compare live electricity tariffs by postcode and avoid Year 2 price jumps.",
+    category: "Money",
+    readingTime: "5 min read",
+    updated: "2026-12-13",
+    url: "/comparisons/electricity-austria.html"
+  },
+  {
+    slug: "best-apps-websites-austria",
+    title: "Best Apps and Websites for Living in Austria",
+    description: "Essential tools for public transport, apartments, ID Austria, government services, banking, weather, and daily life.",
+    category: "Life in Austria",
+    readingTime: "4 min read",
+    updated: "2026-09-03",
+    url: "/articles/best-apps-websites-austria.html"
   }
-  ,{slug:"bank-accounts-austria",title:"Best Bank Accounts in Austria: Current Comparison",description:"Compare selected bank accounts using current published fees and eligibility conditions.",category:"Money",readingTime:"8 min read",updated:"2026-09-02",url:"/comparisons/bank-accounts-austria.html"}
-  ,{slug:"sim-cards-austria",title:"Best SIM Cards in Austria: Current Plans",description:"Compare selected current mobile plans, data allowances and practical newcomer considerations.",category:"Life in Austria",readingTime:"7 min read",updated:"2026-09-02",url:"/comparisons/sim-cards-austria.html"}
-  ,{slug:"home-internet-austria",title:"Home Internet in Austria: Provider Comparison",description:"Compare current home internet approaches with address availability and total contract cost in mind.",category:"Life in Austria",readingTime:"7 min read",updated:"2026-09-02",url:"/comparisons/home-internet-austria.html"}
-  ,{slug:"electricity-austria",title:"Electricity in Austria: Compare Providers Safely",description:"Use E-Control's independent calculator and understand what matters before switching electricity supplier.",category:"Money",readingTime:"6 min read",updated:"2026-09-02",url:"/comparisons/electricity-austria.html"}
-,
-  {slug:"anmeldebescheinigung-austria",title:"Anmeldebescheinigung Austria 2026",description:"EU/EEA and Swiss registration certificate explained in plain English.",category:"Documents",readingTime:"6 min read",updated:"2026-09-03",url:"/articles/anmeldebescheinigung-austria.html"},
-  {slug:"red-white-red-card-austria",title:"Red-White-Red Card Austria 2026",description:"Who may qualify, employer linkage, points and official migration resources.",category:"Documents",readingTime:"7 min read",updated:"2026-09-03",url:"/articles/red-white-red-card-austria.html"},
-  {slug:"e-card-austria",title:"e-card Austria 2026",description:"How the Austrian health card works, photo rules and what to do while waiting.",category:"Health",readingTime:"6 min read",updated:"2026-09-03",url:"/articles/e-card-austria.html"},
-  {slug:"finanzonline-austria",title:"FinanzOnline Austria 2026",description:"English guide to Austria\u2019s online tax portal, ID Austria and access setup.",category:"Money",readingTime:"6 min read",updated:"2026-09-03",url:"/articles/finanzonline-austria.html"},
-  {slug:"salary-in-austria",title:"Salary in Austria 2026",description:"Gross vs net, collective agreements and the 13th/14th salary explained.",category:"Work",readingTime:"7 min read",updated:"2026-09-03",url:"/articles/salary-in-austria.html"},
-  {slug:"salary-calculator-austria",title:"Austria Salary Calculator 2026",description:"Plan annual gross and use trusted current gross-to-net tools.",category:"Money",readingTime:"5 min read",updated:"2026-09-03",url:"/articles/salary-calculator-austria.html"},
-  {slug:"renting-in-austria",title:"Renting in Austria 2026",description:"Deposit, contract, broker fee rules, costs and move-in checklist.",category:"Housing",readingTime:"7 min read",updated:"2026-09-03",url:"/articles/renting-in-austria.html"},
-  {slug:"english-speaking-jobs-vienna",title:"English-Speaking Jobs in Vienna 2026",description:"Where to search, English CV expectations and realistic language requirements.",category:"Work",readingTime:"6 min read",updated:"2026-09-03",url:"/articles/english-speaking-jobs-vienna.html"},
-  {slug:"doctors-healthcare-austria",title:"Doctors & Healthcare in Austria",description:"Hausarzt, specialists, e-card and finding contracted providers.",category:"Health",readingTime:"6 min read",updated:"2026-09-03",url:"/articles/doctors-healthcare-austria.html"},
-  {slug:"vienna-districts-transport",title:"Vienna Districts & Public Transport",description:"Understand the 23 Bezirke and choose housing around your real commute.",category:"Housing",readingTime:"6 min read",updated:"2026-09-03",url:"/articles/vienna-districts-transport.html"}
 ];

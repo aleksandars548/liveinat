@@ -559,8 +559,8 @@
     var result = host.querySelector('[data-persona-result]');
     function render(){
       var residence = citizenship.value === 'eu'
-        ? '<strong>Your residence reminder:</strong> If you are an EU/EEA/Swiss citizen staying longer than 3 months, check whether you need an <a href="articles/residence-permits-austria.html">Anmeldebescheinigung</a> within 4 months of entering Austria.'
-        : '<strong>Your residence reminder:</strong> Your right to live/work in Austria depends on your specific non-EU residence route. Start with the <a href="articles/residence-permits-austria.html">residence permit guide</a> and official migration information.';
+        ? '<strong>Your residence reminder:</strong> If you are an EU/EEA/Swiss citizen staying longer than 3 months, check whether you need an <a href="articles/anmeldebescheinigung-austria.html">Anmeldebescheinigung</a> within 4 months of entering Austria.'
+        : '<strong>Your residence reminder:</strong> Your right to live/work in Austria depends on your specific non-EU residence route. Start with the <a href="articles/residence-permits-austria.html">residence permit guide</a> and <a href="articles/red-white-red-card-austria.html">Red-White-Red Card overview</a>.';
       var purposeText = {work:'For work, also prepare employment and payroll documents.',study:'For study, keep admission/enrolment and insurance documents ready.',family:'For family moves, civil-status documents may become important.', 'self-employed':'For self-employment, verify residence, tax and social-insurance obligations before relying on a checklist.'}[purpose.value];
       result.innerHTML = residence + '<span>' + purposeText + '</span>';
       safeSetItem('lia_persona_citizenship', citizenship.value);
@@ -569,6 +569,175 @@
     citizenship.value = safeGetItem('lia_persona_citizenship') || citizenship.value;
     purpose.value = safeGetItem('lia_persona_purpose') || purpose.value;
     citizenship.addEventListener('change',render); purpose.addEventListener('change',render); render();
+  }
+
+  function calculateAustrianSalary(monthlyGross, year, state) {
+    var gross = Math.max(0, Number(monthlyGross) || 0);
+    var cfg = year === '2027' ? {
+      year: '2027',
+      geringfuegig: 551.10,
+      hbgMonthly: 7410,
+      hbgSzAnnual: 14820,
+      vab: 508,
+      brackets: [
+        [13846, 0.00],
+        [22491, 0.20],
+        [37285, 0.30],
+        [71960, 0.40],
+        [107236, 0.48],
+        [1000000, 0.50],
+        [Infinity, 0.55]
+      ],
+      avRate: function (g) {
+        if (g <= 2327) return 0.01;
+        if (g <= 2539) return 0.02;
+        return 0.0295;
+      }
+    } : {
+      year: '2026',
+      geringfuegig: 551.10,
+      hbgMonthly: 6930,
+      hbgSzAnnual: 13860,
+      vab: 496,
+      brackets: [
+        [13539, 0.00],
+        [21992, 0.20],
+        [36458, 0.30],
+        [70365, 0.40],
+        [104859, 0.48],
+        [1000000, 0.50],
+        [Infinity, 0.55]
+      ],
+      avRate: function (g) {
+        if (g <= 2225) return 0.00;
+        if (g <= 2427) return 0.01;
+        if (g <= 2630) return 0.02;
+        return 0.0295;
+      }
+    };
+
+    var isMarginal = gross <= cfg.geringfuegig;
+    var wbfRate = state === 'vienna' ? 0.0075 : 0.005;
+    var regularSvBase = Math.min(gross, cfg.hbgMonthly);
+    var regularSvRate = isMarginal ? 0 : (0.0387 + 0.1025 + cfg.avRate(gross) + 0.005 + wbfRate);
+    var regularMonthlySv = regularSvBase * regularSvRate;
+
+    var annualTaxableRegular = Math.max(0, (gross - regularMonthlySv) * 12);
+    var annualRegularTax = 0;
+    var prevLimit = 0;
+    for (var i = 0; i < cfg.brackets.length; i++) {
+      var limit = cfg.brackets[i][0];
+      var rate = cfg.brackets[i][1];
+      if (annualTaxableRegular > prevLimit) {
+        var slice = Math.min(annualTaxableRegular, limit) - prevLimit;
+        annualRegularTax += slice * rate;
+        prevLimit = limit;
+      }
+    }
+    annualRegularTax = Math.max(0, annualRegularTax - cfg.vab);
+    var regularMonthlyTax = annualRegularTax / 12;
+    var regularMonthlyNet = Math.max(0, gross - regularMonthlySv - regularMonthlyTax);
+
+    // 13th + 14th Sonderzahlungen (2 payments, simplified § 67 EStG within Jahressechstel)
+    var szAnnualGross = gross * 2;
+    var szSvBase = Math.min(szAnnualGross, cfg.hbgSzAnnual);
+    var szSvRate = isMarginal ? 0 : (0.0387 + 0.1025 + cfg.avRate(gross));
+    var szAnnualSv = szSvBase * szSvRate;
+    var szTaxable = Math.max(0, szAnnualGross - szAnnualSv);
+    var szAnnualTax = 0;
+    if (szTaxable > 2615) {
+      var aboveFree = Math.max(0, szTaxable - 620);
+      var at6 = Math.min(aboveFree, 24380);
+      var at27 = Math.min(Math.max(0, aboveFree - 24380), 25000);
+      var at3575 = Math.min(Math.max(0, aboveFree - 49380), 33333);
+      var at50 = Math.max(0, aboveFree - 82713);
+      szAnnualTax = at6 * 0.06 + at27 * 0.27 + at3575 * 0.3575 + at50 * 0.50;
+    }
+    var szAnnualNet = Math.max(0, szAnnualGross - szAnnualSv - szAnnualTax);
+    var szSingleNet = szAnnualNet / 2;
+
+    var annualGross = gross * 14;
+    var annualSv = regularMonthlySv * 12 + szAnnualSv;
+    var annualTax = annualRegularTax + szAnnualTax;
+    var annualNet = regularMonthlyNet * 12 + szAnnualNet;
+
+    return {
+      year: cfg.year,
+      isMarginal: isMarginal,
+      monthlyGross: gross,
+      annualGross: annualGross,
+      regularMonthlySv: regularMonthlySv,
+      regularMonthlyTax: regularMonthlyTax,
+      regularMonthlyNet: regularMonthlyNet,
+      szSingleNet: szSingleNet,
+      annualSv: annualSv,
+      annualTax: annualTax,
+      annualNet: annualNet
+    };
+  }
+
+  function setupSalaryCalculator() {
+    var input = document.getElementById('gross-monthly');
+    var result = document.getElementById('salary-result');
+    if (!input || !result) return;
+    var yearSelect = document.getElementById('salary-year');
+    var stateSelect = document.getElementById('salary-state');
+
+    function euro(n) {
+      return '€' + Math.round(n).toLocaleString('en-US');
+    }
+
+    function render() {
+      var year = yearSelect ? yearSelect.value : '2026';
+      var state = stateSelect ? stateSelect.value : 'standard';
+      var r = calculateAustrianSalary(input.value, year, state);
+      var marginalNote = r.isMarginal
+        ? '<p class="salary-note"><strong>Marginal employment note:</strong> At or below €551.10/month (<em>Geringfügigkeitsgrenze</em>), standard employee social insurance and wage tax do not apply, though voluntary ÖGK opt-in (§ 19a ASVG) may be relevant.</p>'
+        : '';
+      result.innerHTML =
+        '<div class="salary-breakdown">' +
+        '<div class="salary-kpis">' +
+        '<div class="salary-kpi"><span>Regular monthly net (12×)</span><strong>' + euro(r.regularMonthlyNet) + '</strong><small>Estimated standard month</small></div>' +
+        '<div class="salary-kpi"><span>13th &amp; 14th net (each)</span><strong>' + euro(r.szSingleNet) + '</strong><small>Holiday &amp; Christmas bonus</small></div>' +
+        '<div class="salary-kpi"><span>Estimated annual net</span><strong>' + euro(r.annualNet) + '</strong><small>From ' + euro(r.annualGross) + ' annual gross (14×)</small></div>' +
+        '</div>' +
+        '<table class="salary-table"><thead><tr><th>Component (' + escapeHtml(r.year) + ' estimate)</th><th>Monthly (12×)</th><th>Annual (14×)</th></tr></thead><tbody>' +
+        '<tr><td>Gross salary</td><td>' + euro(r.monthlyGross) + '</td><td>' + euro(r.annualGross) + '</td></tr>' +
+        '<tr><td>Employee social security (SV)</td><td>−' + euro(r.regularMonthlySv) + '</td><td>−' + euro(r.annualSv) + '</td></tr>' +
+        '<tr><td>Income / wage tax (Lohnsteuer)</td><td>−' + euro(r.regularMonthlyTax) + '</td><td>−' + euro(r.annualTax) + '</td></tr>' +
+        '<tr><td><strong>Estimated net pay</strong></td><td><strong>' + euro(r.regularMonthlyNet) + '</strong></td><td><strong>' + euro(r.annualNet) + '</strong></td></tr>' +
+        '</tbody></table>' +
+        marginalNote +
+        '<p class="salary-note"><strong>Estimate only:</strong> Based on published BMF ' + escapeHtml(r.year) + ' income tax brackets, standard <em>Verkehrsabsetzbetrag</em> and ÖGK employee contribution rates for standard employees without children, commuter allowances (<em>Pendlerpauschale</em>) or taxable benefits. Always confirm exact payroll figures with the <a href="https://bruttonetto.arbeiterkammer.at/" rel="noopener">Arbeiterkammer calculator ↗</a>.</p>' +
+        '</div>';
+    }
+
+    input.addEventListener('input', render);
+    if (yearSelect) yearSelect.addEventListener('change', render);
+    if (stateSelect) stateSelect.addEventListener('change', render);
+    render();
+  }
+
+  function setupPartnerLinks() {
+    var partners = window.LIA_PARTNERS || {};
+    document.querySelectorAll('[data-partner-key]').forEach(function (el) {
+      var key = el.getAttribute('data-partner-key');
+      var cfg = partners[key];
+      if (cfg && cfg.affiliateUrl) {
+        el.setAttribute('href', cfg.affiliateUrl);
+        el.setAttribute('rel', 'sponsored nofollow noopener');
+      } else if (cfg && cfg.officialUrl && (!el.getAttribute('href') || el.getAttribute('href') === '#')) {
+        el.setAttribute('href', cfg.officialUrl);
+      }
+      el.addEventListener('click', function () {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'outbound_partner_click', {
+            partner_key: key,
+            partner_mode: (cfg && cfg.affiliateUrl) ? 'affiliate' : 'official'
+          });
+        }
+      });
+    });
   }
 
   function setupSiteSearch() {
@@ -592,6 +761,8 @@
   setupForms();
   setupTools();
   setupMovingChecklist();
+  setupSalaryCalculator();
+  setupPartnerLinks();
   setupBackToTop();
   setupToc();
   setupPersonaBuilder();

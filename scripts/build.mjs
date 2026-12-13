@@ -1,0 +1,107 @@
+/**
+ * Build all article pages, shared header/footer chrome, and static blog index.
+ * Node.js (zero dependencies). Mirrors scripts/build.py.
+ */
+import fs from 'fs';
+import path from 'path';
+import vm from 'vm';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(__dirname, '..');
+
+function renderTemplate(name, data) {
+  const tpl = fs.readFileSync(path.join(root, 'templates', name), 'utf8').trim();
+  return tpl.replace(/\$([a-zA-Z_][a-zA-Z0-9_]*)/g, (match, key) => (
+    Object.prototype.hasOwnProperty.call(data, key) ? String(data[key]) : match
+  ));
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
+function headStyles(head, prefix) {
+  const cleaned = head.replace(/<link[^>]*href="[^"]*design\.css"[^>]*>/g, '').trimEnd();
+  return `${cleaned}\n<link rel="stylesheet" href="${prefix}/assets/css/design.css">\n`;
+}
+
+function renderStaticBlogCards() {
+  const articlesJs = fs.readFileSync(path.join(root, 'assets/js/articles.20260902-2041.js'), 'utf8');
+  const ctx = { window: {} };
+  vm.runInNewContext(articlesJs, ctx);
+  const list = ctx.window.LIA_ARTICLES || [];
+  return list.map(a => {
+    const href = a.url.startsWith('/') ? a.url.slice(1) : a.url;
+    return `<a class="card-link" href="${escapeHtml(href)}"><article class="card"><span class="tag">${escapeHtml(a.category)}</span><h3>${escapeHtml(a.title)}</h3><p>${escapeHtml(a.description)}</p><div class="meta"><span>${escapeHtml(a.readingTime)}</span><span>Updated ${escapeHtml(a.updated)}</span></div></article></a>`;
+  }).join('\n');
+}
+
+// 1. Build all article pages from content/articles/*.json
+const articleFiles = fs.readdirSync(path.join(root, 'content/articles'))
+  .filter(f => f.endsWith('.json'))
+  .sort();
+
+for (const file of articleFiles) {
+  const fullPath = path.join(root, 'content/articles', file);
+  const stem = path.basename(file, '.json');
+  const d = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+  d.head = headStyles(d.head, '..');
+  d.site_header = renderTemplate('header.html', { prefix: '..' });
+  d.site_footer = renderTemplate('footer.html', { prefix: '..' });
+  const tocMatches = [...d.content.matchAll(/<h2[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)];
+  d.toc = tocMatches.map(([, id, title]) => `<a href="#${escapeHtml(id)}">${title}</a>`).join('');
+  fs.writeFileSync(path.join(root, 'articles', `${stem}.html`), renderTemplate('article.html', d), 'utf8');
+}
+
+// 2. Inject shared header/footer & design.css/design.js into all non-article pages
+function walkHtml(dir, acc = []) {
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, ent.name);
+    if (ent.isDirectory()) {
+      if (['templates', 'articles', 'dist', '.git', 'node_modules'].includes(ent.name)) continue;
+      walkHtml(full, acc);
+    } else if (ent.name.endsWith('.html')) {
+      acc.push(full);
+    }
+  }
+  return acc;
+}
+
+const staticBlogCards = renderStaticBlogCards();
+
+for (const p of walkHtml(root)) {
+  let raw = fs.readFileSync(p, 'utf8');
+  const prefix = path.dirname(p) === root ? '.' : '..';
+  raw = raw.replace(/<noscript><style>\.gov-nav[\s\S]*?<\/noscript>\s*/g, '');
+  raw = raw.replace(
+    /<div data-include="header"><\/div>|<header class="gov-header">[\s\S]*?<\/header>/,
+    () => renderTemplate('header.html', { prefix })
+  );
+  raw = raw.replace(
+    /<div data-include="footer"><\/div>|<footer class="gov-footer">[\s\S]*?<\/footer>/,
+    () => renderTemplate('footer.html', { prefix })
+  );
+  raw = raw.replace(/<head>([\s\S]*?)<\/head>/, (_, inner) => `<head>${headStyles(inner, prefix)}</head>`);
+  raw = raw.replace(/<script[^>]*partners\.js[^>]*><\/script>/g, '');
+  raw = raw.replace(/<script src="[^"]*design\.js" defer><\/script>/g, '');
+  raw = raw.replace(
+    /(<script[^>]*main\.20260902-2041\.js[^>]*><\/script>)/,
+    `<script src="${prefix}/assets/js/partners.js" defer></script>$1`
+  );
+  raw = raw.replace('</body>', `<script src="${prefix}/assets/js/design.js" defer></script></body>`);
+
+  // Pre-render static guide cards into blog.html for zero-JS crawlability
+  if (path.basename(p) === 'blog.html' && path.dirname(p) === root) {
+    raw = raw.replace(
+      /<div class="grid grid-3" data-blog-grid>[\s\S]*?<\/div><\/div><\/section>/,
+      `<div class="grid grid-3" data-blog-grid>\n${staticBlogCards}\n</div></div></section>`
+    );
+  }
+
+  fs.writeFileSync(p, raw, 'utf8');
+}
+
+console.log(`Built ${articleFiles.length} article pages, updated shared chrome, and pre-rendered blog.html.`);

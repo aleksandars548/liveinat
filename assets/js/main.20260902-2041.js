@@ -157,8 +157,14 @@
   }
 
   function articleCard(article) {
-    return '<a class="card-link" href="' + localPath(article.url) + '">' +
-      '<article class="card"><span class="tag">' + escapeHtml(article.category) + '</span>' +
+    var url = localPath(article.url);
+    var isCompare = String(article.url || '').indexOf('/comparisons/') !== -1;
+    var isTool = String(article.url || '').indexOf('salary-calculator') !== -1;
+    var typePill = isCompare
+      ? '<span class="tag type-compare">Comparison</span>'
+      : (isTool ? '<span class="tag type-tool">Interactive Tool</span>' : '');
+    return '<a class="card-link" href="' + url + '">' +
+      '<article class="card"><div class="tag-row"><span class="tag">' + escapeHtml(article.category) + '</span>' + typePill + '</div>' +
       '<h3>' + escapeHtml(article.title) + '</h3><p>' + escapeHtml(article.description) + '</p>' +
       '<div class="meta"><span>' + escapeHtml(article.readingTime) + '</span><span>Updated ' + escapeHtml(article.updated) + '</span></div>' +
       '</article></a>';
@@ -187,6 +193,7 @@
     var grid = document.querySelector("[data-blog-grid]");
     if (!grid || !window.LIA_ARTICLES) return;
     var search = document.querySelector("[data-blog-search]");
+    var counter = document.querySelector("[data-blog-count]");
     var buttons = Array.from(document.querySelectorAll("[data-category-filter]"));
     var params = new URLSearchParams(window.location.search);
     var activeCategory = params.get("category") || "All";
@@ -202,8 +209,21 @@
         var haystack = (article.title + " " + article.description + " " + article.category).toLowerCase();
         return matchesCategory && (!query || haystack.indexOf(query) !== -1);
       });
-      grid.innerHTML = filtered.length ? filtered.map(articleCard).join("") : '<div class="empty-state">No guides match that search yet.</div>';
+      if (counter) {
+        var suffix = activeCategory !== "All" ? " in " + activeCategory : "";
+        counter.textContent = "Showing " + filtered.length + " of " + window.LIA_ARTICLES.length + " guides" + suffix;
+      }
+      grid.innerHTML = filtered.length
+        ? filtered.map(articleCard).join("")
+        : '<div class="empty-state"><p>No guides match that search yet.</p><button type="button" class="button secondary" data-clear-blog>Show all guides</button></div>';
     }
+    grid.addEventListener("click", function (event) {
+      if (event.target.matches("[data-clear-blog]")) {
+        search.value = "";
+        activeCategory = "All";
+        render();
+      }
+    });
     buttons.forEach(function (button) {
       button.addEventListener("click", function () {
         activeCategory = button.dataset.categoryFilter;
@@ -265,7 +285,8 @@
     button.className = "back-to-top";
     button.type = "button";
     button.setAttribute("aria-label", "Back to top");
-    button.textContent = "Top";
+    button.setAttribute("title", "Back to top");
+    button.textContent = "↑";
     document.body.appendChild(button);
     window.addEventListener("scroll", function () {
       button.classList.toggle("is-visible", window.scrollY > 500);
@@ -491,6 +512,21 @@
   function setupMovingChecklist() {
     var host = document.querySelector("[data-moving-checklist]");
     if (!host) return;
+    var progressHost = document.querySelector("[data-checklist-progress]");
+    function updateProgress(saved) {
+      if (!progressHost) return;
+      var total = 0, done = 0;
+      Object.keys(movingChecklist).forEach(function (group) {
+        movingChecklist[group].forEach(function (_, index) {
+          total++;
+          if (saved[group + "-" + index]) done++;
+        });
+      });
+      var pct = total ? Math.round((done / total) * 100) : 0;
+      progressHost.innerHTML =
+        '<div class="checklist-progress-top"><span>Your move progress: ' + done + ' of ' + total + ' tasks completed</span><span>' + pct + '%</span></div>' +
+        '<div class="checklist-progress-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><div class="checklist-progress-fill" style="width:' + pct + '%"></div></div>';
+    }
     function render() {
       var saved = safeJsonObject("lia_moving_checklist");
       host.innerHTML = Object.keys(movingChecklist).map(function (group) {
@@ -499,6 +535,7 @@
           return '<li><label><input type="checkbox" data-moving-key="' + escapeHtml(key) + '"' + (saved[key] ? " checked" : "") + '> <span>' + escapeHtml(item) + '</span></label></li>';
         }).join("") + '</ul></article>';
       }).join("");
+      updateProgress(saved);
     }
     render();
     host.addEventListener("change", function (event) {
@@ -506,6 +543,7 @@
       var saved = safeJsonObject("lia_moving_checklist");
       saved[event.target.getAttribute("data-moving-key")] = event.target.checked;
       safeSetItem("lia_moving_checklist", JSON.stringify(saved));
+      updateProgress(saved);
     });
     var reset = document.querySelector("[data-reset-moving]");
     if (reset) reset.addEventListener("click", function () {
@@ -694,6 +732,9 @@
       var marginalNote = r.isMarginal
         ? '<p class="salary-note"><strong>Marginal employment note:</strong> At or below €551.10/month (<em>Geringfügigkeitsgrenze</em>), standard employee social insurance and wage tax do not apply, though voluntary ÖGK opt-in (§ 19a ASVG) may be relevant.</p>'
         : '';
+      var netPct = r.annualGross > 0 ? Math.round((r.annualNet / r.annualGross) * 100) : 0;
+      var svPct = r.annualGross > 0 ? Math.round((r.annualSv / r.annualGross) * 100) : 0;
+      var taxPct = r.annualGross > 0 ? Math.max(0, 100 - netPct - svPct) : 0;
       result.innerHTML =
         '<div class="salary-breakdown">' +
         '<div class="salary-kpis">' +
@@ -701,6 +742,17 @@
         '<div class="salary-kpi"><span>13th &amp; 14th net (each)</span><strong>' + euro(r.szSingleNet) + '</strong><small>Holiday &amp; Christmas bonus</small></div>' +
         '<div class="salary-kpi"><span>Estimated annual net</span><strong>' + euro(r.annualNet) + '</strong><small>From ' + euro(r.annualGross) + ' annual gross (14×)</small></div>' +
         '</div>' +
+        '<div class="salary-bar-wrap" aria-label="Annual gross salary split">' +
+        '<div class="salary-bar">' +
+        '<div class="salary-bar-net" style="width:' + netPct + '%"></div>' +
+        '<div class="salary-bar-sv" style="width:' + svPct + '%"></div>' +
+        '<div class="salary-bar-tax" style="width:' + taxPct + '%"></div>' +
+        '</div>' +
+        '<div class="salary-bar-legend">' +
+        '<span><i style="background:#0d7a58"></i>Net take-home ' + netPct + '%</span>' +
+        '<span><i style="background:#0e5a9e"></i>Social security ' + svPct + '%</span>' +
+        '<span><i style="background:#d97706"></i>Income tax ' + taxPct + '%</span>' +
+        '</div></div>' +
         '<table class="salary-table"><thead><tr><th>Component (' + escapeHtml(r.year) + ' estimate)</th><th>Monthly (12×)</th><th>Annual (14×)</th></tr></thead><tbody>' +
         '<tr><td>Gross salary</td><td>' + euro(r.monthlyGross) + '</td><td>' + euro(r.annualGross) + '</td></tr>' +
         '<tr><td>Employee social security (SV)</td><td>−' + euro(r.regularMonthlySv) + '</td><td>−' + euro(r.annualSv) + '</td></tr>' +

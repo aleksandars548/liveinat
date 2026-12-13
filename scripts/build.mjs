@@ -23,9 +23,16 @@ function escapeHtml(value) {
   }[ch]));
 }
 
+const ASSET_VER = '20261213v4';
+
 function headStyles(head, prefix) {
-  const cleaned = head.replace(/<link[^>]*href="[^"]*design\.css"[^>]*>/g, '').trimEnd();
-  return `${cleaned}\n<link rel="stylesheet" href="${prefix}/assets/css/design.css">\n`;
+  const cleaned = head.replace(/<link[^>]*href="[^"]*design\.css[^"]*"[^>]*>/g, '').trimEnd();
+  return `${cleaned}\n<link rel="stylesheet" href="${prefix}/assets/css/design.css?v=${ASSET_VER}">\n`;
+}
+
+function versionScripts(html) {
+  return html
+    .replace(/assets\/js\/(main|articles)\.20260902-2041\.js(?:\?v=[^"]*)?/g, `assets/js/$1.20260902-2041.js?v=${ASSET_VER}`);
 }
 
 function renderStaticBlogCards() {
@@ -35,7 +42,12 @@ function renderStaticBlogCards() {
   const list = ctx.window.LIA_ARTICLES || [];
   return list.map(a => {
     const href = a.url.startsWith('/') ? a.url.slice(1) : a.url;
-    return `<a class="card-link" href="${escapeHtml(href)}"><article class="card"><span class="tag">${escapeHtml(a.category)}</span><h3>${escapeHtml(a.title)}</h3><p>${escapeHtml(a.description)}</p><div class="meta"><span>${escapeHtml(a.readingTime)}</span><span>Updated ${escapeHtml(a.updated)}</span></div></article></a>`;
+    const isCompare = href.startsWith('comparisons/');
+    const isTool = href.includes('salary-calculator');
+    const typePill = isCompare
+      ? '<span class="tag type-compare">Comparison</span>'
+      : (isTool ? '<span class="tag type-tool">Interactive Tool</span>' : '');
+    return `<a class="card-link" href="${escapeHtml(href)}"><article class="card"><div class="tag-row"><span class="tag">${escapeHtml(a.category)}</span>${typePill}</div><h3>${escapeHtml(a.title)}</h3><p>${escapeHtml(a.description)}</p><div class="meta"><span>${escapeHtml(a.readingTime)}</span><span>Updated ${escapeHtml(a.updated)}</span></div></article></a>`;
   }).join('\n');
 }
 
@@ -53,6 +65,7 @@ for (const file of articleFiles) {
   d.site_footer = renderTemplate('footer.html', { prefix: '..' });
   const tocMatches = [...d.content.matchAll(/<h2[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)];
   d.toc = tocMatches.map(([, id, title]) => `<a href="#${escapeHtml(id)}">${title}</a>`).join('');
+  d.scripts = versionScripts(d.scripts);
   fs.writeFileSync(path.join(root, 'articles', `${stem}.html`), renderTemplate('article.html', d), 'utf8');
 }
 
@@ -87,12 +100,13 @@ for (const p of walkHtml(root)) {
   );
   raw = raw.replace(/<head>([\s\S]*?)<\/head>/, (_, inner) => `<head>${headStyles(inner, prefix)}</head>`);
   raw = raw.replace(/<script[^>]*partners\.js[^>]*><\/script>/g, '');
-  raw = raw.replace(/<script src="[^"]*design\.js" defer><\/script>/g, '');
+  raw = raw.replace(/<script[^>]*design\.js[^>]*><\/script>/g, '');
+  raw = versionScripts(raw);
   raw = raw.replace(
     /(<script[^>]*main\.20260902-2041\.js[^>]*><\/script>)/,
-    `<script src="${prefix}/assets/js/partners.js" defer></script>$1`
+    `<script src="${prefix}/assets/js/partners.js?v=${ASSET_VER}" defer></script>$1`
   );
-  raw = raw.replace('</body>', `<script src="${prefix}/assets/js/design.js" defer></script></body>`);
+  raw = raw.replace('</body>', `<script src="${prefix}/assets/js/design.js?v=${ASSET_VER}" defer></script></body>`);
 
   // Pre-render static guide cards into blog.html for zero-JS crawlability
   if (path.basename(p) === 'blog.html' && path.dirname(p) === root) {

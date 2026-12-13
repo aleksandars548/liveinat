@@ -540,7 +540,7 @@
     banner.className = 'consent-banner';
     banner.setAttribute('role','dialog');
     banner.setAttribute('aria-label','Analytics privacy choice');
-    banner.innerHTML = '<div><strong>Your privacy, your choice</strong><p>LiveInAustria uses optional Google Analytics to understand which guides are useful. Analytics will not load unless you accept.</p></div><div class="consent-actions"><button class="button secondary" type="button" data-consent="reject">Reject analytics</button><button class="button" type="button" data-consent="accept">Accept analytics</button><a href="' + pathPrefix() + 'privacy-policy.html">Privacy</a></div>';
+    banner.innerHTML = '<div><strong>Your privacy, your choice</strong><p>LiveInAustria uses optional Google Analytics to understand which guides are useful. Analytics will not load unless you accept.</p></div><div class="consent-actions"><button class="button secondary" type="button" data-consent="reject">Reject analytics</button><button class="button" type="button" data-consent="accept">Accept analytics</button><a href="/privacy-policy.html">Privacy</a></div>';
     document.body.appendChild(banner);
     banner.addEventListener('click', function(event){
       var action = event.target.getAttribute('data-consent');
@@ -622,7 +622,7 @@
     var regularSvRate = isMarginal ? 0 : (0.0387 + 0.1025 + cfg.avRate(gross) + 0.005 + wbfRate);
     var regularMonthlySv = regularSvBase * regularSvRate;
 
-    var annualTaxableRegular = Math.max(0, (gross - regularMonthlySv) * 12);
+    var annualTaxableRegular = Math.max(0, (gross - regularMonthlySv) * 12 - (isMarginal ? 0 : 132));
     var annualRegularTax = 0;
     var prevLimit = 0;
     for (var i = 0; i < cfg.brackets.length; i++) {
@@ -708,7 +708,7 @@
         '<tr><td><strong>Estimated net pay</strong></td><td><strong>' + euro(r.regularMonthlyNet) + '</strong></td><td><strong>' + euro(r.annualNet) + '</strong></td></tr>' +
         '</tbody></table>' +
         marginalNote +
-        '<p class="salary-note"><strong>Estimate only:</strong> Based on published BMF ' + escapeHtml(r.year) + ' income tax brackets, standard <em>Verkehrsabsetzbetrag</em> and ÖGK employee contribution rates for standard employees without children, commuter allowances (<em>Pendlerpauschale</em>) or taxable benefits. Always confirm exact payroll figures with the <a href="https://bruttonetto.arbeiterkammer.at/" rel="noopener">Arbeiterkammer calculator ↗</a>.</p>' +
+        '<p class="salary-note"><strong>Estimate only:</strong> Based on published BMF ' + escapeHtml(r.year) + ' income tax brackets, the automatic €132 <em>Werbungskostenpauschale</em>, standard <em>Verkehrsabsetzbetrag</em> and ÖGK employee rates for standard employees without children, commuter allowances (<em>Pendlerpauschale</em>) or taxable benefits. 13th/14th pay is shown as the average of both special payments; lower incomes may also qualify for an additional <em>Zuschlag</em> via annual FinanzOnline assessment. Always verify exact figures with the <a href="https://bruttonetto.arbeiterkammer.at/" rel="noopener">Arbeiterkammer calculator ↗</a>.</p>' +
         '</div>';
     }
 

@@ -35,4 +35,5 @@
 .partner-card p{font-size:13px;color:#334758;margin:0}
 .partner-card a.button{align-self:flex-start;margin-top:6px;font-size:13px;padding:8px 14px;text-decoration:none}
 .partner-disclosure{font-size:12px;color:#4d6072;margin:10px 0 0}
+.persona-builder .persona-result>span{display:block;width:auto;height:auto;border-radius:0;background:none;color:#334758;font-size:12px;font-weight:400;margin:6px 0 0}
 @media(max-width:760px){.salary-calc-controls,.salary-kpis,.partner-grid{grid-template-columns:1fr}}

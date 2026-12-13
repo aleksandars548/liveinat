@@ -290,7 +290,7 @@ window.LIA_ARTICLES = [
   {
     slug: "klimaticket-public-transport-austria",
     title: "KlimaTicket & Public Transport in Austria",
-    description: "Compare KlimaTicket Ö (€1,400 Classic / €1,050 Jugend), regional passes, Vienna Jahreskarte and ÖBB Vorteilscard (€73 / €21).",
+    description: "Compare KlimaTicket Ö (€1,400 in 2026 / €1,428 from Jan 2027), regional passes, Vienna Jahreskarte and ÖBB Vorteilscard (€73 / €21).",
     category: "Life in Austria",
     readingTime: "6 min read",
     updated: "2026-12-13",

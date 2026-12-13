@@ -91,7 +91,7 @@ window.LIA_PARTNERS = {
   magenta_internet: {
     name: "Magenta Home Internet",
     category: "telecom",
-    officialUrl: "https://www.magenta.at/internet",
+    officialUrl: "https://www.magenta.at/internet/internettarife",
     affiliateUrl: ""
   },
   drei_internet: {
@@ -135,7 +135,7 @@ window.LIA_PARTNERS = {
   lingoda_german: {
     name: "Lingoda Online German",
     category: "german",
-    officialUrl: "https://www.lingoda.com/en/learn-german-online/",
+    officialUrl: "https://www.lingoda.com/en/german/",
     affiliateUrl: ""
   },
   taxefy: {

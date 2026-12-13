@@ -49,9 +49,9 @@ if (jsonFiles.length < 29) errors.push(`Expected >=29 article JSONs, found ${jso
 for (const f of jsonFiles) {
   const stem = path.basename(f, '.json');
   const d = JSON.parse(fs.readFileSync(path.join(root, 'content/articles', f), 'utf8'));
-  const out = fs.readFileSync(path.join(root, 'articles', `${stem}.html`), 'utf8');
-  if (!out.includes(d.content)) errors.push(`Compiled article out of sync with JSON: ${stem}`);
-  if (!out.includes(d.header) || !out.includes(d.breadcrumbs)) errors.push(`Header/breadcrumbs mismatch: ${stem}`);
+  const out = fs.readFileSync(path.join(root, 'articles', `${stem}.html`), 'utf8').replace(/\r\n/g, '\n');
+  if (!out.includes(d.content.replace(/\r\n/g, '\n'))) errors.push(`Compiled article out of sync with JSON: ${stem}`);
+  if (!out.includes(d.header.replace(/\r\n/g, '\n')) || !out.includes(d.breadcrumbs.replace(/\r\n/g, '\n'))) errors.push(`Header/breadcrumbs mismatch: ${stem}`);
 }
 
 // 3. Full 48-page HTML & SEO checks

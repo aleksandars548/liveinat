@@ -23,7 +23,7 @@ function escapeHtml(value) {
   }[ch]));
 }
 
-const ASSET_VER = '20261213v4';
+const ASSET_VER = '20261213v5';
 
 function headStyles(head, prefix) {
   const cleaned = head.replace(/<link[^>]*href="[^"]*design\.css[^"]*"[^>]*>/g, '').trimEnd();
@@ -43,7 +43,7 @@ function renderStaticBlogCards() {
   return list.map(a => {
     const href = a.url.startsWith('/') ? a.url.slice(1) : a.url;
     const isCompare = href.startsWith('comparisons/');
-    const isTool = href.includes('salary-calculator');
+    const isTool = href.includes('salary-calculator') || href.includes('red-white-red-card') || href.includes('freelancing-self-employment');
     const typePill = isCompare
       ? '<span class="tag type-compare">Comparison</span>'
       : (isTool ? '<span class="tag type-tool">Interactive Tool</span>' : '');

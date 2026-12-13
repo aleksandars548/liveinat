@@ -159,7 +159,7 @@
   function articleCard(article) {
     var url = localPath(article.url);
     var isCompare = String(article.url || '').indexOf('/comparisons/') !== -1;
-    var isTool = String(article.url || '').indexOf('salary-calculator') !== -1;
+    var isTool = String(article.url || '').indexOf('salary-calculator') !== -1 || String(article.url || '').indexOf('red-white-red-card') !== -1 || String(article.url || '').indexOf('freelancing-self-employment') !== -1;
     var typePill = isCompare
       ? '<span class="tag type-compare">Comparison</span>'
       : (isTool ? '<span class="tag type-tool">Interactive Tool</span>' : '');
@@ -770,6 +770,216 @@
     render();
   }
 
+  function setupRwrCalculator() {
+    var rootEl = document.querySelector('[data-rwr-calculator]');
+    if (!rootEl) return;
+    var catEl = rootEl.querySelector('#rwr-category');
+    var qualEl = rootEl.querySelector('#rwr-qual');
+    var expGenEl = rootEl.querySelector('#rwr-exp-gen');
+    var expAtEl = rootEl.querySelector('#rwr-exp-at');
+    var deEl = rootEl.querySelector('#rwr-german');
+    var enEl = rootEl.querySelector('#rwr-english');
+    var extraEl = rootEl.querySelector('#rwr-extra');
+    var ageEl = rootEl.querySelector('#rwr-age');
+    var extraLabel = rootEl.querySelector('[data-rwr-extra-label]');
+    var resultEl = rootEl.querySelector('#rwr-result');
+
+    function populateOptions() {
+      var cat = catEl.value;
+      var qPrev = qualEl.value;
+      var aPrev = ageEl.value;
+      var ePrev = extraEl.value;
+      if (cat === 'vhq') {
+        qualEl.innerHTML =
+          '<option value="20">4-year university degree (20 pts)</option>' +
+          '<option value="30" selected>MINT / STEM university degree (30 pts)</option>' +
+          '<option value="40">PhD / Habilitation (40 pts)</option>' +
+          '<option value="0">No 4-year university degree (0 pts)</option>';
+        ageEl.innerHTML =
+          '<option value="20" selected>Up to age 35 (20 pts)</option>' +
+          '<option value="15">Age 36–40 (15 pts)</option>' +
+          '<option value="10">Age 41–45 (10 pts)</option>' +
+          '<option value="0">Over age 45 (0 pts)</option>';
+        if (extraLabel) extraLabel.textContent = 'Studies in Austria';
+        extraEl.innerHTML =
+          '<option value="0" selected>No studies in Austria (0 pts)</option>' +
+          '<option value="5">Completed 2nd stage / half degree in Austria (5 pts)</option>' +
+          '<option value="10">Completed full degree in Austria (10 pts)</option>';
+      } else if (cat === 'shortage') {
+        qualEl.innerHTML =
+          '<option value="30" selected>Completed vocational training / degree in shortage occupation (30 pts)</option>' +
+          '<option value="0">No matching formal qualification (0 pts)</option>';
+        ageEl.innerHTML =
+          '<option value="15" selected>Up to age 30 (15 pts)</option>' +
+          '<option value="10">Age 31–40 (10 pts)</option>' +
+          '<option value="5">Age 41–50 (5 pts)</option>' +
+          '<option value="0">Over age 50 (0 pts)</option>';
+        if (extraLabel) extraLabel.textContent = 'Bonus (English corporate language / other B1)';
+        extraEl.innerHTML =
+          '<option value="0" selected>None (0 pts)</option>' +
+          '<option value="5">Corporate language English OR B1 FR/ES/BCS (+5 pts)</option>' +
+          '<option value="10">Corporate language English + B1 FR/ES/BCS (+10 pts)</option>';
+      } else {
+        qualEl.innerHTML =
+          '<option value="30" selected>University degree ≥ 3 years (30 pts)</option>' +
+          '<option value="25">General university entrance qualification (25 pts)</option>' +
+          '<option value="20">Completed vocational training / special skills (20 pts)</option>' +
+          '<option value="0">None of the above (0 pts)</option>';
+        ageEl.innerHTML =
+          '<option value="15" selected>Up to age 30 (15 pts)</option>' +
+          '<option value="10">Age 31–40 (10 pts)</option>' +
+          '<option value="5">Age 41–50 (5 pts)</option>' +
+          '<option value="0">Over age 50 (0 pts)</option>';
+        if (extraLabel) extraLabel.textContent = 'Bonus (English corporate language / other B1)';
+        extraEl.innerHTML =
+          '<option value="0" selected>None (0 pts)</option>' +
+          '<option value="5">Corporate language English OR B1 FR/ES/BCS (+5 pts)</option>' +
+          '<option value="10">Corporate language English + B1 FR/ES/BCS (+10 pts)</option>';
+      }
+      if ([].some.call(qualEl.options, function (o) { return o.value === qPrev; })) qualEl.value = qPrev;
+      if ([].some.call(ageEl.options, function (o) { return o.value === aPrev; })) ageEl.value = aPrev;
+      if ([].some.call(extraEl.options, function (o) { return o.value === ePrev; })) extraEl.value = ePrev;
+    }
+
+    function render() {
+      var cat = catEl.value;
+      var passMark = cat === 'vhq' ? 70 : 55;
+      var maxScore = cat === 'vhq' ? 100 : 90;
+      var qualPts = Number(qualEl.value) || 0;
+      var genYrs = Math.max(0, Math.min(30, Number(expGenEl.value) || 0));
+      var atYrs = Math.max(0, Math.min(30, Number(expAtEl.value) || 0));
+      var expPts = cat === 'vhq'
+        ? Math.min(20, Math.round((genYrs + atYrs) * 2))
+        : Math.min(20, Math.round(genYrs * 2 + atYrs * 4));
+      var dePts = Number(deEl.value) || 0;
+      var enPts = Number(enEl.value) || 0;
+      var extraVal = Number(extraEl.value) || 0;
+      var langPts = cat === 'vhq'
+        ? Math.min(10, Math.max(dePts, enPts))
+        : Math.min(25, dePts + enPts + (extraVal >= 10 ? 5 : 0));
+      var bonusPts = cat === 'vhq'
+        ? extraVal
+        : (extraVal >= 5 ? 5 : 0);
+      var agePts = Number(ageEl.value) || 0;
+      var total = Math.min(maxScore, qualPts + expPts + langPts + agePts + bonusPts);
+      var meets = total >= passMark;
+      var diff = Math.abs(total - passMark);
+      var pct = Math.min(100, Math.round((total / maxScore) * 100));
+      var catHint = cat === 'vhq'
+        ? 'Qualifies for a 6-month Job Seeker Visa to look for a matching role in Austria.'
+        : (cat === 'shortage'
+          ? 'Also requires a binding job offer in an official Shortage Occupation (Mangelberuf) at collective agreement pay.'
+          : 'Also requires a binding job offer meeting the indexed statutory minimum gross salary + AMS labor-market check.');
+
+      resultEl.innerHTML =
+        '<div class="salary-breakdown">' +
+        '<div class="salary-kpis">' +
+        '<div class="salary-kpi"><span>Estimated RWR Score</span><strong>' + total + ' / ' + maxScore + '</strong><small>Based on official criteria</small></div>' +
+        '<div class="salary-kpi"><span>Category Pass Mark</span><strong>' + passMark + ' pts</strong><small>Minimum required</small></div>' +
+        '<div class="salary-kpi" style="' + (meets ? 'background:var(--emerald-bg);border-color:rgba(13,122,88,0.25)' : 'background:var(--amber-bg);border-color:#f0d7a0') + '"><span>Threshold Status</span><strong>' + (meets ? 'Meets (+' + diff + ' pts)' : 'Needs +' + diff + ' pts') + '</strong><small>' + (meets ? 'Above minimum score' : 'Below minimum score') + '</small></div>' +
+        '</div>' +
+        '<div class="checklist-progress-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" style="margin-bottom:16px"><div class="checklist-progress-fill" style="width:' + pct + '%"></div></div>' +
+        '<table class="salary-table"><thead><tr><th>Scoring criterion</th><th>Earned</th><th>Max</th></tr></thead><tbody>' +
+        '<tr><td>Qualifications &amp; education</td><td>' + qualPts + '</td><td>' + (cat === 'vhq' ? '40' : '30') + '</td></tr>' +
+        '<tr><td>Relevant work experience</td><td>' + expPts + '</td><td>20</td></tr>' +
+        '<tr><td>Certified language skills</td><td>' + langPts + '</td><td>' + (cat === 'vhq' ? '10' : '25') + '</td></tr>' +
+        '<tr><td>Age</td><td>' + agePts + '</td><td>' + (cat === 'vhq' ? '20' : '15') + '</td></tr>' +
+        '<tr><td>' + (cat === 'vhq' ? 'Studies in Austria' : 'Corporate English bonus') + '</td><td>' + bonusPts + '</td><td>' + (cat === 'vhq' ? '10' : '5') + '</td></tr>' +
+        '<tr><td><strong>Total Estimated Score</strong></td><td><strong>' + total + '</strong></td><td><strong>' + maxScore + '</strong></td></tr>' +
+        '</tbody></table>' +
+        '<p class="salary-note"><strong>Note:</strong> ' + catHint + ' Always verify your final documentary points directly in the official <a href="https://www.migration.gv.at/en/service-and-links/points-calculator/" rel="noopener">Migration Austria Points Calculator ↗</a>.</p>' +
+        '</div>';
+    }
+
+    catEl.addEventListener('change', function () { populateOptions(); render(); });
+    [qualEl, expGenEl, expAtEl, deEl, enEl, extraEl, ageEl].forEach(function (el) {
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+    populateOptions();
+    render();
+  }
+
+  function setupSvsCalculator() {
+    var rootEl = document.querySelector('[data-svs-calculator]');
+    if (!rootEl) return;
+    var profitEl = rootEl.querySelector('#svs-profit');
+    var yearEl = rootEl.querySelector('#svs-year');
+    var typeEl = rootEl.querySelector('#svs-type');
+    var resultEl = rootEl.querySelector('#svs-result');
+
+    function fmt(n) { return '€' + Math.round(n).toLocaleString('en-US'); }
+
+    function render() {
+      var profit = Math.max(0, Number(profitEl.value) || 0);
+      var year = yearEl ? yearEl.value : '2026';
+      var type = typeEl ? typeEl.value : 'gewerbe';
+      var minAnnualBase = 551.10 * 12; // €6,613.20
+      var maxAnnualBase = 8085 * 12;   // €97,020.00
+      var accidentAnnual = 12.95 * 12; // €155.40
+      var exemptNs = (type === 'ns' && profit <= minAnnualBase);
+
+      var svsBase = exemptNs ? 0 : Math.min(maxAnnualBase, Math.max(minAnnualBase, profit));
+      var svsPv = svsBase * 0.1850;
+      var svsKv = svsBase * 0.0680;
+      var svsBv = svsBase * 0.0153;
+      var svsUv = exemptNs ? 0 : accidentAnnual;
+      var totalSvs = svsPv + svsKv + svsBv + svsUv;
+
+      var minProvisionalSvs = (minAnnualBase * 0.2683) + accidentAnnual;
+      var nachzahlungRisk = exemptNs ? 0 : Math.max(0, totalSvs - minProvisionalSvs);
+
+      var profitAfterSvs = Math.max(0, profit - totalSvs);
+      var grundfreibetrag = Math.min(profitAfterSvs, 33000) * 0.15;
+      var taxable = Math.max(0, profitAfterSvs - grundfreibetrag);
+
+      var brackets = year === '2027'
+        ? [[13846, 0], [22491, 0.20], [37285, 0.30], [71960, 0.40], [107236, 0.48], [1000000, 0.50], [Infinity, 0.55]]
+        : [[13539, 0], [21992, 0.20], [36458, 0.30], [70365, 0.40], [104859, 0.48], [1000000, 0.50], [Infinity, 0.55]];
+      var tax = 0, prev = 0;
+      for (var i = 0; i < brackets.length; i++) {
+        var upper = brackets[i][0], rate = brackets[i][1];
+        if (taxable > prev) {
+          tax += (Math.min(taxable, upper) - prev) * rate;
+          prev = upper;
+        }
+      }
+      var annualNet = Math.max(0, profit - totalSvs - tax);
+      var monthlyNet = annualNet / 12;
+
+      var netPct = profit > 0 ? Math.round((annualNet / profit) * 100) : 0;
+      var svsPct = profit > 0 ? Math.round((totalSvs / profit) * 100) : 0;
+      var taxPct = profit > 0 ? Math.max(0, 100 - netPct - svsPct) : 0;
+
+      resultEl.innerHTML =
+        '<div class="salary-breakdown">' +
+        '<div class="salary-kpis">' +
+        '<div class="salary-kpi"><span>Estimated Monthly Net</span><strong>' + fmt(monthlyNet) + '</strong><small>After SVS &amp; income tax</small></div>' +
+        '<div class="salary-kpi"><span>Annual SVS Total</span><strong>' + fmt(totalSvs) + '</strong><small>' + (exemptNs ? 'Exempt ≤ €6,613.20 (NS)' : fmt(totalSvs / 4) + ' / quarter avg') + '</small></div>' +
+        '<div class="salary-kpi"><span>Estimated Annual Net</span><strong>' + fmt(annualNet) + '</strong><small>From ' + fmt(profit) + ' pre-SVS profit</small></div>' +
+        '</div>' +
+        '<div class="salary-bar-wrap" aria-label="Profit breakdown">' +
+        '<div class="salary-bar"><span class="salary-bar-net" style="width:' + netPct + '%"></span><span class="salary-bar-sv" style="width:' + svsPct + '%"></span><span class="salary-bar-tax" style="width:' + taxPct + '%"></span></div>' +
+        '<div class="salary-bar-legend"><span><i class="salary-bar-net"></i>Net take-home ' + netPct + '%</span><span><i class="salary-bar-sv"></i>SVS ' + svsPct + '%</span><span><i class="salary-bar-tax"></i>Income tax ' + taxPct + '%</span></div>' +
+        '</div>' +
+        '<table class="salary-table"><thead><tr><th>Component (' + escapeHtml(year) + ' EPU Estimate)</th><th>Monthly avg</th><th>Annual</th></tr></thead><tbody>' +
+        '<tr><td>Business profit before SVS</td><td>' + fmt(profit / 12) + '</td><td>' + fmt(profit) + '</td></tr>' +
+        '<tr><td>SVS contributions (26.83% + €12.95/mo UV)</td><td>−' + fmt(totalSvs / 12) + '</td><td>−' + fmt(totalSvs) + '</td></tr>' +
+        '<tr><td>Basic 15% <em>Grundfreibetrag</em> (tax-free, max €4,950)</td><td>' + fmt(grundfreibetrag / 12) + '</td><td>' + fmt(grundfreibetrag) + '</td></tr>' +
+        '<tr><td>Estimated income tax (' + escapeHtml(year) + ' BMF brackets)</td><td>−' + fmt(tax / 12) + '</td><td>−' + fmt(tax) + '</td></tr>' +
+        '<tr><td><strong>Estimated Net Take-Home</strong></td><td><strong>' + fmt(monthlyNet) + '</strong></td><td><strong>' + fmt(annualNet) + '</strong></td></tr>' +
+        '<tr><td><em>Year 3 SVS Nachzahlung reserve vs. startup minimum</em></td><td><em>' + fmt(nachzahlungRisk / 12) + '</em></td><td><em>' + fmt(nachzahlungRisk) + '</em></td></tr>' +
+        '</tbody></table>' +
+        '<p class="salary-note"><strong>Estimate only:</strong> Models standard Austrian GSVG SVS rates (18.50% PV, 6.80% KV, 1.53% BV, €12.95/mo UV), the automatic 15% <em>Grundfreibetrag</em> up to €33,000 profit, and ' + escapeHtml(year) + ' BMF income tax brackets. Excludes WKO chamber dues, VAT (free ≤ €55,000 gross), investment-based <em>Gewinnfreibetrag</em>, and personal family/commuter credits. Always confirm exact filings with an Austrian <em>Steuerberater</em> or <a href="https://www.svs.at/" rel="noopener">SVS ↗</a>.</p>' +
+        '</div>';
+    }
+
+    profitEl.addEventListener('input', render);
+    if (yearEl) yearEl.addEventListener('change', render);
+    if (typeEl) typeEl.addEventListener('change', render);
+    render();
+  }
+
   function setupPartnerLinks() {
     var partners = window.LIA_PARTNERS || {};
     document.querySelectorAll('[data-partner-key]').forEach(function (el) {
@@ -814,6 +1024,8 @@
   setupTools();
   setupMovingChecklist();
   setupSalaryCalculator();
+  setupRwrCalculator();
+  setupSvsCalculator();
   setupPartnerLinks();
   setupBackToTop();
   setupToc();

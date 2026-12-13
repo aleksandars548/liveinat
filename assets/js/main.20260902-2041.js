@@ -120,7 +120,7 @@
       '<li><a href="' + prefix + 'editorial-policy.html">Editorial policy</a></li>' +
       '<li><a href="' + prefix + 'contact.html">Contact</a></li>' +
       '<li><a href="' + prefix + 'affiliate-disclosure.html">How we may make money</a></li></ul></div>' +
-      '<div class="footer-col footer-cta-col"><div class="footer-cta"><strong>New to Austria?</strong><p>Use the step-by-step moving checklist and keep your setup in one place.</p><a href="' + prefix + 'austria-moving-checklist.html">Open free checklist →</a></div></div>' +
+      '<div class="footer-col footer-cta-col"><div class="footer-cta"><strong>New to Austria?</strong><p>Use the step-by-step moving checklist and keep your setup in one place.</p><a href="' + prefix + 'austria-moving-checklist.html">Open free checklist</a></div></div>' +
       '</div>' +
       '<div class="footer-bottom"><span>© 2026 LiveInAustria.com</span><span>Independent guide — not a government website.</span><span><a href="' + prefix + 'privacy-policy.html">Privacy</a> · <a href="' + prefix + 'disclaimer.html">Disclaimer</a></span></div>' +
       '</div></footer>';
@@ -778,7 +778,7 @@
         '<tr><td><strong>Estimated net pay</strong></td><td><strong>' + euro(r.regularMonthlyNet) + '</strong></td><td><strong>' + euro(r.annualNet) + '</strong></td></tr>' +
         '</tbody></table>' +
         marginalNote +
-        '<p class="salary-note"><strong>Estimate only:</strong> Based on published BMF ' + escapeHtml(r.year) + ' income tax brackets, the automatic €132 <em>Werbungskostenpauschale</em>, standard <em>Verkehrsabsetzbetrag</em> and ÖGK employee rates for standard employees without children, commuter allowances (<em>Pendlerpauschale</em>) or taxable benefits. 13th/14th pay is shown as the average of both special payments; lower incomes may also qualify for an additional <em>Zuschlag</em> via annual FinanzOnline assessment. Always verify exact figures with the <a href="https://bruttonetto.arbeiterkammer.at/" rel="noopener">Arbeiterkammer calculator ↗</a>.</p>' +
+        '<p class="salary-note"><strong>Estimate only:</strong> Based on published BMF ' + escapeHtml(r.year) + ' income tax brackets, the automatic €132 <em>Werbungskostenpauschale</em>, standard <em>Verkehrsabsetzbetrag</em> and ÖGK employee rates for standard employees without children, commuter allowances (<em>Pendlerpauschale</em>) or taxable benefits. 13th/14th pay is shown as the average of both special payments; lower incomes may also qualify for an additional <em>Zuschlag</em> via annual FinanzOnline assessment. Always verify exact figures with the <a href="https://bruttonetto.arbeiterkammer.at/" rel="noopener">Arbeiterkammer calculator</a>.</p>' +
         '</div>';
     }
 
@@ -905,7 +905,7 @@
         '<tr><td>' + (cat === 'vhq' ? 'Studies in Austria' : 'Corporate English bonus') + '</td><td>' + bonusPts + '</td><td>' + (cat === 'vhq' ? '10' : '5') + '</td></tr>' +
         '<tr><td><strong>Total Estimated Score</strong></td><td><strong>' + total + '</strong></td><td><strong>' + maxScore + '</strong></td></tr>' +
         '</tbody></table>' +
-        '<p class="salary-note"><strong>Note:</strong> ' + catHint + ' Always verify your final documentary points directly in the official <a href="https://www.migration.gv.at/en/service-and-links/points-calculator/" rel="noopener">Migration Austria Points Calculator ↗</a>.</p>' +
+        '<p class="salary-note"><strong>Note:</strong> ' + catHint + ' Always verify your final documentary points directly in the official <a href="https://www.migration.gv.at/en/service-and-links/points-calculator/" rel="noopener">Migration Austria Points Calculator</a>.</p>' +
         '</div>';
     }
 
@@ -988,7 +988,7 @@
         '<tr><td><strong>Estimated Net Take-Home</strong></td><td><strong>' + fmt(monthlyNet) + '</strong></td><td><strong>' + fmt(annualNet) + '</strong></td></tr>' +
         '<tr><td><em>Year 3 SVS Nachzahlung reserve vs. startup minimum</em></td><td><em>' + fmt(nachzahlungRisk / 12) + '</em></td><td><em>' + fmt(nachzahlungRisk) + '</em></td></tr>' +
         '</tbody></table>' +
-        '<p class="salary-note"><strong>Estimate only:</strong> Models standard Austrian GSVG SVS rates (18.50% PV, 6.80% KV, 1.53% BV, €12.95/mo UV), the automatic 15% <em>Grundfreibetrag</em> up to €33,000 profit, and ' + escapeHtml(year) + ' BMF income tax brackets. Excludes WKO chamber dues, VAT (free ≤ €55,000 gross), investment-based <em>Gewinnfreibetrag</em>, and personal family/commuter credits. Always confirm exact filings with an Austrian <em>Steuerberater</em> or <a href="https://www.svs.at/" rel="noopener">SVS ↗</a>.</p>' +
+        '<p class="salary-note"><strong>Estimate only:</strong> Models standard Austrian GSVG SVS rates (18.50% PV, 6.80% KV, 1.53% BV, €12.95/mo UV), the automatic 15% <em>Grundfreibetrag</em> up to €33,000 profit, and ' + escapeHtml(year) + ' BMF income tax brackets. Excludes WKO chamber dues, VAT (free ≤ €55,000 gross), investment-based <em>Gewinnfreibetrag</em>, and personal family/commuter credits. Always confirm exact filings with an Austrian <em>Steuerberater</em> or <a href="https://www.svs.at/" rel="noopener">SVS</a>.</p>' +
         '</div>';
     }
 

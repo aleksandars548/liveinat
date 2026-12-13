@@ -249,6 +249,70 @@ input:focus, select:focus, textarea:focus {
   color: var(--blue-dark) !important;
 }
 
+/* Bespoke Vector Arrow & External-Link Icons (Replaces Raw Unicode → and ↗) */
+.gov-section-heading > a::after,
+.text-link::after,
+.home-button.primary::after,
+.blog-spot-cta::after,
+.calc-spot-meta > span:last-child::after,
+.source-policy a::after,
+.inline-cta span::after,
+.process-step a::after,
+.side-card a::after {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 6px;
+  vertical-align: -2px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m13 6 6 6-6 6'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m13 6 6 6-6 6'/%3E%3C/svg%3E") no-repeat center / contain;
+  transition: transform var(--transition);
+}
+.gov-section-heading > a:hover::after,
+.text-link:hover::after,
+.home-button.primary:hover::after,
+.blog-spot-card:hover .blog-spot-cta::after,
+.calc-spot-card:hover .calc-spot-meta > span:last-child::after,
+.source-policy a:hover::after,
+.inline-cta:hover span::after,
+.process-step a:hover::after,
+.side-card a:hover::after {
+  transform: translateX(3px);
+}
+
+.table-link::after,
+.answer-actions a[href^="http"]::after,
+.partner-card a[href^="http"]::after,
+.official-tool-card a[href^="http"]::after,
+.official-sources a > b::after,
+.source-card a[href^="http"]::after {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-left: 6px;
+  vertical-align: -1.5px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7'/%3E%3Cpath d='M8 7h9v9'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7'/%3E%3Cpath d='M8 7h9v9'/%3E%3C/svg%3E") no-repeat center / contain;
+  transition: transform var(--transition);
+}
+.table-link:hover::after,
+.answer-actions a[href^="http"]:hover::after,
+.partner-card a[href^="http"]:hover::after,
+.official-tool-card a[href^="http"]:hover::after,
+.official-sources a:hover > b::after,
+.source-card a[href^="http"]:hover::after {
+  transform: translate(1.5px, -1.5px);
+}
+.official-tool-card a[href^="http"]::after {
+  /* External icon takes precedence over generic primary arrow */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7'/%3E%3Cpath d='M8 7h9v9'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7'/%3E%3Cpath d='M8 7h9v9'/%3E%3C/svg%3E");
+}
+
 /* Reading Progress Bar (Articles) */
 .reading-progress {
   position: fixed;

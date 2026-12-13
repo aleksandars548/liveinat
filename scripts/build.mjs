@@ -23,7 +23,7 @@ function escapeHtml(value) {
   }[ch]));
 }
 
-const ASSET_VER = '20261213v8';
+const ASSET_VER = '20261213v9';
 
 function headStyles(head, prefix) {
   const cleaned = head.replace(/<link[^>]*href="[^"]*design\.css[^"]*"[^>]*>/g, '').trimEnd();

@@ -596,7 +596,7 @@
     banner.className = 'consent-banner';
     banner.setAttribute('role','dialog');
     banner.setAttribute('aria-label','Analytics privacy choice');
-    banner.innerHTML = '<div><strong>Your privacy, your choice</strong><p>LiveInAustria uses optional Google Analytics to understand which guides are useful. Analytics will not load unless you accept.</p></div><div class="consent-actions"><button class="button secondary" type="button" data-consent="reject">Reject analytics</button><button class="button" type="button" data-consent="accept">Accept analytics</button><a href="/privacy-policy.html">Privacy</a></div>';
+    banner.innerHTML = '<div><strong>Analytics cookies</strong><p>Optional Google Analytics helps us improve guides. Nothing loads unless you accept.</p></div><div class="consent-actions"><button class="button secondary" type="button" data-consent="reject">Decline</button><button class="button" type="button" data-consent="accept">Accept</button><a href="/privacy-policy.html">Privacy</a></div>';
     document.body.appendChild(banner);
     banner.addEventListener('click', function(event){
       var action = event.target.getAttribute('data-consent');

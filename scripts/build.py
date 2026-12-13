@@ -3,7 +3,7 @@ from pathlib import Path
 from string import Template
 import re,json,html
 root=Path(__file__).resolve().parents[1]
-ASSET_VER='20261213v8'
+ASSET_VER='20261213v9'
 def template(name,**data):return Template((root/'templates'/name).read_text(encoding='utf-8').strip()).substitute(**data)
 def head_styles(head,prefix):
     head=re.sub(r'<link[^>]*href="[^"]*design\.css[^"]*"[^>]*>','',head)

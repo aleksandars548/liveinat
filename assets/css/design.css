@@ -2427,33 +2427,38 @@ input:focus, select:focus, textarea:focus {
 .back-to-top.is-hidden-near-footer { opacity: 0 !important; pointer-events: none !important; }
 .back-to-top:hover { background: var(--blue) !important; }
 
-/* Consent Banner */
+/* Compact Corner Consent Card (Austrian GDPR / TKG Compliant, Non-Intrusive) */
 .consent-banner {
   position: fixed;
   left: 16px;
-  right: 16px;
+  right: auto !important;
   bottom: 16px;
   z-index: 90;
-  max-width: 960px;
-  margin-inline: auto;
-  background: var(--white) !important;
+  width: min(336px, calc(100vw - 32px));
+  max-width: 336px !important;
+  margin: 0 !important;
+  background: rgba(255, 255, 255, 0.97) !important;
+  backdrop-filter: blur(10px);
   color: var(--ink) !important;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
-  padding: 16px 20px;
-  box-shadow: var(--shadow-lg);
+  padding: 13px 15px !important;
+  box-shadow: var(--shadow-md);
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
+  flex-direction: column;
+  align-items: flex-start !important;
+  justify-content: flex-start;
+  gap: 10px !important;
 }
-.consent-banner strong { display: block; color: var(--ink) !important; font-size: 15px; }
-.consent-banner p { margin: 3px 0 0; font-size: 13.5px; color: var(--muted) !important; }
-.consent-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+.consent-banner strong { display: block; color: var(--ink) !important; font-size: 13.5px !important; line-height: 1.25; }
+.consent-banner p { margin: 2px 0 0; font-size: 12.5px !important; line-height: 1.45 !important; color: var(--muted) !important; }
+.consent-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; width: 100%; }
+.consent-actions .button { padding: 7px 12px !important; font-size: 12.5px !important; min-height: 0; }
 .consent-actions > a,
 .consent-banner a {
+  margin-left: auto;
   color: var(--blue) !important;
-  font-size: 13px !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
   text-decoration: underline !important;
 }
@@ -2666,7 +2671,7 @@ input:focus, select:focus, textarea:focus {
   .footer-columns > div:first-child { grid-column: 1 / -1; }
   .gov-footer { padding-bottom: 36px; }
   .gov-bottom { flex-direction: column; align-items: flex-start; gap: 6px; }
-  .consent-banner { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .consent-banner { left: 12px !important; right: 12px !important; bottom: 12px !important; width: auto !important; max-width: none !important; padding: 11px 13px !important; gap: 8px !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

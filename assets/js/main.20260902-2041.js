@@ -156,6 +156,20 @@
     });
   }
 
+  function catIconSvg(cat) {
+    var icons = {
+      Documents: '<path d="M6 2.5h8l4 4V21.5H6zM14 2.5v5h4M9 12h6M9 16h4"/>',
+      Moving: '<circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-5 2-2 5 5-2 2-5Z"/>',
+      Money: '<path d="M3 9h18M5 9v9M9 9v9M15 9v9M19 9v9M3 19.5h18M12 3l9 4H3z"/>',
+      Work: '<path d="M3 7.5h18v13H3zM8 7.5V4h8v3.5M3 12h18"/>',
+      Health: '<path d="M12 21S3.5 16.1 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8C20.5 16.1 12 21 12 21Z"/>',
+      Housing: '<path d="m3 11 9-7 9 7v10h-6v-6H9v6H3z"/>',
+      "German Courses": '<path d="M4 5h16v11H7l-3 3V5z"/>',
+      "Life in Austria": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
+    };
+    return '<span class="card-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24">' + (icons[cat] || icons.Documents) + '</svg></span>';
+  }
+
   function articleCard(article) {
     var url = localPath(article.url);
     var isCompare = String(article.url || '').indexOf('/comparisons/') !== -1;
@@ -164,9 +178,9 @@
       ? '<span class="tag type-compare">Comparison</span>'
       : (isTool ? '<span class="tag type-tool">Interactive Tool</span>' : '');
     return '<a class="card-link" href="' + url + '">' +
-      '<article class="card"><div class="tag-row"><span class="tag">' + escapeHtml(article.category) + '</span>' + typePill + '</div>' +
+      '<article class="card"><div class="tag-row">' + catIconSvg(article.category) + '<span class="tag">' + escapeHtml(article.category) + '</span>' + typePill + '</div>' +
       '<h3>' + escapeHtml(article.title) + '</h3><p>' + escapeHtml(article.description) + '</p>' +
-      '<div class="meta"><span>' + escapeHtml(article.readingTime) + '</span><span>Updated ' + escapeHtml(article.updated) + '</span></div>' +
+      '<div class="meta"><span>' + escapeHtml(article.readingTime) + ' · ' + escapeHtml(article.updated) + '</span><span class="card-read-cue">Read →</span></div>' +
       '</article></a>';
   }
 
@@ -205,7 +219,11 @@
         button.setAttribute("aria-pressed", String(button.dataset.categoryFilter === activeCategory));
       });
       var filtered = window.LIA_ARTICLES.filter(function (article) {
-        var matchesCategory = activeCategory === "All" || article.category === activeCategory;
+        var u = String(article.url || '');
+        var matchesCategory = activeCategory === "All"
+          || (activeCategory === "Interactive Tools" && (u.indexOf('salary-calculator') !== -1 || u.indexOf('red-white-red-card') !== -1 || u.indexOf('freelancing-self-employment') !== -1))
+          || (activeCategory === "Comparisons" && u.indexOf('/comparisons/') !== -1)
+          || article.category === activeCategory;
         var haystack = (article.title + " " + article.description + " " + article.category).toLowerCase();
         return matchesCategory && (!query || haystack.indexOf(query) !== -1);
       });

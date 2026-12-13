@@ -26,8 +26,27 @@
       closeMenu();
       closeDropdowns(null);
       toggle?.focus();
+    } else if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const tag = (document.activeElement?.tagName || '').toLowerCase();
+      if (tag !== 'input' && tag !== 'textarea' && tag !== 'select' && !document.activeElement?.isContentEditable) {
+        const searchInput = document.querySelector('#blog-search') || document.querySelector('#header-search');
+        if (searchInput && searchInput.offsetParent !== null) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      }
     }
   });
+
+  // Compact sticky header on scroll
+  const headerEl = document.querySelector('.gov-header');
+  if (headerEl) {
+    function onScrollHeader() {
+      headerEl.classList.toggle('is-scrolled', window.scrollY > 48);
+    }
+    window.addEventListener('scroll', onScrollHeader, { passive: true });
+    onScrollHeader();
+  }
 
   // Close open desktop dropdowns when clicking outside
   document.addEventListener('click', e => {

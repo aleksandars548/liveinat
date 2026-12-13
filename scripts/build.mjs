@@ -24,10 +24,14 @@ function escapeHtml(value) {
 }
 
 const ASSET_VER = '20261213v9';
+const ADSENSE_SCRIPT = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3315778921859949"\n     crossorigin="anonymous"></script>`;
 
 function headStyles(head, prefix) {
-  const cleaned = head.replace(/<link[^>]*href="[^"]*design\.css[^"]*"[^>]*>/g, '').trimEnd();
-  return `${cleaned}\n<link rel="stylesheet" href="${prefix}/assets/css/design.css?v=${ASSET_VER}">\n`;
+  const cleaned = head
+    .replace(/<link[^>]*href="[^"]*design\.css[^"]*"[^>]*>/g, '')
+    .replace(/<script[^>]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^>]*><\/script>/gi, '')
+    .trimEnd();
+  return `${cleaned}\n<link rel="stylesheet" href="${prefix}/assets/css/design.css?v=${ASSET_VER}">\n${ADSENSE_SCRIPT}\n`;
 }
 
 function versionScripts(html) {

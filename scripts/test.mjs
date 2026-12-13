@@ -134,6 +134,15 @@ for (const p of pages) {
     try { JSON.parse(m[1]); } catch (e) { errors.push(`${rel}: invalid JSON-LD: ${e.message}`); }
   }
 
+  // AdSense verification: exact script inside <head>, strictly once per page
+  const headMatch = raw.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
+  const headHtml = headMatch ? headMatch[1] : '';
+  const adsenseAll = [...raw.matchAll(/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-3315778921859949/gi)].length;
+  const adsenseHead = [...headHtml.matchAll(/<script\s+async\s+src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-3315778921859949"[\s\r\n]+crossorigin="anonymous"><\/script>/g)].length;
+  if (adsenseHead !== 1 || adsenseAll !== 1) {
+    errors.push(`${rel}: expected exact AdSense script once in <head> (head=${adsenseHead}, total=${adsenseAll})`);
+  }
+
   // External images check
   for (const m of raw.matchAll(/<img\b[^>]*>/gi)) {
     const src = getAttr(m[0], 'src') || '';

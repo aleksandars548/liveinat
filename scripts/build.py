@@ -4,10 +4,12 @@ from string import Template
 import re,json,html
 root=Path(__file__).resolve().parents[1]
 ASSET_VER='20261213v9'
+ADSENSE_SCRIPT='<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3315778921859949"\n     crossorigin="anonymous"></script>'
 def template(name,**data):return Template((root/'templates'/name).read_text(encoding='utf-8').strip()).substitute(**data)
 def head_styles(head,prefix):
     head=re.sub(r'<link[^>]*href="[^"]*design\.css[^"]*"[^>]*>','',head)
-    return head.rstrip()+f'\n<link rel="stylesheet" href="{prefix}/assets/css/design.css?v={ASSET_VER}">\n'
+    head=re.sub(r'<script[^>]*pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js[^>]*></script>','',head,flags=re.I)
+    return head.rstrip()+f'\n<link rel="stylesheet" href="{prefix}/assets/css/design.css?v={ASSET_VER}">\n{ADSENSE_SCRIPT}\n'
 def version_scripts(text):
     return re.sub(r'assets/js/(main|articles)\.20260902-2041\.js(?:\?v=[^"]*)?',rf'assets/js/\1.20260902-2041.js?v={ASSET_VER}',text)
 for path in sorted((root/'content/articles').glob('*.json')):

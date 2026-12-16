@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AtAGlance from '../../components/AtAGlance.astro';
+import PartnerCard from '../../components/PartnerCard.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../data/site';
+import { PARTNERS, resolvePartnerHref } from '../../data/partners';
+
+const haLink = resolvePartnerHref(PARTNERS.housinganywhere);
+
+const canonical = 'https://liveinaustria.com/comparisons/short-term-apartments-austria.html';
+const title = 'Short-Term Furnished Apartments in Austria (With Meldezettel) | LiveInAustria';
+const description = 'Compare short-term & mid-term furnished apartments in Vienna, Graz & Salzburg (1–6 months) with Meldezettel registration while searching for a permanent Austrian flat.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Short-Term & Furnished Apartments in Austria (2026): Arrival Housing With Meldezettel',
+    description,
+    datePublished: '2026-12-16',
+    dateModified: '2026-12-16',
+    author: { '@type': 'Organization', name: SITE.author.name, url: 'https://liveinaustria.com/editorial-policy.html' },
+    publisher: { '@type': 'Organization', name: SITE.name, url: 'https://liveinaustria.com/' },
+    mainEntityOfPage: canonical
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://liveinaustria.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Renting in Austria', item: 'https://liveinaustria.com/articles/renting-in-austria.html' },
+      { '@type': 'ListItem', position: 3, name: 'Short-Term Furnished Apartments', item: canonical }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Should I book a short-term furnished apartment before finding a permanent flat in Austria?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Long-term Austrian apartments (usually 3-year fixed leases with 3 months Kaution deposit and often unfurnished—sometimes without a kitchen) are best viewed in person. Booking a 1 to 3 month furnished mid-term apartment first lets you register your Meldezettel, open a local bank account, explore districts in person, and avoid wire-transfer rental scams.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'Can I register my Meldezettel in a short-term furnished apartment in Vienna?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes, as long as the accommodation provider (Unterkunftgeber) signs your official Meldezettel form. Always confirm Meldezettel eligibility in writing before paying a booking deposit—many tourist-only Airbnb listings refuse residence registration.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'How much does a furnished short-term apartment cost in Vienna in 2026?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'In 2026, furnished mid-term rooms in Vienna typically range from €600–€950/month all-inclusive, while private furnished studios and 1-bedroom apartments generally cost €1,150–€1,850/month including utilities, heating, and Wi-Fi.'
+        }
+      }
+    ]
+  }
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogType="article"
+  bodyClass="flagship-article"
+  mainClass="guide-page"
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumbs container" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="/articles/renting-in-austria.html">Renting &amp; Housing</a></li>
+      <li>Short-Term &amp; Furnished Apartments</li>
+    </ol>
+  </nav>
+
+  <header class="article-v3-header">
+    <div class="container">
+      <div class="article-v3-title">
+        <p class="eyebrow">Arrival Housing Strategy · Vienna, Graz &amp; Salzburg</p>
+        <h1>Short-Term Furnished Apartments in Austria (Until You Find a Permanent Flat)</h1>
+        <p class="lead">Do not sign a 3-year Austrian lease sight unseen from abroad. Book a <strong>1–3 month furnished apartment with Meldezettel confirmation</strong> first so you can register your address legally, inspect permanent flats in person, and avoid wire-transfer scams.</p>
+        <div class="article-byline">
+          <span class="author-avatar">{SITE.author.initials}</span>
+          <span>
+            <strong>{SITE.author.name}</strong>
+            <small>Verified {SITE.verifiedMonth} · Practical expat housing comparison</small>
+          </span>
+          <span class="verified-pill"><Icon name="shield-check" size="sm" />Meldezettel-First Checklist</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="wirecutter-bar" style="margin-bottom: 22px;">
+        <span><Icon name="info" size="sm" />We compare verified mid-term housing platforms and Austrian alternatives transparently. Partner links may earn a commission at zero extra cost to you.</span>
+        <a href="/affiliate-disclosure.html">Affiliate disclosure</a>
+      </div>
+
+      <AtAGlance
+        title="Arrival Short-Term Housing in Austria — At a Glance"
+        items={[
+          { label: 'Ideal Bridge Length', value: '1–3 months on arrival' },
+          { label: 'Furnished Room (Vienna)', value: '€600–€950 / mo (all-in)' },
+          { label: 'Furnished Studio / 1-Bed', value: '€1,150–€1,850 / mo (all-in)' },
+          { label: 'Non-Negotiable Check', value: 'Written Meldezettel confirmation' }
+        ]}
+      />
+
+      <PartnerCard
+        partnerKey="housinganywhere"
+        customBadge="Top Pick for 1–6 Month Arrival Flats"
+        customSummary="Search verified furnished rooms, studios, and 1-bedroom apartments in Vienna, Graz, and Salzburg with tenant payment protection—book securely online before landing while you search for your long-term Austrian lease."
+        placement="short-term-housing-hero"
+      />
+
+      <article class="article-content guide-content">
+        <h2 id="why-short-term">Why Almost Every Expat Starts With a Short-Term Furnished Flat</h2>
+        <p>Long-term Austrian apartments on <em>Willhaben</em> or <em>ImmobilienScout24</em> almost always require in-person viewings, Austrian payslips (<em>Lohnzettel</em>), a 3-month deposit (<em>Kaution</em>), and a minimum 1-year commitment on a 3-year fixed contract—and many come completely unfurnished. Starting in a <strong>1–3 month furnished flat</strong> solves four immediate arrival problems:</p>
+        <ul class="check-list">
+          <li><strong>Zero scam risk from abroad:</strong> Escrow-style booking platforms hold your first month’s rent until 48 hours after move-in so you can verify the apartment matches the listing.</li>
+          <li><strong>Immediate Meldezettel registration:</strong> Once your provider signs the <a href="/articles/meldezettel-austria.html">Meldezettel</a> within 3 days, you can immediately open an Austrian AT-IBAN bank account and attend MA 35 / ÖGK appointments.</li>
+          <li><strong>Explore districts in person:</strong> Test rush-hour U-Bahn commutes across <a href="/cities/vienna-districts.html">Vienna’s 23 districts</a> before locking into a long-term lease.</li>
+          <li><strong>All-inclusive move-in:</strong> Electricity, heating, Wi-Fi, and furniture are active on Day 1—no waiting 2–3 weeks for an A1/Magenta router or IKEA delivery.</li>
+        </ul>
+
+        <h2 id="compare">Best Platforms for Short-Term Apartments in Austria (2026)</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Option</th>
+                <th>Typical Stay</th>
+                <th>Best For</th>
+                <th>Meldezettel Support</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>HousingAnywhere</strong></td>
+                <td>1–12 months</td>
+                <td>Expats, young professionals &amp; students booking verified flats online before landing</td>
+                <td>Widely supported — confirm in chat before booking</td>
+                <td>
+                  <a href={haLink.href} target="_blank" rel={haLink.rel} data-partner="housinganywhere" data-affiliate-partner="housinganywhere">
+                    Browse Vienna &amp; Austria &rarr;
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Serviced Apartments (e.g. Room4Rent, The Social Hub, Adina)</strong></td>
+                <td>1–6 months</td>
+                <td>Corporate relocations &amp; fast hotel-style check-in with invoices</td>
+                <td>Usually yes on stays &gt;30 days (verify policy)</td>
+                <td>Direct via operators</td>
+              </tr>
+              <tr>
+                <td><strong>WG-Gesucht (<em>Zwischenmiete</em>)</strong></td>
+                <td>1–4 months</td>
+                <td>Budget-friendly temporary sublets in shared flats (German helpful)</td>
+                <td>Ask explicitly — unauthorized sublets often refuse</td>
+                <td><a href="https://www.wg-gesucht.de/" target="_blank" rel="nofollow noopener">wg-gesucht.de</a></td>
+              </tr>
+              <tr>
+                <td><strong>Airbnb / Booking.com</strong></td>
+                <td>1–4 weeks</td>
+                <td>Very short hotel-like landing stays (&lt;30 days)</td>
+                <td><strong>Frequently refused</strong> on tourist listings</td>
+                <td>Short stays only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="meldezettel-question">Exact Message to Send Before Booking Any Short-Term Flat</h2>
+        <p>Before paying a booking fee on HousingAnywhere or any temporary listing, send this exact two-line message in German &amp; English to avoid surprises on arrival:</p>
+        <div class="note-box">
+          <strong>Copy-paste before booking:</strong><br />
+          <em>“Hallo! Ich ziehe neu nach Österreich und muss mich innerhalb von 3 Tagen anmelden. Können Sie mir bitte den Meldezettel als Unterkunftgeber unterschreiben? / Hi! I am newly relocating to Austria and must register within 3 days. Can you confirm you will sign the Meldezettel registration form?”</em>
+        </div>
+        <p>Once you later move into your permanent apartment, you simply complete an address change (<em>Ummeldung</em>) within 3 days—your previous temporary address is automatically deregistered. Use our <a href="/meldezettel-form-helper.html">Meldezettel Form Helper</a> and <a href="/austria-letter-generator.html">German Letter Generator</a> (includes a ready-to-send <em>Wohnungsanfrage</em> apartment inquiry template) to speed up your permanent flat search.</p>
+
+        <div class="grid grid-2" style="margin-top: 24px;">
+          <PartnerCard partnerKey="housinganywhere" placement="short-term-housing-bottom" />
+          <PartnerCard partnerKey="safetywing" placement="short-term-housing-insurance" />
+        </div>
+
+        <h2 id="next">Next Steps for Finding Your Permanent Austrian Flat</h2>
+        <div class="related-v3">
+          <a href="/cities/vienna-districts.html"><span>01</span><strong>All 23 Vienna Districts</strong><small>Compare 2026 rents &amp; transit</small></a>
+          <a href="/articles/apartment-vienna.html"><span>02</span><strong>Permanent Vienna Apartment Guide</strong><small>Willhaben, Mietanbot &amp; scam red flags</small></a>
+          <a href="/comparisons/household-insurance-austria.html"><span>03</span><strong>Household Insurance</strong><small>Required for permanent Austrian leases</small></a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

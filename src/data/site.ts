@@ -57,6 +57,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: 'Living in Austria hub', href: '/living-in-austria.html' },
       { label: 'Renting & housing rights', href: '/articles/renting-in-austria.html' },
+      { label: 'Short-term arrival apartments', href: '/comparisons/short-term-apartments-austria.html' },
       { label: 'Household insurance (Haushaltsversicherung)', href: '/comparisons/household-insurance-austria.html' },
       { label: 'Finding an apartment in Vienna', href: '/articles/apartment-vienna.html' },
       { label: 'Vienna city guide', href: '/cities/vienna.html' },
@@ -78,6 +79,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: 'Taxes & FinanzOnline', href: '/articles/taxes-austria-newcomers.html' },
       { label: 'Freelancing & SVS (EPU)', href: '/articles/freelancing-self-employment-austria.html' },
       { label: 'Health insurance & e-card', href: '/articles/health-insurance-austria.html' },
+      { label: 'Private & visa health insurance', href: '/comparisons/private-health-insurance-austria.html' },
       { label: 'Compare bank accounts', href: '/comparisons/bank-accounts-austria.html' },
       { label: 'Compare SIM & home internet', href: '/comparisons/sim-cards-austria.html' },
       { label: 'Compare electricity (E-Control)', href: '/comparisons/electricity-austria.html' }

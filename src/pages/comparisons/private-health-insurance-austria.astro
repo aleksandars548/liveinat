@@ -1,0 +1,222 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AtAGlance from '../../components/AtAGlance.astro';
+import PartnerCard from '../../components/PartnerCard.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../data/site';
+import { PARTNERS, resolvePartnerHref } from '../../data/partners';
+
+const swEssential = resolvePartnerHref(PARTNERS.safetywing);
+const swComplete = resolvePartnerHref(PARTNERS.safetywing_complete);
+
+const canonical = 'https://liveinaustria.com/comparisons/private-health-insurance-austria.html';
+const title = 'Private Health Insurance Austria (2026): Visa & Expat Guide | LiveInAustria';
+const description = 'Compare private health insurance in Austria (Private Krankenversicherung): MA 35 visa cover, arrival bridge plans, Wahlarzt/Sonderklasse costs & English expat options.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Private Health Insurance in Austria (2026): Visa Cover, Arrival Bridge & Wahlarzt Add-Ons',
+    description,
+    datePublished: '2026-12-16',
+    dateModified: '2026-12-16',
+    author: { '@type': 'Organization', name: SITE.author.name, url: 'https://liveinaustria.com/editorial-policy.html' },
+    publisher: { '@type': 'Organization', name: SITE.name, url: 'https://liveinaustria.com/' },
+    mainEntityOfPage: canonical
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://liveinaustria.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Health Insurance in Austria', item: 'https://liveinaustria.com/articles/health-insurance-austria.html' },
+      { '@type': 'ListItem', position: 3, name: 'Private Health Insurance Comparison', item: canonical }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Do I need private health insurance in Austria if I have ÖGK or SVS?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No—Austrian statutory health insurance (ÖGK for employees, SVS for self-employed) already covers hospital treatment, doctors, and prescriptions. Many residents still add supplementary private cover (Wahlarzt or Sonderklasse) to shorten specialist wait times or secure a private hospital room.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'What health insurance do I need for a non-EU Austrian residence permit or arrival transition?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Before ÖGK or SVS activates—or when applying for visas requiring all-risks health coverage—authorities require valid comprehensive medical insurance covering Austria with no low sub-limits. Always verify your exact permit track (Visa D, RWR Card, Student, or Settlement without work) directly with MA 35 or your local BH.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'How much does private supplementary health insurance cost in Austria in 2026?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Basic Wahlarzt (private doctor reimbursement) add-ons in Austria typically start around €35–€75/month for adults in their 20s–30s, while full Wahlarzt + Sonderklasse hospital coverage ranges from €90–€220+/month depending on age and pre-existing conditions.'
+        }
+      }
+    ]
+  }
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogType="article"
+  bodyClass="flagship-article"
+  mainClass="guide-page"
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumbs container" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="/articles/health-insurance-austria.html">Health Insurance</a></li>
+      <li>Private Health Insurance Comparison</li>
+    </ol>
+  </nav>
+
+  <header class="article-v3-header">
+    <div class="container">
+      <div class="article-v3-title">
+        <p class="eyebrow">Independent Comparison · Health &amp; Visas</p>
+        <h1>Private Health Insurance in Austria (2026): Visa Cover &amp; Expat Plans</h1>
+        <p class="lead">Whether you need temporary medical cover before <strong>ÖGK/SVS</strong> activates, comprehensive international cover for expat living, or an Austrian <em>Wahlarzt / Sonderklasse</em> upgrade—compare your exact options in plain English.</p>
+        <div class="article-byline">
+          <span class="author-avatar">{SITE.author.initials}</span>
+          <span>
+            <strong>{SITE.author.name}</strong>
+            <small>Verified {SITE.verifiedMonth} · Independent comparison</small>
+          </span>
+          <span class="verified-pill"><Icon name="shield-check" size="sm" />Arrival, Visa &amp; Add-On Tiers</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="wirecutter-bar" style="margin-bottom: 22px;">
+        <span><Icon name="info" size="sm" />We separate statutory public insurance (ÖGK/SVS) from private commercial plans. Some links earn a commission at zero extra cost to you.</span>
+        <a href="/affiliate-disclosure.html">Affiliate disclosure</a>
+      </div>
+
+      <AtAGlance
+        title="Austrian Private Health Cover — Which Track Applies to You?"
+        items={[
+          { label: 'Arrival Transition (Days 1–60)', value: 'Travel Medical Bridge (SafetyWing Essential)' },
+          { label: 'Long-Term Global Expat', value: 'Full International Cover (SafetyWing Complete / Cigna)' },
+          { label: 'Already on ÖGK / SVS?', value: 'Austrian Add-On (Wahlarzt / Sonderklasse)' },
+          { label: 'Students & Self-Insured', value: 'Check ÖGK Selbstversicherung (~€78–€526/mo)' }
+        ]}
+      />
+
+      <article class="article-content guide-content">
+        <h2 id="compare">2026 Private &amp; Expat Health Insurance Options Compared</h2>
+        <p>First, know Austria’s baseline rule: if you are employed above €551.10/month (2026 <em>Geringfügigkeitsgrenze</em>), your employer automatically enrolls you in statutory <strong>ÖGK</strong>—you cannot opt out of ÖGK in favor of private insurance. Private health insurance in Austria therefore serves <strong>three distinct newcomer needs</strong>:</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Provider / Plan</th>
+                <th>Best Use Case</th>
+                <th>Language</th>
+                <th>Typical Scope</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SafetyWing Nomad Complete</strong></td>
+                <td>Long-term expats, remote workers &amp; comprehensive global medical cover</td>
+                <td>English</td>
+                <td>Routine doctors, hospital stays, mental health &amp; worldwide care</td>
+                <td>
+                  <a href={swComplete.href} target="_blank" rel={swComplete.rel} data-partner="safetywing_complete" data-affiliate-partner="safetywing_complete">
+                    Explore Complete &rarr;
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>SafetyWing Nomad Essential</strong></td>
+                <td>First weeks in Austria before ÖGK/SVS starts or Schengen travel cover</td>
+                <td>English</td>
+                <td>Emergency medical, hospital &amp; travel bridge (month-to-month)</td>
+                <td>
+                  <a href={swEssential.href} target="_blank" rel={swEssential.rel} data-partner="safetywing" data-affiliate-partner="safetywing">
+                    Check Essential &rarr;
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Feather Expat Insurance</strong></td>
+                <td>English-first digital onboarding for European expats</td>
+                <td>English</td>
+                <td>Expat health, private liability &amp; household plans</td>
+                <td>
+                  <a href="https://feather-insurance.com/" target="_blank" rel="nofollow noopener" data-partner-key="feather_insurance">
+                    Visit Feather &rarr;
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>UNIQA / Merkur / Wiener Städtische</strong></td>
+                <td>Residents already on ÖGK/SVS wanting private doctors (<em>Wahlarzt</em>) &amp; private hospital rooms (<em>Sonderklasse</em>)</td>
+                <td>German</td>
+                <td>80–100% private specialist reimbursement + 1–2 bed hospital rooms</td>
+                <td>Direct via Austrian insurers / broker</td>
+              </tr>
+              <tr>
+                <td><strong>ÖGK Selbstversicherung</strong></td>
+                <td>Students (~€78/mo) or residents without employment who want full Austrian public e-card cover</td>
+                <td>German</td>
+                <td>Full Austrian statutory healthcare (6-month waiting period for standard self-insurance)</td>
+                <td><a href="/articles/health-insurance-austria.html">Read ÖGK guide &rarr;</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="quick-picks">Quick Recommendations by Situation</h2>
+        <div class="grid grid-2" style="margin: 20px 0 28px;">
+          <PartnerCard
+            partnerKey="safetywing_complete"
+            customBadge="Best Comprehensive Expat Plan"
+            placement="private-health-complete"
+          />
+          <PartnerCard
+            partnerKey="safetywing"
+            customBadge="Best Arrival Transition Bridge"
+            placement="private-health-essential"
+          />
+        </div>
+
+        <h2 id="ma35-rules">Visa &amp; MA 35 “All-Risks” Compliance Note</h2>
+        <p>If you are applying for an Austrian residence permit that requires proof of private health insurance (<em>alle Risiken abdeckend</em>—such as non-EU Visa D entry, financially independent Settlement Permits, or temporary gaps before university ÖGK enrollment):</p>
+        <ul>
+          <li>Verify that your policy explicitly covers <strong>Austria / Europe</strong> with no restrictive per-incident caps or high waiting periods.</li>
+          <li>Download a stamped/signed English or German <strong>Certificate of Insurance</strong> showing your exact name, passport number/date of birth, coverage dates, and minimum €30,000+ (for Schengen/Visa D) or unlimited/all-risks medical protection as required by your embassy or MA 35.</li>
+          <li>Once your Austrian employment or university enrollment starts, transition cleanly onto your statutory <a href="/articles/e-card-austria.html">Austrian e-card (ÖGK/SVS)</a>.</li>
+        </ul>
+
+        <h2 id="wahlarzt">Understanding Austrian <em>Wahlarzt</em> &amp; <em>Sonderklasse</em> Add-Ons</h2>
+        <p>Once you hold an Austrian e-card, you may notice that many English-speaking specialists in Vienna operate as private doctors (<em>Wahlärzte</em>). Statutory ÖGK normally reimburses only a small fraction of a <em>Wahlarzt</em> bill. An Austrian supplementary <em>Wahlarztversicherung</em> (€35–€75/month) bridges the rest, while <em>Sonderklasse</em> adds single/double hospital rooms and choice of surgeon—note that Austrian private insurers enforce medical underwriting (pre-existing conditions can be excluded or surcharged).</p>
+
+        <h2 id="next">Related Health &amp; Visa Guides</h2>
+        <div class="related-v3">
+          <a href="/articles/health-insurance-austria.html"><span>01</span><strong>Health Insurance in Austria</strong><small>ÖGK, SVS &amp; statutory rules</small></a>
+          <a href="/articles/e-card-austria.html"><span>02</span><strong>Austrian e-card Guide</strong><small>Photo rules &amp; activation</small></a>
+          <a href="/articles/residence-permits-austria.html"><span>03</span><strong>Residence Permits &amp; Visas</strong><small>Non-EU &amp; EU permit pathways</small></a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

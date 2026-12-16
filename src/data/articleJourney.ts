@@ -42,7 +42,8 @@ export function getJourneyNeighbors(slug: string): { prev: JourneyStep | null; n
 
 export function getContextualPartnerKey(slug: string): string {
   if (/bank|salary|tax|finanz|cost-of-living|pension|freelanc|moving-to-austria-from-/i.test(slug)) return 'wise';
-  if (/health|e-card|doctor|family|student|visa|permit|red-white-red|ma35/i.test(slug)) return 'safetywing';
+  if (/visa|permit|red-white-red|ma35|student|citizenship/i.test(slug)) return 'safetywing_complete';
+  if (/health|e-card|doctor|family/i.test(slug)) return 'safetywing';
   if (/rent|apartment|vienna-districts|housing|first-week/i.test(slug)) return 'spotahome';
   if (/german/i.test(slug)) return 'preply_german';
   if (/sim-card|apps|klimaticket/i.test(slug)) return 'airalo';

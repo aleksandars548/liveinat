@@ -8,7 +8,7 @@ import Icon from '../components/Icon.astro';
 import { CITY_IMAGES, ORIGIN_CORRIDORS } from '../data/site';
 import { PARTNERS, resolvePartnerHref } from '../data/partners';
 
-const SETUP_PARTNERS = ['wise', 'safetywing', 'cigna', 'spotahome']
+const SETUP_PARTNERS = ['wise', 'safetywing', 'safetywing_complete', 'spotahome']
   .map((k) => PARTNERS[k])
   .filter(Boolean)
   .map((p) => ({ ...p, link: resolvePartnerHref(p) }));

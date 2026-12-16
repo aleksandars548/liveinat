@@ -37,13 +37,23 @@ export const PARTNERS: Record<string, PartnerConfig> = {
   },
   safetywing: {
     key: 'safetywing',
-    name: 'SafetyWing Nomad Insurance',
+    name: 'SafetyWing Nomad Essential',
     category: 'insurance',
     badge: 'Arrival Bridge Cover',
     summary: 'Flexible month-to-month medical travel cover for arrival transition periods before Austrian ÖGK/SVS activates.',
-    ctaLabel: 'Check SafetyWing',
-    officialUrl: 'https://safetywing.com/',
-    affiliateUrl: ''
+    ctaLabel: 'Check SafetyWing Essential',
+    officialUrl: 'https://safetywing.com/nomad-insurance',
+    affiliateUrl: 'https://safetywing.com/nomad-insurance?referenceID=26659294&campaign=liveinat&utm_campaign=liveinat&utm_source=26659294&utm_medium=Ambassador'
+  },
+  safetywing_complete: {
+    key: 'safetywing_complete',
+    name: 'SafetyWing Nomad Complete',
+    category: 'insurance',
+    badge: 'Full Global Health Cover',
+    summary: 'Comprehensive international health insurance covering routine care, hospital stays, and long-term expat living abroad.',
+    ctaLabel: 'Explore SafetyWing Complete',
+    officialUrl: 'https://explore.safetywing.com/nomad-insurance-complete',
+    affiliateUrl: 'https://explore.safetywing.com/nomad-insurance-complete?selectedPlan=NOMAD_INSURANCE_COMPLETE&referenceID=26659294&campaign=liveinat&utm_campaign=liveinat&utm_source=26659294&utm_medium=Ambassador'
   },
   cigna: {
     key: 'cigna',

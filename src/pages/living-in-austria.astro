@@ -1,0 +1,266 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PartnerCard from '../components/PartnerCard.astro';
+import Icon from '../components/Icon.astro';
+
+const canonical = 'https://liveinaustria.com/living-in-austria.html';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Living in Austria: Everyday Life Dashboard',
+    url: canonical,
+    dateModified: '2026-12-16',
+    inLanguage: 'en'
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://liveinaustria.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Living in Austria', item: canonical }
+    ]
+  }
+];
+---
+<BaseLayout
+  title="Living in Austria: Everyday Life Dashboard | LiveInAustria"
+  description="Already living in Austria? Find practical guides for work, taxes, housing, health, phone, utilities, transport and everyday administration."
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumbs container" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li>Living in Austria</li>
+    </ol>
+  </nav>
+
+  <header class="page-header dashboard-header">
+    <div class="container">
+      <p class="eyebrow">Everyday Life Dashboard</p>
+      <h1>Living in Austria, organized by what you need today</h1>
+      <p class="lead">Jump straight to 2026 &amp; 2027 calculators, housing tools, Austrian bureaucracy helpers, and source-verified daily life guides.</p>
+      <form class="gov-hero-search" action="/blog.html" method="get" role="search" style="margin-top:20px;max-width:580px;">
+        <label class="sr-only" for="dash-search">Search everyday Austria guides</label>
+        <span aria-hidden="true"><Icon name="search" /></span>
+        <input id="dash-search" name="search" type="search" placeholder="Search AMS, taxes, rent, e-card, internet…" />
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <!-- Featured Top Bento Row -->
+      <div class="bento-dashboard-featured" aria-label="Featured everyday hubs">
+        <div class="bento-tile bento-tile--span5 bento-tile--dark">
+          <div class="bento-task-head">
+            <span class="bento-icon-badge" aria-hidden="true"><Icon name="calculator" /></span>
+            <span class="calc-spot-badge">2026 &amp; 2027 · BMF &amp; ÖGK</span>
+          </div>
+          <h2>Austria Salary Calculator &amp; Net Pay Tables</h2>
+          <p>Check exact 14-salary take-home pay, 13th/14th holiday &amp; Christmas bonus taxation, social security caps, and 25 pre-built gross-to-net tables (€28k–€120k).</p>
+          <div class="bento-quick-links">
+            <a href="/articles/salary-calculator-austria.html">Open Calculator &rarr;</a>
+            <a href="/salaries.html">25 Salary Tables</a>
+            <a href="/cost-of-living-calculator-austria.html">Cost of Living</a>
+          </div>
+        </div>
+
+        <div class="bento-tile bento-tile--span4 bento-tile--warm">
+          <div class="bento-task-head">
+            <span class="bento-icon-badge" aria-hidden="true"><Icon name="home" /></span>
+            <span class="bento-task-pill">Housing &amp; Rent</span>
+          </div>
+          <h2>Renting, Arrival Flats &amp; Vienna Districts</h2>
+          <p>Avoid lease traps, start in a Meldezettel-eligible furnished flat, arrange required household insurance, and compare all 23 Vienna Bezirke.</p>
+          <div class="bento-quick-links">
+            <a href="/articles/renting-in-austria.html">Renting Guide</a>
+            <a href="/comparisons/short-term-apartments-austria.html">Short-Term Flats</a>
+            <a href="/cities/vienna-districts.html">23 Districts</a>
+          </div>
+        </div>
+
+        <div class="bento-tile bento-tile--span3">
+          <div class="bento-task-head">
+            <span class="bento-icon-badge" aria-hidden="true"><Icon name="briefcase" /></span>
+            <span class="bento-task-pill">Careers</span>
+          </div>
+          <h2>Work &amp; English Jobs</h2>
+          <p>Job boards, Austrian CV norms, AMS &amp; WAFF training grants, and international employers in Vienna.</p>
+          <div class="bento-quick-links">
+            <a href="/articles/english-speaking-jobs-vienna.html">English Jobs</a>
+            <a href="/articles/jobs-in-austria-foreigners.html">AMS &amp; Jobs</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cluster 1: Work & Money -->
+      <div class="bento-cluster-section">
+        <div class="bento-cluster-head">
+          <div>
+            <p class="section-kicker">Cluster 01</p>
+            <h2>Work, Taxes &amp; Money</h2>
+          </div>
+          <a class="text-link" href="/salaries.html">Compare 25 net salary brackets &rarr;</a>
+        </div>
+        <div class="bento-cluster-grid">
+          <a class="bento-cluster-card" href="/articles/finanzonline-austria.html">
+            <span class="bento-icon-badge" aria-hidden="true"><Icon name="euro" /></span>
+            <div>
+              <h3>Taxes &amp; FinanzOnline</h3>
+              <p>Portal setup, ID Austria login, and filing Arbeitnehmerveranlagung refunds.</p>
+            </div>
+          </a>
+          <a class="bento-cluster-card" href="/comparisons/bank-accounts-austria.html">
+            <span class="bento-icon-badge" aria-hidden="true"><Icon name="landmark" /></span>
+            <div>
+              <h3>Austrian Bank Accounts</h3>
+              <p>Compare AT-IBAN accounts, €0 digital banks, and verified monthly fees.</p>
+            </div>
+          </a>
+          <a class="bento-cluster-card" href="/articles/freelancing-self-employment-austria.html">
+            <span class="bento-icon-badge" aria-hidden="true"><Icon name="briefcase" /></span>
+            <div>
+              <h3>Freelancing &amp; SVS (EPU)</h3>
+              <p>Gewerbe setup, 26.83% SVS estimator, and Year 3 Nachzahlung reserve.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Cluster 2: Home, Utilities & Bureaucracy -->
+      <div class="bento-cluster-section">
+        <div class="bento-cluster-head">
+          <div>
+            <p class="section-kicker">Cluster 02</p>
+            <h2>Home, Utilities &amp; Bureaucracy</h2>
+          </div>
+          <a class="text-link" href="/austria-letter-generator.html">Open German Letter Generator &rarr;</a>
+        </div>
+        <div class="bento-cluster-grid">
+          <a class="bento-cluster-card" href="/articles/anmeldebescheinigung-austria.html">
+            <span class="bento-icon-badge" aria-hidden="true"><Icon name="file-text" /></span>
+            <div>
+              <h3>EU &amp; Non-EU Permits</h3>
+              <p>Anmeldebescheinigung (4-month rule), MA 35, and Red-White-Red Card.</p>
+            </div>
+          </a>
+          <a class="bento-cluster-card" href="/articles/id-austria-guide.html">
+            <span class="bento-icon-badge" aria-hidden="true"><Icon name="key-round" /></span>
+            <div>
+              <h3>ID Austria Digital ID</h3>
+              <p>Setup at LPD or Finanzamt to sign forms and access Austrian e-government.</p>
+            </div>
+          </a>
+          <a class="bento-cluster-card" href="/comparisons/household-insurance-austria.html">
+            <span class="bento-icon-badge" aria-hidden="true"><Icon name="shield-check" /></span>
+            <div>
+              <h3>Household Insurance</h3>
+              <p>Mandatory lease Haushaltsversicherung, Privathaftpflicht &amp; 10-yr trap.</p>
+            </div>
+          </a>
+          <a class="bento-cluster-card" href="/comparisons/electricity-austria.html">
+            <span class="bento-icon-badge" aria-hidden="true"><Icon name="zap" /></span>
+            <div>
+              <h3>Electricity &amp; Utilities</h3>
+              <p>Compare tariffs safely via E-Control and avoid default move-in rates.</p>
+            </div>
+          </a>
+          <a class="bento-cluster-card" href="/comparisons/sim-cards-austria.html">
+            <span class="bento-icon-badge" aria-hidden="true"><Icon name="smartphone" /></span>
+            <div>
+              <h3>SIM Cards &amp; Home Internet</h3>
+              <p>No-contract 30-day mobile plans (HoT, spusu), eSIMs, and home fiber.</p>
+            </div>
+          </a>
+          <a class="bento-cluster-card" href="/articles/orf-beitrag-austria.html">
+            <span class="bento-icon-badge" aria-hidden="true"><Icon name="tv" /></span>
+            <div>
+              <h3>ORF-Beitrag Fee</h3>
+              <p>Mandatory household contribution by federal state, WG rules &amp; exemptions.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Cluster 3: Health, Language, Cities & Transport -->
+      <div class="bento-cluster-section">
+        <div class="bento-cluster-head">
+          <div>
+            <p class="section-kicker">Cluster 03</p>
+            <h2>Health, Language, Cities &amp; Transport</h2>
+          </div>
+          <a class="text-link" href="/cities/vienna.html">Explore city guides &rarr;</a>
+        </div>
+        <div class="bento-cluster-grid">
+          <a class="bento-cluster-card" href="/articles/health-insurance-austria.html">
+            <span class="bento-icon-badge" aria-hidden="true"><Icon name="heart-pulse" /></span>
+            <div>
+              <h3>Health Insurance &amp; e-card</h3>
+              <p>ÖGK, SVS, student self-insurance, photo rules, and finding doctors.</p>
+            </div>
+          </a>
+          <a class="bento-cluster-card" href="/comparisons/private-health-insurance-austria.html">
+            <span class="bento-icon-badge" aria-hidden="true"><Icon name="shield-check" /></span>
+            <div>
+              <h3>Private &amp; Visa Health Cover</h3>
+              <p>Arrival bridge plans, MA 35 visa coverage, and Wahlarzt add-ons.</p>
+            </div>
+          </a>
+          <a class="bento-cluster-card" href="/articles/german-courses-austria.html">
+            <span class="bento-icon-badge" aria-hidden="true"><Icon name="globe" /></span>
+            <div>
+              <h3>German Courses</h3>
+              <p>Integration classes, ÖIF/WAFF funding vouchers, and exam prep (A1–C1).</p>
+            </div>
+          </a>
+          <a class="bento-cluster-card" href="/articles/klimaticket-public-transport-austria.html">
+            <span class="bento-icon-badge" aria-hidden="true"><Icon name="train-front" /></span>
+            <div>
+              <h3>KlimaTicket &amp; Rail</h3>
+              <p>KlimaTicket Ö, regional passes, Vienna Jahreskarte &amp; ÖBB Vorteilscard.</p>
+            </div>
+          </a>
+          <a class="bento-cluster-card" href="/cities/vienna.html">
+            <span class="bento-icon-badge" aria-hidden="true"><Icon name="compass" /></span>
+            <div>
+              <h3>Austrian City Guides</h3>
+              <p>Local offices, districts, and rents in Vienna, Graz, Salzburg, Innsbruck &amp; Linz.</p>
+            </div>
+          </a>
+          <a class="bento-cluster-card" href="/articles/best-apps-websites-austria.html">
+            <span class="bento-icon-badge" aria-hidden="true"><Icon name="smartphone" /></span>
+            <div>
+              <h3>Best Austria Apps</h3>
+              <p>Essential apps for transit, housing, banking, and digital admin.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Featured Interactive Checklist & Partner Cards -->
+      <div class="grid grid-2" style="margin-top: 24px;">
+        <PartnerCard partnerKey="housinganywhere" placement="dashboard-housing" />
+        <PartnerCard partnerKey="safetywing" placement="dashboard-insurance" />
+      </div>
+    </div>
+  </section>
+
+  <section class="home-trust-cta" aria-labelledby="dash-checklist-heading">
+    <div class="container trust-cta-inner">
+      <div>
+        <span class="trust-shield" aria-hidden="true"><Icon name="clipboard-check" /></span>
+        <div>
+          <strong id="dash-checklist-heading">Track every Austria admin step privately</strong>
+          <p>Open the 45-step interactive moving checklist or translate every official Meldezettel field in minutes.</p>
+        </div>
+      </div>
+      <div class="cta-actions">
+        <a class="button" href="/austria-moving-checklist.html">Open Moving Checklist</a>
+        <a class="button secondary" href="/meldezettel-form-helper.html">Meldezettel Form Helper</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -6,7 +6,7 @@ import PartnerCard from '../components/PartnerCard.astro';
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
   return pages
-    .filter((entry) => entry.data.slug !== 'salary-calculator-austria' && entry.data.slug !== '404')
+    .filter((entry) => entry.data.slug !== 'salary-calculator-austria' && entry.data.slug !== '404' && entry.data.slug !== 'living-in-austria')
     .map((entry) => ({
       params: { slug: entry.data.slug },
       props: { entry: entry.data }

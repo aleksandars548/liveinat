@@ -39,7 +39,7 @@ for (const img of expectedWebp) {
 }
 
 // 3. Check static root artifacts in dist/
-for (const staticFile of ['robots.txt', 'CNAME', '.nojekyll', 'favicon.ico', 'site.webmanifest', 'sitemap-index.xml', 'sitemap-0.xml']) {
+for (const staticFile of ['robots.txt', 'CNAME', '.nojekyll', 'favicon.ico', 'site.webmanifest', 'sitemap.xml', 'sitemap-index.xml', 'sitemap-0.xml']) {
   if (!fs.existsSync(path.join(DIST, staticFile))) {
     errors.push(`Missing static file in dist/: ${staticFile}`);
   }

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://liveinaustria.com/sitemap.xml
 Sitemap: https://liveinaustria.com/sitemap-index.xml

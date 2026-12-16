@@ -124,7 +124,7 @@ for (const { rel, full } of htmlFiles) {
     if (!headHtml.includes('Dl3tQFBiXrqVylnR7GN4rndZBT_5wpr-WqEf46DelD0')) {
       errors.push('Missing GSC verification tag in index.html');
     }
-    if (!headHtml.includes('94fa6a8c-434e-4277-b62b-ac700fe53f20')) {
+    if (!headHtml.includes('065af9b7-f2bb-4dd7-a559-4023d0f2d034')) {
       errors.push('Missing Impact verification tag in index.html');
     }
     for (const img of expectedWebp) {

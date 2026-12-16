@@ -18,7 +18,7 @@ export const SITE = {
   ga4Id: 'G-CCPTVZJSXR',
   adsenseClient: 'ca-pub-3315778921859949',
   gscVerification: 'Dl3tQFBiXrqVylnR7GN4rndZBT_5wpr-WqEf46DelD0',
-  impactVerification: '94fa6a8c-434e-4277-b62b-ac700fe53f20',
+  impactVerification: '065af9b7-f2bb-4dd7-a559-4023d0f2d034',
   verifiedDate: '16 December 2026',
   verifiedMonth: 'Dec 2026',
   author: {

@@ -136,7 +136,7 @@ window.LIA_PARTNERS = {
     name: "HousingAnywhere Vienna",
     category: "housing",
     officialUrl: "https://housinganywhere.com/s/Vienna--Austria",
-    affiliateUrl: ""
+    affiliateUrl: "https://housinganywhere.pxf.io/c/8468420/4023077/51702"
   },
   preply_german: {
     name: "Preply German Tutors",

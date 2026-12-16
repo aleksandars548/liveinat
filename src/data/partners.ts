@@ -89,11 +89,11 @@ export const PARTNERS: Record<string, PartnerConfig> = {
     key: 'housinganywhere',
     name: 'HousingAnywhere Austria',
     category: 'housing',
-    badge: 'Student & Expat Rooms',
+    badge: 'Verified Expat Housing',
     summary: 'Mid-term rooms and furnished studios across Vienna, Graz, and Salzburg with tenant booking protection.',
     ctaLabel: 'Browse HousingAnywhere',
     officialUrl: 'https://housinganywhere.com/s/Vienna--Austria',
-    affiliateUrl: ''
+    affiliateUrl: 'https://housinganywhere.pxf.io/c/8468420/4023077/51702'
   },
   preply_german: {
     key: 'preply_german',

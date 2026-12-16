@@ -43,7 +43,7 @@ export const PARTNERS: Record<string, PartnerConfig> = {
     summary: 'Flexible month-to-month medical travel cover for arrival transition periods before Austrian ÖGK/SVS activates.',
     ctaLabel: 'Check SafetyWing Essential',
     officialUrl: 'https://safetywing.com/nomad-insurance',
-    affiliateUrl: 'https://safetywing.com/nomad-insurance?referenceID=26659294&campaign=liveinat&utm_campaign=liveinat&utm_source=26659294&utm_medium=Ambassador'
+    affiliateUrl: 'https://safetywing.com/nomad-insurance?selectedPlan=NOMAD_INSURANCE_ESSENTIAL&referenceID=26659294&utm_source=26659294&utm_medium=Ambassador'
   },
   safetywing_complete: {
     key: 'safetywing_complete',
@@ -53,7 +53,7 @@ export const PARTNERS: Record<string, PartnerConfig> = {
     summary: 'Comprehensive international health insurance covering routine care, hospital stays, and long-term expat living abroad.',
     ctaLabel: 'Explore SafetyWing Complete',
     officialUrl: 'https://explore.safetywing.com/nomad-insurance-complete',
-    affiliateUrl: 'https://explore.safetywing.com/nomad-insurance-complete?selectedPlan=NOMAD_INSURANCE_COMPLETE&referenceID=26659294&campaign=liveinat&utm_campaign=liveinat&utm_source=26659294&utm_medium=Ambassador'
+    affiliateUrl: 'https://explore.safetywing.com/nomad-insurance-complete?selectedPlan=NOMAD_INSURANCE_COMPLETE&referenceID=26659294&utm_source=26659294&utm_medium=Ambassador'
   },
   cigna: {
     key: 'cigna',

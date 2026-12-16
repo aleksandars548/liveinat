@@ -106,13 +106,13 @@ window.LIA_PARTNERS = {
     name: "SafetyWing Nomad Essential",
     category: "insurance",
     officialUrl: "https://safetywing.com/nomad-insurance",
-    affiliateUrl: "https://safetywing.com/nomad-insurance?referenceID=26659294&campaign=liveinat&utm_campaign=liveinat&utm_source=26659294&utm_medium=Ambassador"
+    affiliateUrl: "https://safetywing.com/nomad-insurance?selectedPlan=NOMAD_INSURANCE_ESSENTIAL&referenceID=26659294&utm_source=26659294&utm_medium=Ambassador"
   },
   safetywing_complete: {
     name: "SafetyWing Nomad Complete",
     category: "insurance",
     officialUrl: "https://explore.safetywing.com/nomad-insurance-complete",
-    affiliateUrl: "https://explore.safetywing.com/nomad-insurance-complete?selectedPlan=NOMAD_INSURANCE_COMPLETE&referenceID=26659294&campaign=liveinat&utm_campaign=liveinat&utm_source=26659294&utm_medium=Ambassador"
+    affiliateUrl: "https://explore.safetywing.com/nomad-insurance-complete?selectedPlan=NOMAD_INSURANCE_COMPLETE&referenceID=26659294&utm_source=26659294&utm_medium=Ambassador"
   },
   feather_insurance: {
     name: "Feather Expat Insurance",

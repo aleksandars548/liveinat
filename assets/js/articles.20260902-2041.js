@@ -385,5 +385,41 @@ window.LIA_ARTICLES = [
     readingTime: "6 min read",
     updated: "2026-12-13",
     url: "/articles/childcare-kindergarten-austria.html"
+  },
+  {
+    slug: "nightlife-in-vienna-expats",
+    title: "Nightlife in Vienna: A Practical Guide for Expats",
+    description: "Beisl vs. Heuriger etiquette, tipping norms, 24-hour weekend U-Bahn, NightLine buses, smoking ban and Vienna bar hubs.",
+    category: "Life in Austria",
+    readingTime: "6 min read",
+    updated: "2026-12-16",
+    url: "/articles/nightlife-in-vienna-expats.html"
+  },
+  {
+    slug: "best-areas-nightlife-vienna",
+    title: "Best Areas for Nightlife & Social Life in Vienna",
+    description: "Compare Vienna's main nightlife districts (1010, 1020, 1060, 1070, 1080, 1090 & 1160): evening vibe, noise vs. rent and night transit.",
+    category: "Life in Austria",
+    readingTime: "6 min read",
+    updated: "2026-12-16",
+    url: "/articles/best-areas-nightlife-vienna.html"
+  },
+  {
+    slug: "things-to-do-vienna-after-work",
+    title: "Things to Do in Vienna After Work & Meeting People",
+    description: "Feierabend culture, Donauinsel, sports clubs (Vereine), USI courses, language tandems, English pub quizzes and after-work spots.",
+    category: "Life in Austria",
+    readingTime: "6 min read",
+    updated: "2026-12-16",
+    url: "/articles/things-to-do-vienna-after-work.html"
+  },
+  {
+    slug: "watching-football-sports-vienna",
+    title: "Where to Watch Live Football & Sports in Vienna",
+    description: "Austrian TV rights (Sky Austria, Canal+, DAZN, ORF), Rapid & Austria Wien stadiums, and match-day sports bars in Vienna.",
+    category: "Life in Austria",
+    readingTime: "6 min read",
+    updated: "2026-12-16",
+    url: "/articles/watching-football-sports-vienna.html"
   }
 ];

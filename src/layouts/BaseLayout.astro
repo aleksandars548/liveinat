@@ -1,0 +1,102 @@
+---
+import { SITE } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SearchModal from '../components/SearchModal.astro';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import '../styles/templates.css';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  robots?: string;
+  ogType?: string;
+  ogImage?: string;
+  bodyClass?: string;
+  mainClass?: string;
+  articleSlug?: string;
+  preloadImage?: string;
+  jsonLd?: Array<string | Record<string, unknown>>;
+  includeVerificationTags?: boolean;
+  includeUtilities?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  robots = 'index,follow,max-image-preview:large',
+  ogType = 'website',
+  ogImage = SITE.ogImage,
+  bodyClass = '',
+  mainClass = '',
+  articleSlug,
+  preloadImage,
+  jsonLd = [],
+  includeVerificationTags = false,
+  includeUtilities = false
+} = Astro.props;
+
+const serializedSchemas = jsonLd
+  .filter(Boolean)
+  .map((item) => (typeof item === 'string' ? item : JSON.stringify(item)));
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content={robots} />
+  <meta name="google-adsense-account" content={SITE.adsenseClient} />
+  {includeVerificationTags && (
+    <>
+      <meta name="google-site-verification" content={SITE.gscVerification} />
+      <meta name="impact-site-verification" value={SITE.impactVerification} />
+    </>
+  )}
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content={SITE.themeColor} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+
+  {serializedSchemas.map((schema) => (
+    <script type="application/ld+json" set:html={schema} />
+  ))}
+
+  <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseClient}`} crossorigin="anonymous"></script>
+</head>
+<body class={bodyClass || undefined} data-article-slug={articleSlug || undefined}>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <Header />
+  <main id="main" class={mainClass || undefined}>
+    <slot />
+  </main>
+  <Footer />
+  <SearchModal />
+  <script src="/assets/js/partners.js" defer></script>
+  <script src="/assets/js/articles.20260902-2041.js" defer></script>
+  <script src="/assets/js/main.20260902-2041.js" defer></script>
+  <script src="/assets/js/design.js" defer></script>
+  {includeUtilities && <script src="/assets/js/utilities.js" defer></script>}
+</body>
+</html>

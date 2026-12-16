@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { VIENNA_DISTRICTS } from '../../data/viennaDistricts';
+import { CITY_IMAGES } from '../../data/site';
+
+const canonical = 'https://liveinaustria.com/cities/vienna-districts.html';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'All 23 Vienna Districts (Bezirke) Guide for Expats (2026)',
+    description: 'Compare all 23 Vienna districts (1010–1230): realistic 2026 rents, U-Bahn transit lines, neighborhood character, best-for profiles, and MA 62 registration offices.',
+    url: canonical
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://liveinaustria.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Vienna', item: 'https://liveinaustria.com/cities/vienna.html' },
+      { '@type': 'ListItem', position: 3, name: 'All 23 Vienna Districts', item: canonical }
+    ]
+  }
+];
+---
+<BaseLayout
+  title="All 23 Vienna Districts (1010–1230): Rent & Expat Guide | LiveInAustria"
+  description="Compare every Vienna district (1st to 23rd Bezirk): 2026 1-bed & 2-bed rent ranges, U-Bahn connections, neighborhood vibe, and local MA 62 Meldeservice tips."
+  canonical={canonical}
+  preloadImage={CITY_IMAGES.vienna.src}
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumbs container" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="/cities/vienna.html">Vienna</a></li>
+      <li>All 23 Districts</li>
+    </ol>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <p class="eyebrow">Vienna Neighborhood Directory · 1010–1230</p>
+      <h1>All 23 Vienna Districts (Bezirke): Where to Live in 2026</h1>
+      <p class="lead">Vienna’s 23 numbered districts each have a distinct rent range, transit backbone, and rhythm. Compare every <em>Bezirk</em> below or open a dedicated guide for local U-Bahn lines, trade-offs, and MA 62 registration offices.</p>
+      <div class="verified-row">
+        <span><Icon name="shield-check" size="sm" />All 23 Bezirke (1010–1230)</span>
+        <span><Icon name="check" size="sm" />2026 warm rent estimates</span>
+        <span><Icon name="train-front" size="sm" />Exact U-Bahn &amp; S-Bahn coverage</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="home-filter-grid">
+        {VIENNA_DISTRICTS.map((d) => (
+          <a class="home-guide-card" href={`/cities/vienna/${d.slug}.html`}>
+            <span class="guide-cat">{d.postcode} · {d.number}. Bezirk ({d.zone})</span>
+            <h3>{d.name}</h3>
+            <p>{d.vibe}</p>
+            <span class="guide-foot">1-bed: {d.rent1Bed} · Read district guide &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

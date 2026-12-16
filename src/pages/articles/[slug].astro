@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PartnerCard from '../../components/PartnerCard.astro';
+import { getJourneyNeighbors, getContextualPartnerKey } from '../../data/articleJourney';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry: entry.data }
+  }));
+}
+
+const { entry } = Astro.props;
+const canonicalUrl = entry.canonical || `https://liveinaustria.com/articles/${entry.slug}.html`;
+const { prev, next } = getJourneyNeighbors(entry.slug);
+const partnerKey = getContextualPartnerKey(entry.slug);
+
+// Normalize legacy byline attribution to centralized SITE.author & Verified Dec 2026
+const cleanedMainHtml = entry.rawMainHtml
+  .replace(/<span class="author-avatar">LIA<\/span>/g, `<span class="author-avatar">${SITE.author.initials}</span>`)
+  .replace(/<strong>LiveInAustria Editorial Team<\/strong>/g, `<strong>${SITE.author.name}</strong>`);
+---
+<BaseLayout
+  title={entry.title}
+  description={entry.description}
+  canonical={canonicalUrl}
+  robots={entry.robots}
+  ogType={entry.ogType || 'article'}
+  bodyClass={entry.bodyClass}
+  mainClass={entry.mainClass}
+  articleSlug={entry.articleSlug || entry.slug}
+  includeUtilities={entry.includeUtilities}
+  jsonLd={entry.jsonLd}
+>
+  <Fragment set:html={cleanedMainHtml} />
+
+  <section class="section" aria-label="Help with this step and next relocation steps">
+    <div class="container narrow">
+      <PartnerCard partnerKey={partnerKey} placement={`article-${entry.slug}`} />
+
+      <nav class="article-journey-bridge" aria-label="Relocation guide sequence">
+        {prev ? (
+          <a class="journey-link" href={`/articles/${prev.slug}.html`}>
+            <span>&larr; Previous Step</span>
+            <strong>{prev.label}</strong>
+          </a>
+        ) : (
+          <a class="journey-link" href="/start-here.html">
+            <span>&larr; Start Here</span>
+            <strong>Austria Relocation Roadmap</strong>
+          </a>
+        )}
+        {next ? (
+          <a class="journey-link journey-link--next" href={`/articles/${next.slug}.html`}>
+            <span>Next Step &rarr;</span>
+            <strong>{next.label}</strong>
+          </a>
+        ) : (
+          <a class="journey-link journey-link--next" href="/austria-moving-checklist.html">
+            <span>Track Progress &rarr;</span>
+            <strong>45-Step Moving Checklist</strong>
+          </a>
+        )}
+      </nav>
+    </div>
+  </section>
+</BaseLayout>

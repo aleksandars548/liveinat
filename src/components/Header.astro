@@ -1,0 +1,65 @@
+---
+import { SITE, NAV_GROUPS } from '../data/site';
+import Icon from './Icon.astro';
+---
+<header class="gov-header">
+  <div class="container gov-top">
+    <a class="gov-brand" href="/">
+      <span class="austrian-flag" aria-hidden="true"></span>
+      <span>
+        <strong>{SITE.name}</strong>
+        <small>{SITE.tagline}</small>
+      </span>
+    </a>
+
+    <div class="gov-header-actions">
+      <button type="button" class="search-trigger-btn" data-open-search aria-label="Search guides and tools">
+        <Icon name="search" size="sm" />
+        <span>Search guides…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <a class="gov-header-cta" href="/austria-moving-checklist.html">
+        <Icon name="clipboard-check" size="sm" />
+        <span>Checklist</span>
+      </a>
+    </div>
+
+    <button class="gov-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="gov-nav">
+      <Icon name="menu" class="icon-menu" />
+      <Icon name="x" class="icon-close" />
+    </button>
+  </div>
+
+  <div class="gov-nav-wrap">
+    <nav class="gov-nav container" id="gov-nav" aria-label="Main navigation">
+      <a href="/start-here.html">Start Here</a>
+      {NAV_GROUPS.map((group) => (
+        <details>
+          <summary>{group.label}</summary>
+          <div>
+            {group.items.map((item) => (
+              <a href={item.href}>{item.label}</a>
+            ))}
+          </div>
+        </details>
+      ))}
+      <a href="/tools.html">Tools</a>
+      <a href="/blog.html">All Guides</a>
+
+      <form class="mobile-nav-search" action="/blog.html" role="search">
+        <label class="sr-only" for="mobile-search">Search guides</label>
+        <input id="mobile-search" name="search" type="search" placeholder="Search guides…" />
+        <button type="submit">Search</button>
+      </form>
+      <div class="mobile-about">
+        <a href="/austria-moving-checklist.html">Moving checklist</a>
+        <a href="/about.html">About</a>
+        <a href="/editorial-policy.html">Editorial policy</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy-policy.html">Privacy policy</a>
+        <a href="/disclaimer.html">Disclaimer</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<noscript><style>.gov-nav{display:flex;flex-wrap:wrap}.gov-toggle{display:none}</style></noscript>

@@ -1,0 +1,64 @@
+---
+import { PLAN_ROUTER_CITIES, DEFAULT_PLAN_STEPS } from '../data/planRouter';
+---
+<section class="home-band home-band--surface" id="plan-router" aria-labelledby="plan-router-heading">
+  <div class="container">
+    <div class="band-header">
+      <div>
+        <p class="section-kicker">Interactive Relocation Router</p>
+        <h2 id="plan-router-heading">Build your Austria plan in 15 seconds</h2>
+      </div>
+      <p>Select your passport category, goal, and destination to get your exact statutory deadlines and starting guides.</p>
+    </div>
+
+    <div class="plan-router-shell" data-plan-router>
+      <div class="plan-router-controls">
+        <div class="plan-field">
+          <label for="plan-citizenship">1. Citizenship / Passport</label>
+          <select id="plan-citizenship">
+            <option value="eu" selected>EU / EEA / Swiss citizen</option>
+            <option value="non-eu">Non-EU / Third-country citizen</option>
+          </select>
+        </div>
+        <div class="plan-field">
+          <label for="plan-goal">2. Primary Purpose</label>
+          <select id="plan-goal">
+            <option value="work" selected>Full-time employment</option>
+            <option value="freelance">Freelancing / Self-employed (EPU)</option>
+            <option value="study">University / Higher education</option>
+            <option value="family">Moving with family / children</option>
+          </select>
+        </div>
+        <div class="plan-field">
+          <label for="plan-city">3. Destination City</label>
+          <select id="plan-city">
+            {PLAN_ROUTER_CITIES.map((c) => (
+              <option value={c.value} selected={c.value === 'vienna'}>{c.label}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div class="plan-router-output" aria-live="polite">
+        <div class="plan-output-summary">
+          <div>
+            <strong data-plan-title>EU / EEA / Swiss track for Vienna</strong>
+            <p data-plan-desc>No entry visa required. Register your Meldezettel within 3 days of moving in, then file your Anmeldebescheinigung within 4 months.</p>
+          </div>
+          <a class="button" href="/austria-moving-checklist.html" data-plan-cta>Open personalized moving checklist</a>
+        </div>
+
+        <div class="plan-steps-grid" data-plan-steps>
+          {DEFAULT_PLAN_STEPS.map((s) => (
+            <a class="plan-step-card" href={s.href}>
+              <span class="plan-step-tag">{s.tag}</span>
+              <strong>{s.title}</strong>
+              <small>{s.desc}</small>
+              <em>{s.cta}</em>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,67 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+---
+<footer class="gov-footer">
+  <div class="container footer-columns">
+    <div>
+      <a class="gov-brand" href="/">
+        <span class="austrian-flag" aria-hidden="true"></span>
+        <span>
+          <strong>{SITE.name}</strong>
+          <small>{SITE.tagline}</small>
+        </span>
+      </a>
+      <p>Practical, source-verified guidance for moving to and living in Austria. Independent, free to read, written in plain English.</p>
+      <div class="footer-editorial-meta">
+        <a href="/editorial-policy.html">How we verify sources</a>
+        <a href="/affiliate-disclosure.html">Affiliate disclosure</a>
+      </div>
+    </div>
+
+    <div>
+      <h2>Core Guides</h2>
+      <a href="/start-here.html">Start here</a>
+      <a href="/living-in-austria.html">Living in Austria</a>
+      <a href="/articles/meldezettel-austria.html">Meldezettel registration</a>
+      <a href="/articles/jobs-in-austria-foreigners.html">Work &amp; jobs</a>
+      <a href="/articles/finanzonline-austria.html">FinanzOnline &amp; taxes</a>
+      <a href="/articles/salary-calculator-austria.html">Salary calculator</a>
+      <a href="/salaries.html">Net salary tables (€28k–€120k)</a>
+      <a href="/blog.html">All guides</a>
+    </div>
+
+    <div>
+      <h2>Cities &amp; Tools</h2>
+      <a href="/cities/vienna.html">Vienna</a>
+      <a href="/cities/vienna-districts.html">All 23 Vienna districts</a>
+      <a href="/cities/graz.html">Graz</a>
+      <a href="/cities/salzburg.html">Salzburg</a>
+      <a href="/cities/innsbruck.html">Innsbruck</a>
+      <a href="/cities/linz.html">Linz</a>
+      <a href="/austria-moving-checklist.html">Moving checklist</a>
+      <a href="/meldezettel-form-helper.html">Meldezettel form helper</a>
+      <a href="/austria-letter-generator.html">German letter generator</a>
+      <a href="/cost-of-living-calculator-austria.html">Cost of living calculator</a>
+      <a href="/tools.html">All calculators &amp; tools</a>
+    </div>
+
+    <div>
+      <h2>Editorial &amp; Legal</h2>
+      <a href="/about.html">About LiveInAustria</a>
+      <a href="/editorial-policy.html">Editorial policy</a>
+      <a href="/affiliate-disclosure.html">Affiliate disclosure</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy policy</a>
+      <a href="/disclaimer.html">Disclaimer</a>
+    </div>
+  </div>
+
+  <div class="container gov-bottom">
+    <span>&copy; 2026 LiveInAustria.com</span>
+    <span class="gov-bottom-trust">
+      <Icon name="shield-check" size="sm" />
+      Independent editorial publication &mdash; not affiliated with the Austrian government.
+    </span>
+  </div>
+</footer>

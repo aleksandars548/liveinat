@@ -421,5 +421,140 @@ window.LIA_ARTICLES = [
     readingTime: "6 min read",
     updated: "2026-12-16",
     url: "/articles/watching-football-sports-vienna.html"
+  },
+  {
+    slug: "meldezettel-form-helper",
+    title: "English-to-German Meldezettel Form Helper",
+    description: "Map every official Austrian Meldezettel field from English to German in DD.MM.YYYY order and print a PDF sheet privately in your browser.",
+    category: "Documents",
+    readingTime: "Interactive tool",
+    updated: "2026-12-16",
+    url: "/meldezettel-form-helper.html"
+  },
+  {
+    slug: "austria-letter-generator",
+    title: "Austrian Bureaucracy German Letter Generator",
+    description: "Generate formal German letters for landlords, OBS (ORF-Beitrag), Kaution refunds, lease termination, and MA 35 status inquiries.",
+    category: "Documents",
+    readingTime: "Interactive tool",
+    updated: "2026-12-16",
+    url: "/austria-letter-generator.html"
+  },
+  {
+    slug: "cost-of-living-calculator-austria",
+    title: "Austria Cost of Living Calculator (2026)",
+    description: "Compare monthly and annual living costs across Vienna, Graz, Salzburg, Innsbruck & Linz with ORF-Beitrag, transit, and net salary surplus.",
+    category: "Money",
+    readingTime: "Interactive tool",
+    updated: "2026-12-16",
+    url: "/cost-of-living-calculator-austria.html"
+  },
+  {
+    slug: "moving-to-austria-from-usa",
+    title: "Moving to Austria from the USA: Complete Guide",
+    description: "Visa-free 90-day entry vs. § 21 NAG filing, Red-White-Red Card, FBI Apostille, FATCA banking, US-Austria tax treaty & Category B license exchange.",
+    category: "Moving",
+    readingTime: "8 min read",
+    updated: "2026-12-16",
+    url: "/articles/moving-to-austria-from-usa.html"
+  },
+  {
+    slug: "moving-to-austria-from-uk",
+    title: "Moving to Austria from the UK: Post-Brexit Guide",
+    description: "Post-Brexit third-country rules, Red-White-Red Card, FCDO Apostille, ACRO police certificate, banking, HMRC P85 & exam-free UK licence swap.",
+    category: "Moving",
+    readingTime: "8 min read",
+    updated: "2026-12-16",
+    url: "/articles/moving-to-austria-from-uk.html"
+  },
+  {
+    slug: "moving-to-austria-from-germany",
+    title: "Moving to Austria from Germany: Checklist & Rules",
+    description: "EU free movement, 3-day Meldezettel, mandatory 4-month Anmeldebescheinigung, German Abmeldung, NoVA car tax & 14-salary net pay.",
+    category: "Moving",
+    readingTime: "7 min read",
+    updated: "2026-12-16",
+    url: "/articles/moving-to-austria-from-germany.html"
+  },
+  {
+    slug: "moving-to-austria-from-india",
+    title: "Moving to Austria from India: Visa & Relocation Guide",
+    description: "Embassy New Delhi / VFS filing, Red-White-Red Card, student visa, MEA Apostille, PCC, banking & India-Austria Social Security Agreement.",
+    category: "Moving",
+    readingTime: "8 min read",
+    updated: "2026-12-16",
+    url: "/articles/moving-to-austria-from-india.html"
+  },
+  {
+    slug: "moving-to-austria-from-canada",
+    title: "Moving to Austria from Canada: Visa & Relocation Guide",
+    description: "Austria-Canada Youth Mobility (18–30 & 18–35), Red-White-Red Card, Hague Apostille, RCMP check, CRA tax exit & Category B licence swap.",
+    category: "Moving",
+    readingTime: "8 min read",
+    updated: "2026-12-16",
+    url: "/articles/moving-to-austria-from-canada.html"
+  },
+  {
+    slug: "moving-to-austria-from-australia",
+    title: "Moving to Austria from Australia: Working Holiday & Guide",
+    description: "Austria-Australia Working Holiday (18–30), Red-White-Red Card, DFAT Apostille, AFP check, ATO tax exit & exam-free Cat B licence swap.",
+    category: "Moving",
+    readingTime: "8 min read",
+    updated: "2026-12-16",
+    url: "/articles/moving-to-austria-from-australia.html"
+  },
+  {
+    slug: "moving-to-austria-from-switzerland",
+    title: "Moving to Austria from Switzerland: EFTA & Tax Guide",
+    description: "Swiss EFTA free movement, 3-day Meldezettel, 4-month Anmeldebescheinigung, CHF transfers, customs removal & NoVA car import rules.",
+    category: "Moving",
+    readingTime: "7 min read",
+    updated: "2026-12-16",
+    url: "/articles/moving-to-austria-from-switzerland.html"
+  },
+  {
+    slug: "moving-to-austria-from-italy",
+    title: "Moving to Austria from Italy: AIRE & EU Setup Guide",
+    description: "EU free movement, 3-day Meldezettel, 4-month Anmeldebescheinigung, mandatory 90-day AIRE registration via Fast It, INPS & tax treaty.",
+    category: "Moving",
+    readingTime: "7 min read",
+    updated: "2026-12-16",
+    url: "/articles/moving-to-austria-from-italy.html"
+  },
+  {
+    slug: "moving-to-austria-from-croatia",
+    title: "Moving to Austria from Croatia: EU Work & Tax Checklist",
+    description: "Unrestricted EU work rights, 3-day Meldezettel, 4-month EU certificate, Croatian MUP & Porezna uprava Obrazac TI, and 1-month NoVA car rules.",
+    category: "Moving",
+    readingTime: "7 min read",
+    updated: "2026-12-16",
+    url: "/articles/moving-to-austria-from-croatia.html"
+  },
+  {
+    slug: "moving-to-austria-from-south-africa",
+    title: "Moving to Austria from South Africa: Visa & DIRCO Guide",
+    description: "Embassy Pretoria / employer-filed Red-White-Red Card, DIRCO Hague Apostille, SAPS PCC timing, exchange control & exam-free Cat B licence swap.",
+    category: "Moving",
+    readingTime: "8 min read",
+    updated: "2026-12-16",
+    url: "/articles/moving-to-austria-from-south-africa.html"
+  },
+  {
+    slug: "moving-to-austria-from-serbia",
+    title: "Moving to Austria from Serbia: Visa, Pension & License",
+    description: "90-day biometric entry vs. Belgrade Embassy, Red-White-Red Card, Hague Apostille, Serbia-Austria PIO pension treaty & full exam-free license swap.",
+    category: "Moving",
+    readingTime: "8 min read",
+    updated: "2026-12-16",
+    url: "/articles/moving-to-austria-from-serbia.html"
+  },
+  {
+    slug: "moving-to-austria-from-philippines",
+    title: "Moving to Austria from the Philippines: RWR & Nursing Guide",
+    description: "Embassy Manila / VFS filing, Red-White-Red Shortage & nursing Nostrifikation, DFA Hague Apostille, NBI Clearance & 14-salary setup.",
+    category: "Moving",
+    readingTime: "8 min read",
+    updated: "2026-12-16",
+    url: "/articles/moving-to-austria-from-philippines.html"
   }
 ];

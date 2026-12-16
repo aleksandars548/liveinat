@@ -1,0 +1,741 @@
+/* ==========================================================================
+   LiveInAustria.com — Viennese Modern Editorial Design System
+   Module 3: Core UI Components (Header, Footer, Buttons, Inputs, Badges, Cards)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Form Controls (44px min touch target, crisp borders, custom select arrow)
+   -------------------------------------------------------------------------- */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="search"],
+textarea,
+select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 15px;
+  line-height: 1.35;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+select,
+.field select,
+.persona-builder select,
+.salary-calc-controls select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 10px 40px 10px 14px !important;
+  min-height: 44px !important;
+  cursor: pointer;
+  background-color: var(--bg-surface) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2314191D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 16px 16px !important;
+}
+
+select::-ms-expand {
+  display: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--brand-alpine);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Buttons (Crimson Primary, Alpine Secondary, Zero Shadow Bloat)
+   -------------------------------------------------------------------------- */
+.button,
+.home-button.primary,
+.gov-hero-search button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  background: var(--brand-crimson);
+  color: #FFFFFF !important;
+  border: 1px solid var(--brand-crimson);
+  border-radius: var(--radius-sm);
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none !important;
+  cursor: pointer;
+  box-shadow: none !important;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.button:hover,
+.home-button.primary:hover,
+.gov-hero-search button:hover {
+  background: var(--brand-crimson-hover);
+  border-color: var(--brand-crimson-hover);
+  color: #FFFFFF !important;
+  transform: none;
+}
+
+.button.secondary {
+  background: var(--bg-surface) !important;
+  color: var(--brand-alpine) !important;
+  border: 1px solid var(--brand-alpine) !important;
+}
+
+.button.secondary:hover {
+  background: var(--brand-alpine) !important;
+  color: #FFFFFF !important;
+  border-color: var(--brand-alpine) !important;
+}
+
+.button.alpine {
+  background: var(--brand-alpine);
+  border-color: var(--brand-alpine);
+  color: #FFFFFF !important;
+}
+
+.button.alpine:hover {
+  background: var(--brand-alpine-hover);
+  border-color: var(--brand-alpine-hover);
+}
+
+/* Crisp Editorial Arrows & External Link Indicators */
+.gov-section-heading > a::after,
+.text-link::after,
+.blog-spot-cta::after,
+.calc-spot-meta > span:last-child::after,
+.source-policy a::after,
+.inline-cta span::after,
+.process-step a::after,
+.side-card a::after {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 6px;
+  vertical-align: -2px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m13 6 6 6-6 6'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m13 6 6 6-6 6'/%3E%3C/svg%3E") no-repeat center / contain;
+  transition: transform var(--transition);
+}
+
+.gov-section-heading > a:hover::after,
+.text-link:hover::after,
+.blog-spot-card:hover .blog-spot-cta::after,
+.calc-spot-card:hover .calc-spot-meta > span:last-child::after,
+.source-policy a:hover::after,
+.inline-cta:hover span::after,
+.process-step a:hover::after,
+.side-card a:hover::after {
+  transform: translateX(2px);
+}
+
+.table-link::after,
+.answer-actions a[href^="http"]::after,
+.partner-card a[href^="http"]::after,
+.official-tool-card a[href^="http"]::after,
+.official-sources a > b::after,
+.source-card a[href^="http"]::after {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-left: 6px;
+  vertical-align: -1.5px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7'/%3E%3Cpath d='M8 7h9v9'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7'/%3E%3Cpath d='M8 7h9v9'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* Reading Progress Bar (Articles) — Solid Viennese Crimson */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--brand-crimson);
+  z-index: 120;
+  pointer-events: none;
+  transition: width 60ms linear;
+}
+
+/* --------------------------------------------------------------------------
+   3. Sticky Editorial Header (Viennese Print Restraint)
+   -------------------------------------------------------------------------- */
+.gov-header {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+  color: var(--ink-primary);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  border-top: 3px solid var(--brand-crimson);
+  border-bottom: 1px solid var(--border-hairline);
+  box-shadow: none;
+}
+
+.gov-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 14px;
+  transition: padding var(--transition);
+}
+
+.gov-header.is-scrolled .gov-top {
+  padding-block: 8px;
+}
+
+.gov-header.is-scrolled .gov-brand small {
+  display: none;
+}
+
+.gov-header.is-scrolled .gov-brand strong {
+  font-size: 20px;
+}
+
+.gov-header.is-scrolled .austrian-flag {
+  width: 26px;
+  height: 18px;
+}
+
+.gov-header.is-scrolled .gov-nav {
+  padding-block: 2px;
+}
+
+.gov-header.is-scrolled .gov-nav > details > summary,
+.gov-header.is-scrolled .gov-nav > a {
+  padding: 8px 10px;
+  font-size: 13.5px;
+}
+
+.gov-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none !important;
+  color: var(--ink-primary) !important;
+  flex-shrink: 0;
+}
+
+.gov-brand strong {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  display: block;
+  color: var(--ink-primary);
+}
+
+.gov-brand small {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  display: block;
+  margin-top: 2px;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Crisp Geometric Austrian Flag Mark (No shadow, sharp 2px corners) */
+.austrian-flag {
+  width: 32px;
+  height: 22px;
+  border-radius: 2px;
+  background: linear-gradient(
+    var(--brand-crimson) 0 33.33%,
+    #FFFFFF 33.33% 66.66%,
+    var(--brand-crimson) 66.66%
+  );
+  border: 1px solid rgba(20, 25, 29, 0.14);
+  display: block;
+  flex-shrink: 0;
+}
+
+.gov-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.gov-search {
+  display: flex;
+  align-items: center;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0 4px 0 12px;
+  width: min(280px, 100%);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.gov-search:focus-within {
+  background: var(--bg-surface);
+  border-color: var(--brand-alpine);
+}
+
+.gov-search input {
+  min-width: 0;
+  min-height: 38px;
+  flex: 1;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--ink-primary) !important;
+  padding: 6px 6px 6px 0;
+  font-size: 14px;
+  outline: none !important;
+}
+
+.gov-search input::placeholder {
+  color: var(--ink-muted);
+}
+
+.gov-search button {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  padding: 0;
+}
+
+.gov-search button:hover {
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+
+.gov-search button svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gov-header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-crimson);
+  color: #FFFFFF !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none !important;
+  white-space: nowrap;
+  border: 1px solid var(--brand-crimson);
+}
+
+.gov-header-cta:hover {
+  background: var(--brand-crimson-hover);
+  border-color: var(--brand-crimson-hover);
+  color: #FFFFFF !important;
+}
+
+/* Mobile Menu Toggle (>=44px Touch Target, Lucide Menu/X Swap) */
+.gov-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.gov-toggle:hover {
+  background: var(--bg-subtle);
+}
+
+.gov-toggle .icon-close {
+  display: none;
+}
+
+.gov-toggle[aria-expanded="true"] .icon-menu {
+  display: none;
+}
+
+.gov-toggle[aria-expanded="true"] .icon-close {
+  display: inline-block;
+}
+
+/* Desktop Navigation Rail */
+.gov-nav-wrap {
+  border-top: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+}
+
+.gov-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-block: 4px;
+}
+
+.gov-nav > details {
+  position: relative;
+}
+
+.gov-nav > details > summary,
+.gov-nav > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 10px 12px;
+  color: var(--ink-secondary);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none !important;
+  list-style: none;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.gov-nav > details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.gov-nav > details > summary::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B7680' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: transform var(--transition);
+}
+
+.gov-nav > details[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.gov-nav > details[open] > summary,
+.gov-nav > details > summary:hover,
+.gov-nav > a:hover {
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+
+.gov-nav > a[aria-current="page"] {
+  color: var(--brand-crimson);
+  background: var(--brand-crimson-soft);
+}
+
+/* Crisp Editorial Floating Dropdown Panels */
+.gov-nav > details > div {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  background: var(--bg-surface);
+  min-width: 280px;
+  border: 1px solid var(--border-strong);
+  border-top: 2px solid var(--brand-crimson);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(17, 24, 28, 0.08);
+  padding: 6px;
+  z-index: 65;
+}
+
+.gov-nav > details a {
+  display: block;
+  padding: 9px 12px;
+  color: var(--ink-primary) !important;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none !important;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.gov-nav > details a:hover,
+.gov-nav > details a[aria-current="page"] {
+  background: var(--bg-subtle);
+  color: var(--brand-alpine) !important;
+}
+
+.gov-nav > details a[aria-current="page"] {
+  font-weight: 600;
+  border-left: 2px solid var(--brand-crimson);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.mobile-nav-search,
+.mobile-about {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   4. Deep Alpine Slate Editorial Footer (#11181C)
+   -------------------------------------------------------------------------- */
+.gov-footer {
+  background: var(--bg-dark);
+  color: var(--ink-on-dark);
+  padding: 56px 0 32px;
+  border-top: 3px solid var(--brand-crimson);
+}
+
+.gov-footer .gov-brand,
+.gov-footer .gov-brand strong {
+  color: var(--ink-on-dark) !important;
+}
+
+.gov-footer .gov-brand small {
+  color: var(--ink-on-dark-muted);
+}
+
+.gov-footer .austrian-flag {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+.gov-footer h2 {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-on-dark-muted);
+  margin: 0 0 14px;
+}
+
+.gov-footer a {
+  color: var(--ink-on-dark);
+  text-decoration: none;
+}
+
+.gov-footer a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-columns > div > a:not(.gov-brand) {
+  display: block;
+  font-size: 14px;
+  color: #D1D5DB;
+  padding: 5px 0;
+}
+
+.footer-columns > div > a:not(.gov-brand):hover {
+  color: #FFFFFF;
+}
+
+.gov-footer p {
+  font-size: 14px;
+  color: var(--ink-on-dark-muted);
+  margin: 14px 0 0;
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+.footer-editorial-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-on-dark);
+  font-size: 12.5px;
+}
+
+.footer-editorial-meta a {
+  color: var(--ink-on-dark-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-editorial-meta a:hover {
+  color: var(--ink-on-dark);
+}
+
+.gov-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12.5px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-on-dark);
+  color: var(--ink-on-dark-muted);
+}
+
+.gov-bottom-trust {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-on-dark-muted);
+}
+
+/* --------------------------------------------------------------------------
+   5. Back-to-Top & GDPR Corner Consent Card
+   -------------------------------------------------------------------------- */
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 30;
+  width: 44px;
+  height: 44px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--bg-dark) !important;
+  color: var(--ink-on-dark) !important;
+  border: 1px solid var(--border-on-dark) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0 !important;
+  font-size: 17px !important;
+  line-height: 1 !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity var(--transition), transform var(--transition), background-color var(--transition);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top.is-hidden-near-footer {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.back-to-top:hover {
+  background: var(--brand-crimson) !important;
+}
+
+.consent-banner {
+  position: fixed;
+  left: 16px;
+  right: auto !important;
+  bottom: 16px;
+  z-index: 90;
+  width: min(352px, calc(100vw - 32px));
+  max-width: 352px !important;
+  margin: 0 !important;
+  background: var(--bg-surface) !important;
+  color: var(--ink-primary) !important;
+  border: 1px solid var(--border-strong);
+  border-top: 2px solid var(--brand-alpine);
+  border-radius: var(--radius-md);
+  padding: 14px 16px !important;
+  box-shadow: 0 8px 24px rgba(17, 24, 28, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start !important;
+  justify-content: flex-start;
+  gap: 10px !important;
+}
+
+.consent-banner strong {
+  display: block;
+  color: var(--ink-primary) !important;
+  font-size: 13.5px !important;
+  line-height: 1.3;
+}
+
+.consent-banner p {
+  margin: 2px 0 0;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+  color: var(--ink-secondary) !important;
+}
+
+.consent-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.consent-actions .button {
+  padding: 8px 12px !important;
+  font-size: 12.5px !important;
+  min-height: 36px;
+}
+
+.consent-actions > a,
+.consent-banner a {
+  margin-left: auto;
+  color: var(--brand-alpine) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Status Badges, Trust Pills & Verification Strip
+   -------------------------------------------------------------------------- */
+.verified-pill,
+.checked-date,
+.verified-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--status-success) !important;
+  background: var(--status-success-bg) !important;
+  border: 1px solid rgba(30, 107, 69, 0.22);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.verified-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}

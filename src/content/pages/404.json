@@ -1,0 +1,15 @@
+{
+  "slug": "404",
+  "title": "Page Not Found | LiveInAustria",
+  "description": "Page not found on Live in Austria. Find newcomer guides, tools and the Austria moving checklist.",
+  "canonical": "https://liveinaustria.com/404.html",
+  "robots": "noindex,follow",
+  "ogType": "website",
+  "bodyClass": "",
+  "mainClass": "",
+  "articleSlug": "",
+  "includeUtilities": false,
+  "jsonLd": [],
+  "inlineScripts": [],
+  "rawMainHtml": "<nav class=\"breadcrumbs container\" aria-label=\"Breadcrumb\"><ol><li><a href=\"/\">Home</a></li><li>Page Not Found</li></ol></nav>\r\n    <header class=\"page-header\"><div class=\"container\"><p class=\"eyebrow\">404</p><h1>Page Not Found</h1><p class=\"lead\">The page you are looking for is not available.</p></div></header>\r\n    <section class=\"section\"><div class=\"container grid grid-3\"><a class=\"card-link\" href=\"/\"><div class=\"card\"><h2>Home</h2><p>Return to the main page.</p></div></a><a class=\"card-link\" href=\"/blog.html\"><div class=\"card\"><h2>Guides</h2><p>Browse all Austria newcomer articles.</p></div></a><a class=\"card-link\" href=\"/austria-moving-checklist.html\"><div class=\"card\"><h2>Checklist</h2><p>Open the interactive moving checklist.</p></div></a></div></section>"
+}

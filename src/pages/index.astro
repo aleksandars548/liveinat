@@ -1,0 +1,614 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlanRouter from '../components/PlanRouter.astro';
+import SalaryMiniWidget from '../components/SalaryMiniWidget.astro';
+import NewsletterBox from '../components/NewsletterBox.astro';
+import HomeFilterableGuides from '../components/HomeFilterableGuides.astro';
+import Icon from '../components/Icon.astro';
+import { CITY_IMAGES, ORIGIN_CORRIDORS } from '../data/site';
+import { PARTNERS, resolvePartnerHref } from '../data/partners';
+
+const SETUP_PARTNERS = ['wise', 'safetywing', 'cigna', 'spotahome']
+  .map((k) => PARTNERS[k])
+  .filter(Boolean)
+  .map((p) => ({ ...p, link: resolvePartnerHref(p) }));
+
+const homeJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': 'https://liveinaustria.com/#organization',
+        name: 'LiveInAustria',
+        alternateName: 'Live in Austria',
+        url: 'https://liveinaustria.com/',
+        logo: 'https://liveinaustria.com/assets/img/logo-mark.svg',
+        description: 'Independent practical guides for people moving to and living in Austria.'
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://liveinaustria.com/#website',
+        url: 'https://liveinaustria.com/',
+        name: 'LiveInAustria',
+        publisher: { '@id': 'https://liveinaustria.com/#organization' },
+        inLanguage: 'en',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: 'https://liveinaustria.com/blog.html?search={search_term_string}'
+          },
+          'query-input': 'required name=search_term_string'
+        }
+      },
+      {
+        '@type': 'WebPage',
+        '@id': 'https://liveinaustria.com/#webpage',
+        url: 'https://liveinaustria.com/',
+        name: 'Living in Austria: Moving, Work, Housing & Everyday Life',
+        description: 'Practical English guides for moving to and living in Austria.',
+        isPartOf: { '@id': 'https://liveinaustria.com/#website' },
+        about: { '@id': 'https://liveinaustria.com/#organization' },
+        inLanguage: 'en'
+      }
+    ]
+  }
+];
+---
+<BaseLayout
+  title="Moving to & Living in Austria: Guides | LiveInAustria"
+  description="Plain-English guides for moving to and living in Austria: Meldezettel, Anmeldebescheinigung, visas, housing, banking, health insurance, jobs and salary tools."
+  canonical="https://liveinaustria.com/"
+  robots="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+  bodyClass="home-page"
+  preloadImage={CITY_IMAGES.heroVienna.src}
+  jsonLd={homeJsonLd}
+  includeVerificationTags={true}
+>
+  <!-- BAND 1: Editorial Split Hero + Search + Source-Verified Proof -->
+  <section class="editorial-hero" aria-labelledby="home-title">
+    <div class="container editorial-hero-grid">
+      <div class="editorial-hero-copy">
+        <p class="section-kicker">Independent Austrian Relocation Platform</p>
+        <h1 id="home-title">Move to Austria with clarity,<br />not guesswork.</h1>
+        <p class="editorial-hero-lead">Plain-English guides, verified 2026 &amp; 2027 calculators, and transparent provider comparisons for moving to, working in, and settling across Austria.</p>
+        <form class="gov-hero-search" action="/blog.html" role="search">
+          <label class="sr-only" for="home-search">What do you need help with?</label>
+          <span aria-hidden="true"><Icon name="search" /></span>
+          <input id="home-search" name="search" type="search" placeholder="Search Meldezettel, salary, visas, banking…" />
+          <button type="submit">Search</button>
+        </form>
+        <div class="hero-quick-links" aria-label="Popular topics">
+          <span>Popular:</span>
+          <a href="/articles/meldezettel-austria.html">Meldezettel</a>
+          <a href="/articles/salary-calculator-austria.html">Net Salary</a>
+          <a href="/articles/red-white-red-card-austria.html">Red-White-Red Card</a>
+          <a href="/articles/apartment-vienna.html">Vienna Rent</a>
+        </div>
+        <div class="gov-proof">
+          <span><Icon name="shield-check" size="sm" /><b>55 source-verified guides</b></span>
+          <span><Icon name="check" size="sm" /><b>2026 &amp; 2027 BMF/ÖGK rates</b></span>
+          <span><Icon name="check" size="sm" /><b>Free &amp; independent</b></span>
+        </div>
+      </div>
+      <figure class="editorial-hero-figure">
+        <img
+          src={CITY_IMAGES.heroVienna.src}
+          alt="Vienna State Opera and classic Ringstraße architecture in daylight"
+          width={CITY_IMAGES.heroVienna.width}
+          height={CITY_IMAGES.heroVienna.height}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <figcaption class="editorial-hero-caption">
+          <strong>55+ Verified Guides · 2026/2027 Rules · Free Tools</strong>
+          <span>Verified Dec 2026</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- BAND 2: Interactive "Build Your Austria Plan" Router -->
+  <PlanRouter />
+
+  <!-- BAND 3: First 4 Months Statutory Relocation Timeline -->
+  <section class="home-band home-band--canvas" aria-labelledby="roadmap-heading">
+    <div class="container">
+      <div class="band-header">
+        <div>
+          <p class="section-kicker">Statutory Deadlines</p>
+          <h2 id="roadmap-heading">Your first 4 months in Austria</h2>
+        </div>
+        <p>Follow Austria's official sequence so mandatory registrations, health coverage, and tax records align without penalties.</p>
+      </div>
+      <div class="roadmap-track">
+        <a class="roadmap-node" href="/start-here.html">
+          <span class="roadmap-phase"><i>1</i> Before arrival</span>
+          <strong>Visa path &amp; documents</strong>
+          <small>Verify EU vs. non-EU stay rules, book Meldezettel-eligible housing, and budget move-in deposits.</small>
+        </a>
+        <a class="roadmap-node" href="/articles/meldezettel-austria.html">
+          <span class="roadmap-phase"><i>2</i> Days 1–3</span>
+          <strong>Meldezettel registration</strong>
+          <small>Register your residence at the local Meldeamt within 3 days of moving in with landlord signature (€0).</small>
+        </a>
+        <a class="roadmap-node" href="/articles/first-week-in-austria.html">
+          <span class="roadmap-phase"><i>3</i> First week</span>
+          <strong>Bank, SIM &amp; health cover</strong>
+          <small>Open an Austrian bank account, activate mobile data, confirm ÖGK/SVS coverage, and choose transit.</small>
+        </a>
+        <a class="roadmap-node" href="/articles/anmeldebescheinigung-austria.html">
+          <span class="roadmap-phase"><i>4</i> Months 1–4</span>
+          <strong>EU cert, ID Austria &amp; tax</strong>
+          <small>File Anmeldebescheinigung within 4 months, activate ID Austria, FinanzOnline, and ORF-Beitrag.</small>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 4: Core Relocation Pillars (6-Card Task Grid) -->
+  <section class="home-band home-band--surface" aria-labelledby="help-heading">
+    <div class="container">
+      <div class="band-header">
+        <div>
+          <p class="section-kicker">Core Pillars</p>
+          <h2 id="help-heading">What do you need to do?</h2>
+        </div>
+        <a class="text-link" href="/living-in-austria.html">Open full Living in Austria hub</a>
+      </div>
+      <div class="gov-task-grid">
+        <a class="help-card" href="/articles/meldezettel-austria.html">
+          <span class="line-icon" aria-hidden="true"><Icon name="file-text" /></span>
+          <span class="help-copy"><strong>Register an address</strong><small>Meldezettel form, 3-day rule, landlord signature, and online vs. in-person eligibility.</small></span>
+          <span class="card-arrow" aria-hidden="true"><Icon name="chevron-right" /></span>
+        </a>
+        <a class="help-card" href="/articles/jobs-in-austria-foreigners.html">
+          <span class="line-icon" aria-hidden="true"><Icon name="briefcase" /></span>
+          <span class="help-copy"><strong>Work in Austria</strong><small>Job search, CV conventions, AMS &amp; WAFF support, and English-speaking job hubs.</small></span>
+          <span class="card-arrow" aria-hidden="true"><Icon name="chevron-right" /></span>
+        </a>
+        <a class="help-card" href="/articles/health-insurance-austria.html">
+          <span class="line-icon" aria-hidden="true"><Icon name="heart-pulse" /></span>
+          <span class="help-copy"><strong>Health insurance &amp; e-card</strong><small>ÖGK vs. SVS coverage, co-insurance for family members, and photo rules for your e-card.</small></span>
+          <span class="card-arrow" aria-hidden="true"><Icon name="chevron-right" /></span>
+        </a>
+        <a class="help-card" href="/articles/apartment-vienna.html">
+          <span class="line-icon" aria-hidden="true"><Icon name="home" /></span>
+          <span class="help-copy"><strong>Housing &amp; renting</strong><small>Rental portals, Kaution deposit limits, Mietanbot pitfalls, and viewing red flags.</small></span>
+          <span class="card-arrow" aria-hidden="true"><Icon name="chevron-right" /></span>
+        </a>
+        <a class="help-card" href="/articles/residence-permits-austria.html">
+          <span class="line-icon" aria-hidden="true"><Icon name="id-card" /></span>
+          <span class="help-copy"><strong>Residence &amp; visas</strong><small>Separate Meldezettel from EU Anmeldebescheinigung, Red-White-Red Card, and MA 35 rules.</small></span>
+          <span class="card-arrow" aria-hidden="true"><Icon name="chevron-right" /></span>
+        </a>
+        <a class="help-card" href="/comparisons/bank-accounts-austria.html">
+          <span class="line-icon" aria-hidden="true"><Icon name="landmark" /></span>
+          <span class="help-copy"><strong>Banking &amp; money</strong><small>Compare real Austrian bank accounts, AT-IBAN requirements, and monthly fees.</small></span>
+          <span class="card-arrow" aria-hidden="true"><Icon name="chevron-right" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 5: Deep Alpine Slate Tools Showcase + Live Mini Salary Preview -->
+  <section class="home-band home-band--dark" aria-labelledby="calculators-heading">
+    <div class="container">
+      <div class="band-header">
+        <div>
+          <p class="section-kicker">Interactive Austrian Financial Tools</p>
+          <h2 id="calculators-heading">Run your Austrian numbers before you sign</h2>
+        </div>
+        <p>Built on published 2026 &amp; 2027 BMF tax brackets, ÖGK social insurance rates, SVS GSVG formulas, and migration.gv.at scoring.</p>
+      </div>
+      <div class="tools-showcase-split">
+        <SalaryMiniWidget />
+
+        <div class="tools-showcase-stack">
+          <a class="calc-spot-card" href="/articles/salary-calculator-austria.html">
+            <span class="calc-spot-badge">2026 &amp; 2027 · BMF &amp; ÖGK</span>
+            <strong>Full Austria Salary Calculator</strong>
+            <p>Complete monthly and annual tax table, 13th/14th holiday &amp; Christmas pay, and marginal employment rules.</p>
+            <div class="calc-spot-meta"><span>Full deductions table</span><span>Open calculator</span></div>
+          </a>
+          <a class="calc-spot-card" href="/articles/red-white-red-card-austria.html#calculator">
+            <span class="calc-spot-badge">Visas · 55/90 &amp; 70/100</span>
+            <strong>Red-White-Red Card Points</strong>
+            <p>Score qualifications, experience, German/English certificates, and age across all three official RWR Card tracks.</p>
+            <div class="calc-spot-meta"><span>Instant pass/fail check</span><span>Score points</span></div>
+          </a>
+          <a class="calc-spot-card" href="/articles/freelancing-self-employment-austria.html#calculator">
+            <span class="calc-spot-badge">EPU · 26.83% SVS</span>
+            <strong>Freelancer SVS &amp; Tax Estimator</strong>
+            <p>Model net profit, 15% Grundfreibetrag, progressive tax, and your mandatory Year 3 SVS Nachzahlung reserve.</p>
+            <div class="calc-spot-meta"><span>Includes Year 3 buffer</span><span>Estimate profit</span></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 6: High-Trust Compare & Save Affiliate Snapshot (Wirecutter Architecture) -->
+  <section class="home-band home-band--canvas" aria-labelledby="compare-heading">
+    <div class="container">
+      <div class="band-header">
+        <div>
+          <p class="section-kicker">Independent Comparisons</p>
+          <h2 id="compare-heading">Compare &amp; save on Austrian essentials</h2>
+        </div>
+        <span class="checked-date"><Icon name="shield-check" size="sm" />Checked Dec 2026</span>
+      </div>
+      <div class="wirecutter-bar">
+        <span><Icon name="info" size="sm" />Prices are checked directly against provider fee sheets. We may earn a commission on select partner links at zero extra cost to you.</span>
+        <a href="/affiliate-disclosure.html">Read our affiliate disclosure</a>
+      </div>
+      <div class="comparison-preview-grid">
+        <a class="comparison-preview" href="/comparisons/bank-accounts-austria.html">
+          <div class="preview-title"><span aria-hidden="true"><Icon name="landmark" /></span><div><strong>Bank accounts</strong><small>AT-IBAN &amp; digital banks</small></div></div>
+          <span class="preview-pick-tag">Verified fees</span>
+          <div class="preview-row"><span>Bank Austria</span><b>€2.73/mo*</b></div>
+          <div class="preview-row"><span>N26 Standard</span><b>€0/mo</b></div>
+          <div class="preview-row"><span>BAWAG Online</span><b>€2.90/mo*</b></div>
+          <em>Compare 7 bank accounts</em>
+        </a>
+        <a class="comparison-preview" href="/comparisons/sim-cards-austria.html">
+          <div class="preview-title"><span aria-hidden="true"><Icon name="smartphone" /></span><div><strong>SIM cards &amp; eSIM</strong><small>No-contract mobile plans</small></div></div>
+          <span class="preview-pick-tag">No lock-in</span>
+          <div class="preview-row"><span>HoT fix</span><b>70 GB / €9.90</b></div>
+          <div class="preview-row"><span>spusu legendär</span><b>100 GB / €9.90</b></div>
+          <div class="preview-note">Includes EU roaming allowances, activation ID rules, and eSIM options.</div>
+          <em>Compare SIM &amp; eSIM plans</em>
+        </a>
+        <a class="comparison-preview" href="/comparisons/home-internet-austria.html">
+          <div class="preview-title"><span aria-hidden="true"><Icon name="wifi" /></span><div><strong>Home internet</strong><small>Fiber, cable &amp; 5G cubes</small></div></div>
+          <span class="preview-pick-tag">Address-checked</span>
+          <div class="preview-row"><span>A1 Internet 50</span><b>from €27.90*</b></div>
+          <div class="preview-row"><span>HoT internet</span><b>from €19.90 / 30d*</b></div>
+          <div class="preview-note">Always verify exact cable/fiber availability for your Austrian address first.</div>
+          <em>Compare home internet</em>
+        </a>
+        <a class="comparison-preview" href="/comparisons/electricity-austria.html">
+          <div class="preview-title"><span aria-hidden="true"><Icon name="zap" /></span><div><strong>Electricity &amp; gas</strong><small>Official E-Control guide</small></div></div>
+          <span class="preview-pick-tag">Official regulator</span>
+          <div class="preview-feature">Use Austria's independent E-Control Tarifkalkulator with your postcode and annual kWh usage to avoid overpaying on move-in.</div>
+          <em>Compare electricity safely</em>
+        </a>
+      </div>
+      <div class="partner-setup-grid" aria-label="Essential newcomer partner services">
+        {SETUP_PARTNERS.map((p) => (
+          <div class="partner-setup-card">
+            <span class="preview-pick-tag">{p.badge}</span>
+            <h3>{p.name}</h3>
+            <p>{p.summary}</p>
+            <a
+              href={p.link.href}
+              target="_blank"
+              rel={p.link.rel}
+              data-partner={p.key}
+              data-affiliate-partner={p.key}
+            >
+              {p.ctaLabel} &rarr;
+            </a>
+          </div>
+        ))}
+      </div>
+      <p class="comparison-footnote">*Promotional pricing, salary-inflow conditions, and eligibility terms can change. Open each comparison for complete conditions and official provider links.</p>
+    </div>
+  </section>
+
+  <!-- BAND 7: Essential Reading — Top 10 Flagship Guides Directory -->
+  <section class="home-band home-band--surface" aria-labelledby="popular-heading">
+    <div class="container">
+      <div class="band-header">
+        <div>
+          <p class="section-kicker">Essential Reading</p>
+          <h2 id="popular-heading">Most-read Austria guides</h2>
+        </div>
+        <a class="text-link" href="/blog.html">View all 60+ guides</a>
+      </div>
+      <div class="gov-guide-list">
+        <a class="gov-guide-row" href="/articles/meldezettel-austria.html">
+          <span class="doc-icon" aria-hidden="true"><Icon name="file-text" /></span>
+          <span><span class="guide-row-meta">Documents · 7 min read</span><strong>How to Register Your Address in Austria (Meldezettel)</strong><small>Step-by-step guide to the 3-day rule, official form, landlord signature, and Vienna MA 62.</small></span>
+          <span class="row-chevron" aria-hidden="true"><Icon name="chevron-right" /></span>
+        </a>
+        <a class="gov-guide-row" href="/articles/health-insurance-austria.html">
+          <span class="doc-icon" aria-hidden="true"><Icon name="heart-pulse" /></span>
+          <span><span class="guide-row-meta">Health · 8 min read</span><strong>Health Insurance in Austria: Complete Guide</strong><small>How ÖGK, SVS, student self-insurance, family co-insurance, and the Austrian e-card work.</small></span>
+          <span class="row-chevron" aria-hidden="true"><Icon name="chevron-right" /></span>
+        </a>
+        <a class="gov-guide-row" href="/articles/jobs-in-austria-foreigners.html">
+          <span class="doc-icon" aria-hidden="true"><Icon name="briefcase" /></span>
+          <span><span class="guide-row-meta">Work · 8 min read</span><strong>Finding a Job in Austria: Practical Guide for Foreigners</strong><small>Top job boards, Austrian CV expectations, collective agreements (KV), and work permits.</small></span>
+          <span class="row-chevron" aria-hidden="true"><Icon name="chevron-right" /></span>
+        </a>
+        <a class="gov-guide-row" href="/articles/anmeldebescheinigung-austria.html">
+          <span class="doc-icon" aria-hidden="true"><Icon name="file-text" /></span>
+          <span><span class="guide-row-meta">Documents · 7 min read</span><strong>Anmeldebescheinigung: EU/EEA Registration Certificate</strong><small>The 4-month statutory deadline, MA 35 documents, fees, and how it differs from Meldezettel.</small></span>
+          <span class="row-chevron" aria-hidden="true"><Icon name="chevron-right" /></span>
+        </a>
+        <a class="gov-guide-row" href="/articles/red-white-red-card-austria.html">
+          <span class="doc-icon" aria-hidden="true"><Icon name="compass" /></span>
+          <span><span class="guide-row-meta">Visas &amp; Tool · 9 min read</span><strong>Red-White-Red Card Austria: Points &amp; Eligibility</strong><small>Categories, 55/90 and 70/100 points thresholds, salary floors, and official application steps.</small></span>
+          <span class="row-chevron" aria-hidden="true"><Icon name="chevron-right" /></span>
+        </a>
+        <a class="gov-guide-row" href="/articles/salary-calculator-austria.html">
+          <span class="doc-icon" aria-hidden="true"><Icon name="calculator" /></span>
+          <span><span class="guide-row-meta">Money &amp; Tool · 7 min read</span><strong>Austria Salary Calculator (2026 &amp; 2027)</strong><small>Estimate monthly net pay, 13th/14th holiday &amp; Christmas salaries, and BMF tax brackets.</small></span>
+          <span class="row-chevron" aria-hidden="true"><Icon name="chevron-right" /></span>
+        </a>
+        <a class="gov-guide-row" href="/articles/finanzonline-austria.html">
+          <span class="doc-icon" aria-hidden="true"><Icon name="euro" /></span>
+          <span><span class="guide-row-meta">Money · 8 min read</span><strong>FinanzOnline Austria: English Setup &amp; Tax Return Guide</strong><small>Log in with ID Austria or activation letter, file Arbeitnehmerveranlagung, and claim refunds.</small></span>
+          <span class="row-chevron" aria-hidden="true"><Icon name="chevron-right" /></span>
+        </a>
+        <a class="gov-guide-row" href="/articles/id-austria-guide.html">
+          <span class="doc-icon" aria-hidden="true"><Icon name="key-round" /></span>
+          <span><span class="guide-row-meta">Documents · 7 min read</span><strong>ID Austria for Foreigners: Setup &amp; Registration Guide</strong><small>Register at a Landespolizeidirektion or Finanzamt to unlock digital Austrian e-government.</small></span>
+          <span class="row-chevron" aria-hidden="true"><Icon name="chevron-right" /></span>
+        </a>
+        <a class="gov-guide-row" href="/articles/orf-beitrag-austria.html">
+          <span class="doc-icon" aria-hidden="true"><Icon name="tv" /></span>
+          <span><span class="guide-row-meta">Housing · 6 min read</span><strong>ORF-Beitrag Austria (2026 &amp; 2027): Costs &amp; Exemptions</strong><small>Mandatory household contribution by federal state, shared-flat WG rules, and exemptions.</small></span>
+          <span class="row-chevron" aria-hidden="true"><Icon name="chevron-right" /></span>
+        </a>
+        <a class="gov-guide-row" href="/articles/klimaticket-public-transport-austria.html">
+          <span class="doc-icon" aria-hidden="true"><Icon name="train-front" /></span>
+          <span><span class="guide-row-meta">Life in Austria · 7 min read</span><strong>KlimaTicket &amp; Public Transport in Austria</strong><small>Compare KlimaTicket Ö, regional passes, Vienna Jahreskarte, and ÖBB Vorteilscard.</small></span>
+          <span class="row-chevron" aria-hidden="true"><Icon name="chevron-right" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 8: Newcomer Onboarding Playbook + Important to Know Authority Brief -->
+  <section class="home-band home-band--subtle" aria-label="Newcomer essentials">
+    <div class="container onboarding-grid">
+      <div class="onboarding-card newcomer-card">
+        <div class="onboarding-title">
+          <p class="section-kicker">Your First Weeks</p>
+          <h2>New to Austria? Start in order.</h2>
+          <p class="heading-sub">Six practical steps, sequenced the way Austrian bureaucracy expects them.</p>
+        </div>
+        <ol class="newcomer-steps">
+          <li><a href="/articles/meldezettel-austria.html"><span class="step-number">1</span><span><strong>Register your address</strong><small>Meldezettel, 3-day rule, official form, and landlord signature.</small></span><span class="row-chevron" aria-hidden="true"><Icon name="chevron-right" /></span></a></li>
+          <li><a href="/articles/residence-permits-austria.html"><span class="step-number">2</span><span><strong>Confirm your residence path</strong><small>EU/EEA/Swiss and non-EU immigration rules are completely separate.</small></span><span class="row-chevron" aria-hidden="true"><Icon name="chevron-right" /></span></a></li>
+          <li><a href="/articles/health-insurance-austria.html"><span class="step-number">3</span><span><strong>Verify health insurance</strong><small>Know whether ÖGK, SVS, or self-insurance covers you and when the e-card arrives.</small></span><span class="row-chevron" aria-hidden="true"><Icon name="chevron-right" /></span></a></li>
+          <li><a href="/comparisons/bank-accounts-austria.html"><span class="step-number">4</span><span><strong>Open a bank account</strong><small>Compare AT-IBAN accounts, monthly fees, and English app availability.</small></span><span class="row-chevron" aria-hidden="true"><Icon name="chevron-right" /></span></a></li>
+          <li><a href="/comparisons/sim-cards-austria.html"><span class="step-number">5</span><span><strong>Set up mobile &amp; internet</strong><small>Compare flexible 30-day SIM plans and address-checked home internet.</small></span><span class="row-chevron" aria-hidden="true"><Icon name="chevron-right" /></span></a></li>
+          <li><a href="/articles/taxes-austria-newcomers.html"><span class="step-number">6</span><span><strong>Understand work &amp; taxes</strong><small>14-salary payroll, FinanzOnline setup, and automatic tax refunds.</small></span><span class="row-chevron" aria-hidden="true"><Icon name="chevron-right" /></span></a></li>
+        </ol>
+        <a class="text-link" href="/austria-moving-checklist.html">Open the interactive 45-step moving checklist</a>
+      </div>
+
+      <aside class="onboarding-card important-card">
+        <div class="important-heading">
+          <span class="info-circle" aria-hidden="true"><Icon name="info" size="sm" /></span>
+          <div>
+            <p class="section-kicker">Checked Rules</p>
+            <h2>Important to know</h2>
+          </div>
+        </div>
+        <a class="important-item" href="/articles/meldezettel-austria.html">
+          <span class="line-icon" aria-hidden="true"><Icon name="calendar" /></span>
+          <span><strong>Meldezettel is due within 3 days</strong><small>Under Austria's Meldegesetz (MeldeG), residence registration is generally required within three days of moving in.</small><em>Read source-backed guide</em></span>
+        </a>
+        <a class="important-item" href="/editorial-policy.html">
+          <span class="line-icon" aria-hidden="true"><Icon name="shield-check" /></span>
+          <span><strong>Guidance vs. official authority rules</strong><small>We explain procedures in plain English and link directly to primary Austrian government portals so you can verify every rule.</small><em>Read editorial policy</em></span>
+        </a>
+        <a class="important-item" href="/comparisons/bank-accounts-austria.html">
+          <span class="line-icon" aria-hidden="true"><Icon name="landmark" /></span>
+          <span><strong>Date-stamped fee comparisons</strong><small>Banking and telecom tariffs change frequently. Every comparison table displays its verification date and links to provider terms.</small><em>Compare accounts</em></span>
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- BAND 9: Austrian Cities & Regional Guides (All 5 Provided WebP Images) -->
+  <section class="home-band home-band--surface" aria-labelledby="cities-heading">
+    <div class="container">
+      <div class="band-header">
+        <div>
+          <p class="section-kicker">Local City Guides</p>
+          <h2 id="cities-heading">Where in Austria are you living?</h2>
+        </div>
+        <p>Compare local registration offices, typical rents, transit passes, and expat neighborhoods across Austria's five largest cities.</p>
+      </div>
+      <div class="city-editorial-grid">
+        <a class="city-editorial-card city-editorial-card--featured" href="/cities/vienna.html">
+          <div class="city-editorial-media">
+            <img src={CITY_IMAGES.vienna.src} alt={CITY_IMAGES.vienna.alt} width={CITY_IMAGES.vienna.width} height={CITY_IMAGES.vienna.height} loading="lazy" decoding="async" />
+          </div>
+          <div class="city-editorial-body">
+            <div class="city-editorial-top">
+              <strong>Vienna (Wien)</strong>
+              <span class="city-editorial-rent">€950–€1,450 / mo (1-bed)</span>
+            </div>
+            <p class="city-editorial-meta">Austria's capital and largest English-speaking job market across 23 districts with world-class U-Bahn &amp; tram transit.</p>
+            <span class="city-editorial-best"><b>Best for:</b> Tech, UN/OSCE, international careers &amp; car-free living</span>
+          </div>
+        </a>
+        <a class="city-editorial-card" href="/cities/graz.html">
+          <div class="city-editorial-media">
+            <img class="city-img--graz" src={CITY_IMAGES.graz.src} alt={CITY_IMAGES.graz.alt} width={CITY_IMAGES.graz.width} height={CITY_IMAGES.graz.height} loading="lazy" decoding="async" />
+          </div>
+          <div class="city-editorial-body">
+            <div class="city-editorial-top">
+              <strong>Graz</strong>
+              <span class="city-editorial-rent">€720–€1,050 / mo</span>
+            </div>
+            <p class="city-editorial-meta">Styria's sunny university and automotive-engineering hub with lower rents than Vienna.</p>
+            <span class="city-editorial-best"><b>Best for:</b> Students, engineers &amp; value-focused families</span>
+          </div>
+        </a>
+        <a class="city-editorial-card" href="/cities/salzburg.html">
+          <div class="city-editorial-media">
+            <img src={CITY_IMAGES.salzburg.src} alt={CITY_IMAGES.salzburg.alt} width={CITY_IMAGES.salzburg.width} height={CITY_IMAGES.salzburg.height} loading="lazy" decoding="async" />
+          </div>
+          <div class="city-editorial-body">
+            <div class="city-editorial-top">
+              <strong>Salzburg</strong>
+              <span class="city-editorial-rent">€950–€1,380 / mo</span>
+            </div>
+            <p class="city-editorial-meta">Alpine lake access, Munich proximity, and strong hospitality, logistics &amp; mid-market employers.</p>
+            <span class="city-editorial-best"><b>Best for:</b> Outdoor lovers &amp; Bavaria cross-border access</span>
+          </div>
+        </a>
+        <a class="city-editorial-card" href="/cities/innsbruck.html">
+          <div class="city-editorial-media">
+            <img src={CITY_IMAGES.innsbruck.src} alt={CITY_IMAGES.innsbruck.alt} width={CITY_IMAGES.innsbruck.width} height={CITY_IMAGES.innsbruck.height} loading="lazy" decoding="async" />
+          </div>
+          <div class="city-editorial-body">
+            <div class="city-editorial-top">
+              <strong>Innsbruck</strong>
+              <span class="city-editorial-rent">€980–€1,420 / mo</span>
+            </div>
+            <p class="city-editorial-meta">Tyrol's alpine university city surrounded by ski resorts, hiking trails, and med-tech research.</p>
+            <span class="city-editorial-best"><b>Best for:</b> Alpine sports, researchers &amp; remote workers</span>
+          </div>
+        </a>
+        <a class="city-editorial-card" href="/cities/linz.html">
+          <div class="city-editorial-media">
+            <img class="city-img--linz" src={CITY_IMAGES.linz.src} alt={CITY_IMAGES.linz.alt} width={CITY_IMAGES.linz.width} height={CITY_IMAGES.linz.height} loading="lazy" decoding="async" />
+          </div>
+          <div class="city-editorial-body">
+            <div class="city-editorial-top">
+              <strong>Linz</strong>
+              <span class="city-editorial-rent">€740–€1,080 / mo</span>
+            </div>
+            <p class="city-editorial-meta">Upper Austria's industrial, software &amp; Danube innovation corridor—1h15 by Railjet to Vienna.</p>
+            <span class="city-editorial-best"><b>Best for:</b> Industry, IT &amp; high salary-to-rent ratio</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 10: Everyday Living, Bureaucracy Topic Matrix & 12 Origin-Country Corridors -->
+  <section class="home-band home-band--canvas" aria-labelledby="matrix-heading">
+    <div class="container">
+      <div class="band-header">
+        <div>
+          <p class="section-kicker">Deep-Dive Directory</p>
+          <h2 id="matrix-heading">Explore Austria by life topic</h2>
+        </div>
+        <a class="text-link" href="/blog.html">Search the full archive</a>
+      </div>
+      <div class="topic-matrix-grid">
+        <div class="topic-matrix-col">
+          <h3><Icon name="home" size="sm" />Housing &amp; Costs</h3>
+          <ul>
+            <li><a href="/articles/renting-in-austria.html">Renting in Austria: contracts &amp; rights</a></li>
+            <li><a href="/articles/cost-of-living-austria.html">Cost of living in Austria (2026)</a></li>
+            <li><a href="/articles/cost-of-living-vienna.html">Cost of living in Vienna</a></li>
+            <li><a href="/articles/electricity-utilities-austria.html">Electricity &amp; utility setup</a></li>
+            <li><a href="/articles/orf-beitrag-austria.html">ORF-Beitrag household fee</a></li>
+          </ul>
+        </div>
+        <div class="topic-matrix-col">
+          <h3><Icon name="briefcase" size="sm" />Work, Taxes &amp; Pension</h3>
+          <ul>
+            <li><a href="/articles/english-speaking-jobs-vienna.html">English-speaking jobs in Vienna</a></li>
+            <li><a href="/articles/salary-in-austria.html">Salaries &amp; 14-month pay explained</a></li>
+            <li><a href="/articles/freelancing-self-employment-austria.html">Freelancing, Gewerbe &amp; SVS (EPU)</a></li>
+            <li><a href="/articles/ams-waff-support-austria.html">AMS &amp; WAFF career support</a></li>
+            <li><a href="/articles/austrian-pension-system-expats.html">Austrian pension system for expats</a></li>
+          </ul>
+        </div>
+        <div class="topic-matrix-col">
+          <h3><Icon name="users" size="sm" />Family, Health &amp; Study</h3>
+          <ul>
+            <li><a href="/articles/e-card-austria.html">Austrian e-card &amp; photo rules</a></li>
+            <li><a href="/articles/doctors-healthcare-austria.html">Doctors &amp; healthcare access</a></li>
+            <li><a href="/articles/family-benefits-austria.html">Family benefits (2026 &amp; 2027)</a></li>
+            <li><a href="/articles/childcare-kindergarten-austria.html">Childcare &amp; kindergarten guide</a></li>
+            <li><a href="/articles/studying-in-austria-student-visa.html">Studying &amp; student residence permit</a></li>
+          </ul>
+        </div>
+        <div class="topic-matrix-col">
+          <h3><Icon name="globe" size="sm" />Transport &amp; Integration</h3>
+          <ul>
+            <li><a href="/articles/german-courses-austria.html">German courses &amp; ÖIF funding</a></li>
+            <li><a href="/articles/drivers-license-exchange-austria.html">Driver's license exchange (6-mo rule)</a></li>
+            <li><a href="/articles/bringing-a-car-to-austria.html">Bringing a car &amp; NoVA tax</a></li>
+            <li><a href="/articles/best-apps-websites-austria.html">Essential Austrian apps &amp; portals</a></li>
+            <li><a href="/articles/permanent-residence-citizenship-austria.html">Permanent residence &amp; citizenship</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="city-links-bar" aria-label="Origin-country relocation guides" style="margin-top:20px">
+        {ORIGIN_CORRIDORS.map((c) => (
+          <a href={c.href}>Moving from {c.label === 'USA' || c.label === 'UK' || c.label === 'Philippines' ? `the ${c.label}` : c.label}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 11: Editorial Methodology & Institutional Authority Trust Bar -->
+  <section class="home-band home-band--surface" aria-labelledby="authority-heading">
+    <div class="container">
+      <div class="band-header">
+        <div>
+          <p class="section-kicker">Editorial Standards</p>
+          <h2 id="authority-heading">How we verify Austrian relocation guidance</h2>
+        </div>
+        <a class="text-link" href="/editorial-policy.html">Read full editorial policy</a>
+      </div>
+      <div class="authority-grid">
+        <article class="authority-card">
+          <span aria-hidden="true"><Icon name="landmark" /></span>
+          <h3>Primary Austrian legal sources</h3>
+          <p>Every statutory deadline, tax bracket, and permit requirement cites the responsible federal ministry, municipal department, or statutory insurer.</p>
+        </article>
+        <article class="authority-card">
+          <span aria-hidden="true"><Icon name="shield-check" /></span>
+          <h3>Editorial &amp; affiliate separation</h3>
+          <p>Our comparisons include zero-commission public options such as E-Control and Arbeiterkammer alongside commercial banks and telecoms.</p>
+        </article>
+        <article class="authority-card">
+          <span aria-hidden="true"><Icon name="calendar" /></span>
+          <h3>2026 &amp; 2027 rate audits</h3>
+          <p>Calculators and fee tables are updated for Austria's cold-progression tax adjustments, social security ceilings, and municipal fee changes.</p>
+        </article>
+      </div>
+      <div class="authority-sources-strip">
+        <span><strong>Independent publication</strong> — not affiliated with the Austrian government. Key reference sources:</span>
+        <div class="authority-domains" aria-label="Official Austrian reference domains">
+          <code>oesterreich.gv.at</code>
+          <code>bmf.gv.at</code>
+          <code>migration.gv.at</code>
+          <code>wien.gv.at</code>
+          <code>gesundheitskasse.at</code>
+          <code>e-control.at</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filterable Latest & Popular Guides -->
+  <HomeFilterableGuides />
+
+  <!-- Newsletter & Free Relocation Starter Kit -->
+  <NewsletterBox />
+
+  <!-- BAND 12: Interactive Moving Checklist Final CTA Band -->
+  <section class="home-trust-cta" aria-labelledby="checklist-cta-heading">
+    <div class="container trust-cta-inner">
+      <div>
+        <span class="trust-shield" aria-hidden="true"><Icon name="clipboard-check" /></span>
+        <div>
+          <strong id="checklist-cta-heading">Keep every Austria step in one place.</strong>
+          <p>Use the free 45-step interactive moving checklist — progress stays privately in your browser, with zero account required.</p>
+        </div>
+      </div>
+      <div class="cta-actions">
+        <a class="button" href="/austria-moving-checklist.html">Open my checklist</a>
+        <a class="button secondary" href="/tools.html">All calculators &amp; tools</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

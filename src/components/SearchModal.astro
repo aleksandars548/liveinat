@@ -1,0 +1,159 @@
+---
+import Icon from './Icon.astro';
+---
+<div class="search-modal" id="lia-search-modal" hidden role="dialog" aria-modal="true" aria-labelledby="lia-search-title">
+  <div class="search-modal-backdrop" data-close-search></div>
+  <div class="search-modal-dialog">
+    <div class="search-modal-head">
+      <Icon name="search" size="sm" />
+      <label class="sr-only" for="lia-search-input" id="lia-search-title">Search all LiveInAustria guides and tools</label>
+      <input
+        id="lia-search-input"
+        type="search"
+        placeholder="Search Meldezettel, salary, RWR card, Vienna, banks…"
+        autocomplete="off"
+      />
+      <button type="button" class="search-modal-close" data-close-search aria-label="Close search">
+        <span>Esc</span>
+      </button>
+    </div>
+    <div class="search-modal-results" id="lia-search-results" role="listbox" aria-label="Search results"></div>
+    <div class="search-modal-foot">
+      <span>Use &uarr;&darr; to navigate, Enter to open</span>
+      <a href="/blog.html">Browse all guides &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+(() => {
+  const modal = document.getElementById('lia-search-modal');
+  const input = document.getElementById('lia-search-input');
+  const resultsEl = document.getElementById('lia-search-results');
+  if (!modal || !input || !resultsEl) return;
+
+  let activeIdx = 0;
+  let currentMatches = [];
+  let openerEl = null;
+
+  function normalizeHref(href) {
+    if (!href) return '/';
+    if (href.startsWith('http://') || href.startsWith('https://') || href.startsWith('/')) return href;
+    return '/' + href.replace(/^\.?\//, '');
+  }
+
+  function getCatalog() {
+    const raw = Array.isArray(window.LIVE_IN_AUSTRIA_ARTICLES) ? window.LIVE_IN_AUSTRIA_ARTICLES : [];
+    const extras = [
+      { title: 'Austria Salary Calculator (2026 & 2027)', excerpt: 'Calculate net monthly salary, 13th and 14th payments, SV, and income tax.', category: 'Tool', url: '/articles/salary-calculator-austria.html' },
+      { title: 'Interactive 45-Step Moving Checklist', excerpt: 'Browser-saved relocation checklist from before arrival to Month 4.', category: 'Tool', url: '/austria-moving-checklist.html' },
+      { title: 'Meldezettel English-to-German Form Helper', excerpt: 'Interactive guide mapping every official Austrian Meldezettel field.', category: 'Tool', url: '/meldezettel-form-helper.html' },
+      { title: 'Austrian Bureaucracy Letter Generator', excerpt: 'Generate formal German letters for landlords, MA 35, ORF, and employers.', category: 'Tool', url: '/austria-letter-generator.html' },
+      { title: 'Austria Cost of Living Estimator', excerpt: 'Interactive monthly budget estimator across Vienna, Graz, Salzburg, Innsbruck & Linz.', category: 'Tool', url: '/cost-of-living-calculator-austria.html' }
+    ];
+    const seen = new Set();
+    const out = [];
+    for (const item of [...extras, ...raw]) {
+      const url = normalizeHref(item.url || item.href);
+      if (!url || seen.has(url)) continue;
+      seen.add(url);
+      out.push({
+        title: item.title || '',
+        excerpt: item.excerpt || item.description || '',
+        category: item.category || 'Guide',
+        url
+      });
+    }
+    return out;
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  }
+
+  function render(query) {
+    const q = (query || '').trim().toLowerCase();
+    const catalog = getCatalog();
+    currentMatches = q
+      ? catalog.filter((item) => (item.title + ' ' + item.excerpt + ' ' + item.category).toLowerCase().includes(q)).slice(0, 10)
+      : catalog.slice(0, 8);
+    activeIdx = 0;
+
+    if (!currentMatches.length) {
+      resultsEl.innerHTML = `<div class="search-empty">No guides matched "${escapeHtml(query)}". Try "Meldezettel", "salary", "Vienna", or "bank".</div>`;
+      return;
+    }
+
+    resultsEl.innerHTML = currentMatches.map((item, idx) => `
+      <a class="search-result-item${idx === 0 ? ' is-active' : ''}" href="${escapeHtml(item.url)}" role="option" aria-selected="${idx === 0 ? 'true' : 'false'}" data-idx="${idx}">
+        <span class="search-result-cat">${escapeHtml(item.category)}</span>
+        <strong>${escapeHtml(item.title)}</strong>
+        <small>${escapeHtml(item.excerpt)}</small>
+      </a>
+    `).join('');
+  }
+
+  function updateActive(nextIdx) {
+    if (!currentMatches.length) return;
+    activeIdx = (nextIdx + currentMatches.length) % currentMatches.length;
+    resultsEl.querySelectorAll('.search-result-item').forEach((el, idx) => {
+      const active = idx === activeIdx;
+      el.classList.toggle('is-active', active);
+      el.setAttribute('aria-selected', String(active));
+      if (active) el.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  function openModal() {
+    openerEl = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    input.value = '';
+    render('');
+    requestAnimationFrame(() => input.focus());
+  }
+
+  function closeModal() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (openerEl && typeof openerEl.focus === 'function') openerEl.focus();
+  }
+
+  document.querySelectorAll('[data-open-search]').forEach((btn) => {
+    btn.addEventListener('click', openModal);
+  });
+
+  modal.querySelectorAll('[data-close-search]').forEach((el) => {
+    el.addEventListener('click', closeModal);
+  });
+
+  input.addEventListener('input', () => render(input.value));
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      updateActive(activeIdx + 1);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      updateActive(activeIdx - 1);
+    } else if (e.key === 'Enter' && currentMatches[activeIdx]) {
+      e.preventDefault();
+      window.location.href = currentMatches[activeIdx].url;
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      closeModal();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (modal.hidden) openModal();
+      else closeModal();
+    } else if (e.key === 'Escape' && !modal.hidden) {
+      closeModal();
+    }
+  });
+})();
+</script>

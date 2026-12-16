@@ -66,6 +66,40 @@
     return true;
   }
 
+  function trackEvent(eventName, params) {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, params || {});
+    }
+  }
+
+  function copySummaryText(text, statusEl, successLabel) {
+    var done = function () {
+      if (!statusEl) return;
+      statusEl.textContent = successLabel || "Copied to clipboard";
+      setTimeout(function () {
+        if (statusEl.textContent === (successLabel || "Copied to clipboard")) {
+          statusEl.textContent = "";
+        }
+      }, 2600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {});
+    } else {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "absolute";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      } catch (e) {}
+    }
+  }
+
   function renderHeader() {
     var host = document.querySelector("[data-include='header']");
     if (!host) return;
@@ -156,16 +190,24 @@
     });
   }
 
+  function formatEditorialDate(isoDate) {
+    var m = String(isoDate || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return String(isoDate || "");
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var monthName = months[parseInt(m[2], 10) - 1];
+    return monthName ? parseInt(m[3], 10) + " " + monthName + " " + m[1] : isoDate;
+  }
+
   function catIconSvg(cat) {
     var icons = {
-      Documents: '<path d="M6 2.5h8l4 4V21.5H6zM14 2.5v5h4M9 12h6M9 16h4"/>',
-      Moving: '<circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-5 2-2 5 5-2 2-5Z"/>',
-      Money: '<path d="M3 9h18M5 9v9M9 9v9M15 9v9M19 9v9M3 19.5h18M12 3l9 4H3z"/>',
-      Work: '<path d="M3 7.5h18v13H3zM8 7.5V4h8v3.5M3 12h18"/>',
-      Health: '<path d="M12 21S3.5 16.1 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8C20.5 16.1 12 21 12 21Z"/>',
-      Housing: '<path d="m3 11 9-7 9 7v10h-6v-6H9v6H3z"/>',
-      "German Courses": '<path d="M4 5h16v11H7l-3 3V5z"/>',
-      "Life in Austria": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
+      Documents: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 13H8"/><path d="M16 17H8"/><path d="M16 13h-2"/>',
+      Moving: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+      Money: '<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+      Work: '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+      Health: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+      Housing: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+      "German Courses": '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+      "Life in Austria": '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>'
     };
     return '<span class="card-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24">' + (icons[cat] || icons.Documents) + '</svg></span>';
   }
@@ -173,14 +215,14 @@
   function articleCard(article) {
     var url = localPath(article.url);
     var isCompare = String(article.url || '').indexOf('/comparisons/') !== -1;
-    var isTool = String(article.url || '').indexOf('salary-calculator') !== -1 || String(article.url || '').indexOf('red-white-red-card') !== -1 || String(article.url || '').indexOf('freelancing-self-employment') !== -1;
+    var isTool = String(article.url || '').indexOf('salary-calculator') !== -1 || String(article.url || '').indexOf('red-white-red-card') !== -1 || String(article.url || '').indexOf('freelancing-self-employment') !== -1 || String(article.url || '').indexOf('meldezettel-form-helper') !== -1 || String(article.url || '').indexOf('austria-letter-generator') !== -1 || String(article.url || '').indexOf('cost-of-living-calculator') !== -1;
     var typePill = isCompare
       ? '<span class="tag type-compare">Comparison</span>'
       : (isTool ? '<span class="tag type-tool">Interactive Tool</span>' : '');
     return '<a class="card-link" href="' + url + '">' +
       '<article class="card"><div class="tag-row">' + catIconSvg(article.category) + '<span class="tag">' + escapeHtml(article.category) + '</span>' + typePill + '</div>' +
       '<h3>' + escapeHtml(article.title) + '</h3><p>' + escapeHtml(article.description) + '</p>' +
-      '<div class="meta"><span>' + escapeHtml(article.readingTime) + '</span><span>Updated ' + escapeHtml(article.updated) + '</span></div>' +
+      '<div class="meta"><span>' + escapeHtml(article.readingTime) + '</span><span>Checked ' + escapeHtml(formatEditorialDate(article.updated)) + '</span></div>' +
       '</article></a>';
   }
 
@@ -221,7 +263,7 @@
       var filtered = window.LIA_ARTICLES.filter(function (article) {
         var u = String(article.url || '');
         var matchesCategory = activeCategory === "All"
-          || (activeCategory === "Interactive Tools" && (u.indexOf('salary-calculator') !== -1 || u.indexOf('red-white-red-card') !== -1 || u.indexOf('freelancing-self-employment') !== -1))
+          || (activeCategory === "Interactive Tools" && (u.indexOf('salary-calculator') !== -1 || u.indexOf('red-white-red-card') !== -1 || u.indexOf('freelancing-self-employment') !== -1 || u.indexOf('meldezettel-form-helper') !== -1 || u.indexOf('austria-letter-generator') !== -1 || u.indexOf('cost-of-living-calculator') !== -1))
           || (activeCategory === "Comparisons" && u.indexOf('/comparisons/') !== -1)
           || article.category === activeCategory;
         var haystack = (article.title + " " + article.description + " " + article.category).toLowerCase();
@@ -304,7 +346,7 @@
     button.type = "button";
     button.setAttribute("aria-label", "Back to top");
     button.setAttribute("title", "Back to top");
-    button.textContent = "↑";
+    button.innerHTML = '<svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
     document.body.appendChild(button);
     window.addEventListener("scroll", function () {
       button.classList.toggle("is-visible", window.scrollY > 500);
@@ -473,17 +515,39 @@
       var inputs = Array.from(costForm.querySelectorAll("input"));
       var monthly = costForm.querySelector("[data-monthly-total]");
       var yearly = costForm.querySelector("[data-yearly-total]");
-      function updateCosts() {
+      var costTimer = null;
+      function updateCosts(shouldTrack) {
         var total = inputs.reduce(function (sum, input) {
           safeSetItem("lia_cost_" + input.id, input.value);
           return sum + (parseFloat(input.value) || 0);
         }, 0);
-        monthly.textContent = total.toLocaleString(undefined, { maximumFractionDigits: 2 });
-        yearly.textContent = (total * 12).toLocaleString(undefined, { maximumFractionDigits: 2 });
+        monthly.textContent = "€" + Math.round(total).toLocaleString("en-US");
+        yearly.textContent = "€" + Math.round(total * 12).toLocaleString("en-US");
+        if (shouldTrack) {
+          clearTimeout(costTimer);
+          costTimer = setTimeout(function () {
+            trackEvent("tool_cost_estimator_update", { monthly_total: Math.round(total) });
+          }, 700);
+        }
       }
       inputs.forEach(function (input) {
         input.value = safeGetItem("lia_cost_" + input.id) || "";
-        input.addEventListener("input", updateCosts);
+        input.addEventListener("input", function () { updateCosts(true); });
+      });
+      costForm.querySelectorAll("[data-cost-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var preset = btn.getAttribute("data-cost-preset");
+          var vals = preset === "vienna-solo"
+            ? [1050, 140, 340, 40, 0, 35, 180, 100]
+            : preset === "graz-solo"
+              ? [780, 125, 310, 50, 0, 35, 150, 90]
+              : [1450, 190, 560, 80, 0, 45, 280, 150];
+          inputs.forEach(function (inp, idx) {
+            if (vals[idx] !== undefined) inp.value = String(vals[idx]);
+          });
+          updateCosts(true);
+          trackEvent("tool_cost_preset_click", { preset: preset });
+        });
       });
       var resetCosts = document.querySelector("[data-reset-costs]");
       if (resetCosts) resetCosts.addEventListener("click", function () {
@@ -491,29 +555,37 @@
           input.value = "";
           safeRemoveItem("lia_cost_" + input.id);
         });
-        updateCosts();
+        updateCosts(false);
       });
-      updateCosts();
+      updateCosts(false);
     }
 
     var courseForm = document.querySelector("[data-course-chooser]");
     if (courseForm) {
       var result = courseForm.querySelector("[data-course-result]");
       var fields = Array.from(courseForm.querySelectorAll("input, select"));
-      function updateCourse() {
+      function updateCourse(shouldTrack) {
         var hours = parseFloat(courseForm.elements.hours.value) || 0;
         var purpose = courseForm.elements.purpose.value;
         var format = courseForm.elements.format.value;
         var intensity = hours >= 10 ? "intensive course" : hours >= 5 ? "regular part-time course" : "light weekly course plus self-study";
-        result.innerHTML = '<strong>Suggested intensity:</strong> ' + intensity + '<br><strong>Suggested format:</strong> ' + escapeHtml(format) + '<p>Next steps: take a placement test, compare class size and schedule, ask about certificates if needed, and check AMS, WAFF or OEIF options if relevant for ' + escapeHtml(purpose) + '.</p>';
+        result.innerHTML = '<strong>Suggested intensity:</strong> ' + intensity + '<br><strong>Suggested format:</strong> ' + escapeHtml(format) + '<p>Next steps: take a placement test, compare class size and schedule, ask about certificates if needed, and check AMS, WAFF or ÖIF options if relevant for ' + escapeHtml(purpose) + '.</p>';
         fields.forEach(function (field) {
           safeSetItem("lia_course_" + field.name, field.value);
         });
+        if (shouldTrack) {
+          trackEvent("tool_course_chooser_update", {
+            current_level: courseForm.elements.current.value,
+            goal_level: courseForm.elements.goal.value,
+            format: format,
+            purpose: purpose
+          });
+        }
       }
       fields.forEach(function (field) {
         field.value = safeGetItem("lia_course_" + field.name) || field.value;
-        field.addEventListener("input", updateCourse);
-        field.addEventListener("change", updateCourse);
+        field.addEventListener("input", function () { updateCourse(true); });
+        field.addEventListener("change", function () { updateCourse(true); });
       });
       var resetCourse = document.querySelector("[data-reset-course]");
       if (resetCourse) resetCourse.addEventListener("click", function () {
@@ -521,9 +593,9 @@
           safeRemoveItem("lia_course_" + field.name);
         });
         courseForm.reset();
-        updateCourse();
+        updateCourse(false);
       });
-      updateCourse();
+      updateCourse(false);
     }
   }
 
@@ -531,8 +603,11 @@
     var host = document.querySelector("[data-moving-checklist]");
     if (!host) return;
     var progressHost = document.querySelector("[data-checklist-progress]");
-    function updateProgress(saved) {
-      if (!progressHost) return;
+    var filterButtons = Array.from(document.querySelectorAll("[data-checklist-filter]"));
+    var copyStatus = document.querySelector("[data-checklist-copy-status]");
+    var activeFilter = "all";
+
+    function getCounts(saved) {
       var total = 0, done = 0;
       Object.keys(movingChecklist).forEach(function (group) {
         movingChecklist[group].forEach(function (_, index) {
@@ -540,36 +615,97 @@
           if (saved[group + "-" + index]) done++;
         });
       });
-      var pct = total ? Math.round((done / total) * 100) : 0;
-      progressHost.innerHTML =
-        '<div class="checklist-progress-top"><span>Your move progress: ' + done + ' of ' + total + ' tasks completed</span><span>' + pct + '%</span></div>' +
-        '<div class="checklist-progress-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><div class="checklist-progress-fill" style="width:' + pct + '%"></div></div>';
+      return { total: total, done: done, pct: total ? Math.round((done / total) * 100) : 0 };
     }
+
+    function updateProgress(saved) {
+      var c = getCounts(saved);
+      if (progressHost) {
+        progressHost.innerHTML =
+          '<div class="checklist-progress-top"><span>Your move progress: ' + c.done + ' of ' + c.total + ' tasks completed</span><span>' + c.pct + '%</span></div>' +
+          '<div class="checklist-progress-bar" role="progressbar" aria-valuenow="' + c.pct + '" aria-valuemin="0" aria-valuemax="100"><div class="checklist-progress-fill" style="width:' + c.pct + '%"></div></div>';
+      }
+      host.querySelectorAll("[data-group-pill]").forEach(function (pill) {
+        var group = pill.getAttribute("data-group-pill");
+        var list = movingChecklist[group] || [];
+        var gDone = list.filter(function (_, idx) { return !!saved[group + "-" + idx]; }).length;
+        pill.textContent = gDone + " / " + list.length;
+        pill.classList.toggle("is-done", gDone === list.length && list.length > 0);
+      });
+      return c;
+    }
+
+    function applyFilter() {
+      filterButtons.forEach(function (btn) {
+        var isActive = btn.getAttribute("data-checklist-filter") === activeFilter;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+      host.querySelectorAll("li").forEach(function (li) {
+        var cb = li.querySelector("[data-moving-key]");
+        if (!cb) return;
+        var hide = (activeFilter === "remaining" && cb.checked) || (activeFilter === "completed" && !cb.checked);
+        li.classList.toggle("is-hidden-by-filter", hide);
+      });
+    }
+
     function render() {
       var saved = safeJsonObject("lia_moving_checklist");
       host.innerHTML = Object.keys(movingChecklist).map(function (group) {
-        return '<article class="card"><h2>' + escapeHtml(group) + '</h2><ul class="tool-checklist">' + movingChecklist[group].map(function (item, index) {
+        return '<article class="card"><div class="checklist-card-head"><h2>' + escapeHtml(group) + '</h2><span class="checklist-group-pill" data-group-pill="' + escapeHtml(group) + '"></span></div><ul class="tool-checklist">' + movingChecklist[group].map(function (item, index) {
           var key = group + "-" + index;
           return '<li><label><input type="checkbox" data-moving-key="' + escapeHtml(key) + '"' + (saved[key] ? " checked" : "") + '> <span>' + escapeHtml(item) + '</span></label></li>';
         }).join("") + '</ul></article>';
       }).join("");
       updateProgress(saved);
+      applyFilter();
     }
     render();
     host.addEventListener("change", function (event) {
       if (!event.target.matches("[data-moving-key]")) return;
       var saved = safeJsonObject("lia_moving_checklist");
-      saved[event.target.getAttribute("data-moving-key")] = event.target.checked;
+      var key = event.target.getAttribute("data-moving-key");
+      saved[key] = event.target.checked;
       safeSetItem("lia_moving_checklist", JSON.stringify(saved));
-      updateProgress(saved);
+      var c = updateProgress(saved);
+      applyFilter();
+      trackEvent("moving_checklist_toggle", {
+        group: key.split("-")[0],
+        completed_count: c.done,
+        total_count: c.total,
+        completion_pct: c.pct
+      });
+    });
+    filterButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeFilter = btn.getAttribute("data-checklist-filter") || "all";
+        applyFilter();
+        trackEvent("moving_checklist_filter", { filter_mode: activeFilter });
+      });
+    });
+    var copyBtn = document.querySelector("[data-copy-checklist]");
+    if (copyBtn) copyBtn.addEventListener("click", function () {
+      var saved = safeJsonObject("lia_moving_checklist");
+      var lines = ["LiveInAustria.com — Remaining Moving Tasks:"];
+      Object.keys(movingChecklist).forEach(function (group) {
+        var remaining = movingChecklist[group].filter(function (_, idx) { return !saved[group + "-" + idx]; });
+        if (remaining.length) {
+          lines.push("", group.toUpperCase());
+          remaining.forEach(function (item) { lines.push("- [ ] " + item); });
+        }
+      });
+      copySummaryText(lines.join("\n"), copyStatus, "Remaining tasks copied");
+      trackEvent("moving_checklist_copy", {});
     });
     var reset = document.querySelector("[data-reset-moving]");
     if (reset) reset.addEventListener("click", function () {
       safeRemoveItem("lia_moving_checklist");
       render();
+      trackEvent("moving_checklist_reset", {});
     });
     var print = document.querySelector("[data-print-checklist]");
     if (print) print.addEventListener("click", function () {
+      trackEvent("moving_checklist_print", {});
       window.print();
     });
   }
@@ -738,12 +874,22 @@
     if (!input || !result) return;
     var yearSelect = document.getElementById('salary-year');
     var stateSelect = document.getElementById('salary-state');
+    var presetBtns = Array.from(document.querySelectorAll('[data-salary-preset]'));
+    var salTimer = null;
+
+    var urlParams = new URLSearchParams(window.location.search);
+    var qGross = Number(urlParams.get('gross'));
+    var qYear = urlParams.get('year');
+    var qState = urlParams.get('state');
+    if (qGross >= 300 && qGross <= 50000) input.value = String(Math.round(qGross));
+    if (yearSelect && (qYear === '2026' || qYear === '2027')) yearSelect.value = qYear;
+    if (stateSelect && (qState === 'standard' || qState === 'vienna')) stateSelect.value = qState;
 
     function euro(n) {
       return '€' + Math.round(n).toLocaleString('en-US');
     }
 
-    function render() {
+    function render(shouldTrack) {
       var year = yearSelect ? yearSelect.value : '2026';
       var state = stateSelect ? stateSelect.value : 'standard';
       var r = calculateAustrianSalary(input.value, year, state);
@@ -753,10 +899,14 @@
       var netPct = r.annualGross > 0 ? Math.round((r.annualNet / r.annualGross) * 100) : 0;
       var svPct = r.annualGross > 0 ? Math.round((r.annualSv / r.annualGross) * 100) : 0;
       var taxPct = r.annualGross > 0 ? Math.max(0, 100 - netPct - svPct) : 0;
+      var effTaxRate = r.annualGross > 0 ? ((r.annualTax / r.annualGross) * 100).toFixed(1) : '0.0';
+      presetBtns.forEach(function (btn) {
+        btn.classList.toggle('is-active', Number(btn.getAttribute('data-salary-preset')) === Math.round(r.monthlyGross));
+      });
       result.innerHTML =
         '<div class="salary-breakdown">' +
         '<div class="salary-kpis">' +
-        '<div class="salary-kpi"><span>Regular monthly net (12×)</span><strong>' + euro(r.regularMonthlyNet) + '</strong><small>Estimated standard month</small></div>' +
+        '<div class="salary-kpi"><span>Regular monthly net (12×)</span><strong>' + euro(r.regularMonthlyNet) + '</strong><small>Standard month · ' + netPct + '% net retention</small></div>' +
         '<div class="salary-kpi"><span>13th &amp; 14th net (each)</span><strong>' + euro(r.szSingleNet) + '</strong><small>Holiday &amp; Christmas bonus</small></div>' +
         '<div class="salary-kpi"><span>Estimated annual net</span><strong>' + euro(r.annualNet) + '</strong><small>From ' + euro(r.annualGross) + ' annual gross (14×)</small></div>' +
         '</div>' +
@@ -767,9 +917,9 @@
         '<div class="salary-bar-tax" style="width:' + taxPct + '%"></div>' +
         '</div>' +
         '<div class="salary-bar-legend">' +
-        '<span><i style="background:#0d7a58"></i>Net take-home ' + netPct + '%</span>' +
-        '<span><i style="background:#0e5a9e"></i>Social security ' + svPct + '%</span>' +
-        '<span><i style="background:#d97706"></i>Income tax ' + taxPct + '%</span>' +
+        '<span><i style="background:#1E6B45"></i>Net take-home ' + netPct + '%</span>' +
+        '<span><i style="background:#1B3B4B"></i>Social security ' + svPct + '%</span>' +
+        '<span><i style="background:#B81D24"></i>Income tax ' + taxPct + '% (' + effTaxRate + '% eff.)</span>' +
         '</div></div>' +
         '<table class="salary-table"><thead><tr><th>Component (' + escapeHtml(r.year) + ' estimate)</th><th>Monthly (12×)</th><th>Annual (14×)</th></tr></thead><tbody>' +
         '<tr><td>Gross salary</td><td>' + euro(r.monthlyGross) + '</td><td>' + euro(r.annualGross) + '</td></tr>' +
@@ -777,15 +927,57 @@
         '<tr><td>Income / wage tax (Lohnsteuer)</td><td>−' + euro(r.regularMonthlyTax) + '</td><td>−' + euro(r.annualTax) + '</td></tr>' +
         '<tr><td><strong>Estimated net pay</strong></td><td><strong>' + euro(r.regularMonthlyNet) + '</strong></td><td><strong>' + euro(r.annualNet) + '</strong></td></tr>' +
         '</tbody></table>' +
+        '<div class="tool-action-bar no-print"><div class="tool-action-group">' +
+        '<button type="button" class="button secondary" data-sal-copy>Copy Summary</button>' +
+        '<button type="button" class="button secondary" data-sal-share>Copy Share Link</button>' +
+        '</div><span class="tool-copy-status" data-sal-status aria-live="polite"></span></div>' +
         marginalNote +
         '<p class="salary-note"><strong>Estimate only:</strong> Based on published BMF ' + escapeHtml(r.year) + ' income tax brackets, the automatic €132 <em>Werbungskostenpauschale</em>, standard <em>Verkehrsabsetzbetrag</em> and ÖGK employee rates for standard employees without children, commuter allowances (<em>Pendlerpauschale</em>) or taxable benefits. 13th/14th pay is shown as the average of both special payments; lower incomes may also qualify for an additional <em>Zuschlag</em> via annual FinanzOnline assessment. Always verify exact figures with the <a href="https://bruttonetto.arbeiterkammer.at/" rel="noopener">Arbeiterkammer calculator</a>.</p>' +
         '</div>';
+
+      var statusEl = result.querySelector('[data-sal-status]');
+      var copyBtn = result.querySelector('[data-sal-copy]');
+      var shareBtn = result.querySelector('[data-sal-share]');
+      if (copyBtn) copyBtn.addEventListener('click', function () {
+        var text = 'Austria Salary Estimate (' + r.year + ' · LiveInAustria.com)\n' +
+          'Gross Monthly (14x): ' + euro(r.monthlyGross) + ' (' + euro(r.annualGross) + '/yr)\n' +
+          'Regular Monthly Net (12x): ' + euro(r.regularMonthlyNet) + '\n' +
+          '13th & 14th Bonus Net (each): ' + euro(r.szSingleNet) + '\n' +
+          'Estimated Annual Net: ' + euro(r.annualNet);
+        copySummaryText(text, statusEl, 'Summary copied');
+        trackEvent('salary_calculator_copy', { tax_year: r.year, gross_monthly: Math.round(r.monthlyGross) });
+      });
+      if (shareBtn) shareBtn.addEventListener('click', function () {
+        var shareUrl = window.location.origin + window.location.pathname + '?gross=' + Math.round(r.monthlyGross) + '&year=' + encodeURIComponent(r.year) + '&state=' + encodeURIComponent(state);
+        copySummaryText(shareUrl, statusEl, 'Share link copied');
+        trackEvent('salary_calculator_share', { tax_year: r.year, gross_monthly: Math.round(r.monthlyGross) });
+      });
+
+      if (shouldTrack) {
+        clearTimeout(salTimer);
+        salTimer = setTimeout(function () {
+          trackEvent('salary_calculator_calculate', {
+            gross_monthly: Math.round(r.monthlyGross),
+            tax_year: r.year,
+            federal_state: state,
+            monthly_net: Math.round(r.regularMonthlyNet),
+            annual_net: Math.round(r.annualNet)
+          });
+        }, 700);
+      }
     }
 
-    input.addEventListener('input', render);
-    if (yearSelect) yearSelect.addEventListener('change', render);
-    if (stateSelect) stateSelect.addEventListener('change', render);
-    render();
+    input.addEventListener('input', function () { render(true); });
+    if (yearSelect) yearSelect.addEventListener('change', function () { render(true); });
+    if (stateSelect) stateSelect.addEventListener('change', function () { render(true); });
+    presetBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        input.value = btn.getAttribute('data-salary-preset') || '3000';
+        render(true);
+        trackEvent('salary_calculator_preset_click', { preset_gross: Number(input.value) });
+      });
+    });
+    render(false);
   }
 
   function setupRwrCalculator() {
@@ -894,7 +1086,7 @@
         '<div class="salary-kpis">' +
         '<div class="salary-kpi"><span>Estimated RWR Score</span><strong>' + total + ' / ' + maxScore + '</strong><small>Based on official criteria</small></div>' +
         '<div class="salary-kpi"><span>Category Pass Mark</span><strong>' + passMark + ' pts</strong><small>Minimum required</small></div>' +
-        '<div class="salary-kpi" style="' + (meets ? 'background:var(--emerald-bg);border-color:rgba(13,122,88,0.25)' : 'background:var(--amber-bg);border-color:#f0d7a0') + '"><span>Threshold Status</span><strong>' + (meets ? 'Meets (+' + diff + ' pts)' : 'Needs +' + diff + ' pts') + '</strong><small>' + (meets ? 'Above minimum score' : 'Below minimum score') + '</small></div>' +
+        '<div class="salary-kpi ' + (meets ? 'is-pass' : 'is-warn') + '"><span>Threshold Status</span><strong>' + (meets ? 'Meets (+' + diff + ' pts)' : 'Needs +' + diff + ' pts') + '</strong><small>' + (meets ? 'Above minimum score' : 'Below minimum score') + '</small></div>' +
         '</div>' +
         '<div class="checklist-progress-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" style="margin-bottom:16px"><div class="checklist-progress-fill" style="width:' + pct + '%"></div></div>' +
         '<table class="salary-table"><thead><tr><th>Scoring criterion</th><th>Earned</th><th>Max</th></tr></thead><tbody>' +
@@ -905,14 +1097,46 @@
         '<tr><td>' + (cat === 'vhq' ? 'Studies in Austria' : 'Corporate English bonus') + '</td><td>' + bonusPts + '</td><td>' + (cat === 'vhq' ? '10' : '5') + '</td></tr>' +
         '<tr><td><strong>Total Estimated Score</strong></td><td><strong>' + total + '</strong></td><td><strong>' + maxScore + '</strong></td></tr>' +
         '</tbody></table>' +
+        '<div class="tool-action-bar no-print"><div class="tool-action-group">' +
+        '<button type="button" class="button secondary" data-rwr-copy>Copy Points Summary</button>' +
+        '</div><span class="tool-copy-status" data-rwr-status aria-live="polite"></span></div>' +
         '<p class="salary-note"><strong>Note:</strong> ' + catHint + ' Always verify your final documentary points directly in the official <a href="https://www.migration.gv.at/en/service-and-links/points-calculator/" rel="noopener">Migration Austria Points Calculator</a>.</p>' +
         '</div>';
+
+      var rwrStatus = resultEl.querySelector('[data-rwr-status]');
+      var rwrCopy = resultEl.querySelector('[data-rwr-copy]');
+      if (rwrCopy) rwrCopy.addEventListener('click', function () {
+        var text = 'Red-White-Red Card Points Estimate (LiveInAustria.com)\n' +
+          'Track: ' + catEl.options[catEl.selectedIndex].text + '\n' +
+          'Estimated Score: ' + total + ' / ' + maxScore + ' (Pass mark: ' + passMark + ')\n' +
+          'Status: ' + (meets ? 'Meets threshold (+' + diff + ' pts)' : 'Needs +' + diff + ' pts');
+        copySummaryText(text, rwrStatus, 'Points summary copied');
+        trackEvent('rwr_calculator_copy', { category: cat, total_points: total, meets_threshold: meets });
+      });
     }
 
-    catEl.addEventListener('change', function () { populateOptions(); render(); });
+    var rwrTimer = null;
+    function onRwrChange() {
+      render();
+      clearTimeout(rwrTimer);
+      rwrTimer = setTimeout(function () {
+        var cat = catEl.value;
+        var passMark = cat === 'vhq' ? 70 : 55;
+        var scoreNode = resultEl.querySelector('.salary-kpi strong');
+        var totalPts = scoreNode ? parseInt(scoreNode.textContent, 10) || 0 : 0;
+        trackEvent('rwr_calculator_score', {
+          category: cat,
+          total_points: totalPts,
+          pass_mark: passMark,
+          meets_threshold: totalPts >= passMark
+        });
+      }, 600);
+    }
+
+    catEl.addEventListener('change', function () { populateOptions(); onRwrChange(); });
     [qualEl, expGenEl, expAtEl, deEl, enEl, extraEl, ageEl].forEach(function (el) {
-      el.addEventListener('input', render);
-      el.addEventListener('change', render);
+      el.addEventListener('input', onRwrChange);
+      el.addEventListener('change', onRwrChange);
     });
     populateOptions();
     render();
@@ -988,13 +1212,52 @@
         '<tr><td><strong>Estimated Net Take-Home</strong></td><td><strong>' + fmt(monthlyNet) + '</strong></td><td><strong>' + fmt(annualNet) + '</strong></td></tr>' +
         '<tr><td><em>Year 3 SVS Nachzahlung reserve vs. startup minimum</em></td><td><em>' + fmt(nachzahlungRisk / 12) + '</em></td><td><em>' + fmt(nachzahlungRisk) + '</em></td></tr>' +
         '</tbody></table>' +
+        '<div class="tool-action-bar no-print"><div class="tool-action-group">' +
+        '<button type="button" class="button secondary" data-svs-copy>Copy SVS Summary</button>' +
+        '</div><span class="tool-copy-status" data-svs-status aria-live="polite"></span></div>' +
         '<p class="salary-note"><strong>Estimate only:</strong> Models standard Austrian GSVG SVS rates (18.50% PV, 6.80% KV, 1.53% BV, €12.95/mo UV), the automatic 15% <em>Grundfreibetrag</em> up to €33,000 profit, and ' + escapeHtml(year) + ' BMF income tax brackets. Excludes WKO chamber dues, VAT (free ≤ €55,000 gross), investment-based <em>Gewinnfreibetrag</em>, and personal family/commuter credits. Always confirm exact filings with an Austrian <em>Steuerberater</em> or <a href="https://www.svs.at/" rel="noopener">SVS</a>.</p>' +
         '</div>';
+
+      var svsStatus = resultEl.querySelector('[data-svs-status]');
+      var svsCopy = resultEl.querySelector('[data-svs-copy]');
+      if (svsCopy) svsCopy.addEventListener('click', function () {
+        var text = 'Austria Freelancer SVS & Tax Estimate (' + year + ' · LiveInAustria.com)\n' +
+          'Annual Profit before SVS: ' + fmt(profit) + '\n' +
+          'Annual SVS Total: ' + fmt(totalSvs) + '\n' +
+          'Estimated Income Tax: ' + fmt(tax) + '\n' +
+          'Estimated Annual Net: ' + fmt(annualNet) + ' (' + fmt(monthlyNet) + '/mo)\n' +
+          'Year 3 SVS Nachzahlung Reserve: ' + fmt(nachzahlungRisk);
+        copySummaryText(text, svsStatus, 'SVS summary copied');
+        trackEvent('svs_calculator_copy', { annual_profit: Math.round(profit), tax_year: year });
+      });
+
+      rootEl.querySelectorAll('[data-svs-preset]').forEach(function (btn) {
+        btn.classList.toggle('is-active', Number(btn.getAttribute('data-svs-preset')) === Math.round(profit));
+      });
     }
 
-    profitEl.addEventListener('input', render);
-    if (yearEl) yearEl.addEventListener('change', render);
-    if (typeEl) typeEl.addEventListener('change', render);
+    var svsTimer = null;
+    function onSvsChange() {
+      render();
+      clearTimeout(svsTimer);
+      svsTimer = setTimeout(function () {
+        trackEvent('svs_calculator_estimate', {
+          annual_profit: Math.round(Number(profitEl.value) || 0),
+          tax_year: yearEl ? yearEl.value : '2026',
+          registration_type: typeEl ? typeEl.value : 'gewerbe'
+        });
+      }, 700);
+    }
+
+    profitEl.addEventListener('input', onSvsChange);
+    if (yearEl) yearEl.addEventListener('change', onSvsChange);
+    if (typeEl) typeEl.addEventListener('change', onSvsChange);
+    rootEl.querySelectorAll('[data-svs-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        profitEl.value = btn.getAttribute('data-svs-preset') || '48000';
+        onSvsChange();
+      });
+    });
     render();
   }
 
@@ -1018,6 +1281,240 @@
         }
       });
     });
+  }
+
+  function setupHomePlanRouter() {
+    var rootEl = document.querySelector('[data-plan-router]');
+    if (!rootEl) return;
+    var citEl = rootEl.querySelector('#plan-citizenship');
+    var goalEl = rootEl.querySelector('#plan-goal');
+    var cityEl = rootEl.querySelector('#plan-city');
+    var titleEl = rootEl.querySelector('[data-plan-title]');
+    var descEl = rootEl.querySelector('[data-plan-desc]');
+    var stepsEl = rootEl.querySelector('[data-plan-steps]');
+    var ctaEl = rootEl.querySelector('[data-plan-cta]');
+    if (!citEl || !goalEl || !cityEl || !stepsEl) return;
+
+    var CITY_META = {
+      vienna: { name: 'Vienna', url: 'cities/vienna.html', office: 'MA 62 / MA 35' },
+      graz: { name: 'Graz', url: 'cities/graz.html', office: 'Magistrat Graz' },
+      salzburg: { name: 'Salzburg', url: 'cities/salzburg.html', office: 'Magistrat Salzburg' },
+      innsbruck: { name: 'Innsbruck', url: 'cities/innsbruck.html', office: 'Magistrat Innsbruck' },
+      linz: { name: 'Linz', url: 'cities/linz.html', office: 'Magistrat Linz' }
+    };
+
+    function render(trackEvent) {
+      var cit = citEl.value;
+      var goal = goalEl.value;
+      var city = CITY_META[cityEl.value] || CITY_META.vienna;
+
+      var step1, step2, step3, step4, summaryTitle, summaryDesc, primaryCtaHref, primaryCtaText;
+
+      // Step 1: Legal entry & residence right
+      if (cit === 'eu') {
+        summaryTitle = 'EU / EEA / Swiss track for ' + city.name;
+        summaryDesc = 'No entry visa required. Register your Meldezettel within 3 days of moving in, then file your Anmeldebescheinigung within 4 months.';
+        step1 = {
+          tag: 'Step 1 · Months 1–4',
+          title: 'Anmeldebescheinigung (EU)',
+          desc: 'Apply within 4 months of arrival at ' + city.office + ' with passport, Meldezettel, and proof of work, study, or funds.',
+          href: 'articles/anmeldebescheinigung-austria.html',
+          cta: 'Read EU certificate guide'
+        };
+        primaryCtaHref = 'austria-moving-checklist.html';
+        primaryCtaText = 'Open personalized moving checklist';
+      } else if (goal === 'study') {
+        summaryTitle = 'Non-EU Student track for ' + city.name;
+        summaryDesc = 'Apply for your Austrian Student Residence Permit before arrival (or during visa-free stay if eligible) with admission and blocked-funds proof.';
+        step1 = {
+          tag: 'Step 1 · Before arrival',
+          title: 'Student Residence Permit',
+          desc: 'Prepare university admission letter, proof of funds, accommodation contract, and health insurance coverage.',
+          href: 'articles/studying-in-austria-student-visa.html',
+          cta: 'Read student visa guide'
+        };
+        primaryCtaHref = 'articles/studying-in-austria-student-visa.html';
+        primaryCtaText = 'Review Student Visa requirements';
+      } else {
+        summaryTitle = 'Non-EU Skilled & Work track for ' + city.name;
+        summaryDesc = 'Check your Red-White-Red Card points and statutory salary threshold before signing your Austrian employment contract.';
+        step1 = {
+          tag: 'Step 1 · Before arrival',
+          title: 'Red-White-Red Card Points',
+          desc: 'Score 55/90 or 70/100 points and confirm minimum gross salary + employer application steps.',
+          href: 'articles/red-white-red-card-austria.html#calculator',
+          cta: 'Check RWR points score'
+        };
+        primaryCtaHref = 'articles/red-white-red-card-austria.html#calculator';
+        primaryCtaText = 'Score your Red-White-Red points';
+      }
+
+      // Step 2: Mandatory 3-day address registration
+      step2 = {
+        tag: 'Step 2 · Days 1–3 (€0)',
+        title: 'Meldezettel Registration',
+        desc: 'Mandatory for every resident within 3 days of moving in. Requires landlord signature and passport at ' + city.office + '.',
+        href: 'articles/meldezettel-austria.html',
+        cta: 'See Meldezettel checklist'
+      };
+
+      // Step 3: Goal-specific work, freelance, study, or family track
+      if (goal === 'freelance') {
+        step3 = {
+          tag: 'Step 3 · Week 1–2',
+          title: 'Freelancing, Gewerbe & SVS',
+          desc: 'Register your trade (Gewerbeanmeldung), set up SVS social insurance (26.83%), and model your Year 3 Nachzahlung buffer.',
+          href: 'articles/freelancing-self-employment-austria.html',
+          cta: 'Open SVS & EPU guide'
+        };
+      } else if (goal === 'study') {
+        step3 = {
+          tag: 'Step 3 · Week 1–2',
+          title: 'Student Health Cover & ÖGK',
+          desc: 'Apply for ÖGK student self-insurance or verify EU EHIC validity, then activate your Austrian e-card.',
+          href: 'articles/health-insurance-austria.html',
+          cta: 'Compare student cover'
+        };
+      } else if (goal === 'family') {
+        step3 = {
+          tag: 'Step 3 · Month 1',
+          title: 'Family Benefits & Childcare',
+          desc: 'Apply for Familienbeihilfe, Kinderbetreuungsgeld, and municipal kindergarten registration early in ' + city.name + '.',
+          href: 'articles/family-benefits-austria.html',
+          cta: 'View 2026 & 2027 benefits'
+        };
+      } else {
+        step3 = {
+          tag: 'Step 3 · Week 1',
+          title: 'Salary, ÖGK & Bank Account',
+          desc: 'Verify your 14-salary net offer, confirm employer ÖGK registration, and open an Austrian AT-IBAN account.',
+          href: 'comparisons/bank-accounts-austria.html',
+          cta: 'Compare Austrian banks'
+        };
+      }
+
+      // Step 4: Destination city setup
+      step4 = {
+        tag: 'Step 4 · Local setup',
+        title: city.name + ' Local City Guide',
+        desc: 'Districts, typical rents, local transport passes, registration offices, and newcomer essentials in ' + city.name + '.',
+        href: city.url,
+        cta: 'Explore ' + city.name + ' guide'
+      };
+
+      if (titleEl) titleEl.textContent = summaryTitle;
+      if (descEl) descEl.textContent = summaryDesc;
+      if (ctaEl) {
+        ctaEl.setAttribute('href', primaryCtaHref);
+        ctaEl.textContent = primaryCtaText;
+      }
+
+      stepsEl.innerHTML = [step1, step2, step3, step4].map(function (s) {
+        return '<a class="plan-step-card" href="' + s.href + '">' +
+          '<span class="plan-step-tag">' + escapeHtml(s.tag) + '</span>' +
+          '<strong>' + escapeHtml(s.title) + '</strong>' +
+          '<small>' + escapeHtml(s.desc) + '</small>' +
+          '<em>' + escapeHtml(s.cta) + '</em>' +
+          '</a>';
+      }).join('');
+
+      if (trackEvent && typeof window.gtag === 'function') {
+        window.gtag('event', 'home_plan_router_update', {
+          citizenship: cit,
+          goal: goal,
+          city: cityEl.value
+        });
+      }
+    }
+
+    [citEl, goalEl, cityEl].forEach(function (el) {
+      el.addEventListener('change', function () { render(true); });
+    });
+    render(false);
+  }
+
+  function setupMiniSalaryPreview() {
+    var rootEl = document.querySelector('[data-mini-salary]');
+    if (!rootEl) return;
+    var inputEl = rootEl.querySelector('#mini-gross-input');
+    var yearBtns = Array.from(rootEl.querySelectorAll('[data-mini-year]'));
+    var presetBtns = Array.from(rootEl.querySelectorAll('[data-mini-preset]'));
+    var netMonthEl = rootEl.querySelector('[data-mini-net-month]');
+    var netBonusEl = rootEl.querySelector('[data-mini-net-bonus]');
+    var netAnnualEl = rootEl.querySelector('[data-mini-net-annual]');
+    var barNetEl = rootEl.querySelector('[data-mini-bar-net]');
+    var barSvEl = rootEl.querySelector('[data-mini-bar-sv]');
+    var barTaxEl = rootEl.querySelector('[data-mini-bar-tax]');
+    var legNetEl = rootEl.querySelector('[data-mini-leg-net]');
+    var legSvEl = rootEl.querySelector('[data-mini-leg-sv]');
+    var legTaxEl = rootEl.querySelector('[data-mini-leg-tax]');
+    var linkEl = rootEl.querySelector('[data-mini-full-link]');
+    if (!inputEl) return;
+
+    var activeYear = '2026';
+
+    function euro(n) {
+      return '€' + Math.round(n).toLocaleString('en-US');
+    }
+
+    function render() {
+      var gross = Math.max(0, Number(inputEl.value) || 0);
+      var r = calculateAustrianSalary(gross, activeYear, 'standard');
+      var netPct = r.annualGross > 0 ? Math.round((r.annualNet / r.annualGross) * 100) : 0;
+      var svPct = r.annualGross > 0 ? Math.round((r.annualSv / r.annualGross) * 100) : 0;
+      var taxPct = r.annualGross > 0 ? Math.max(0, 100 - netPct - svPct) : 0;
+
+      if (netMonthEl) netMonthEl.textContent = euro(r.regularMonthlyNet);
+      if (netBonusEl) netBonusEl.textContent = euro(r.szSingleNet);
+      if (netAnnualEl) netAnnualEl.textContent = euro(r.annualNet);
+      if (barNetEl) barNetEl.style.width = netPct + '%';
+      if (barSvEl) barSvEl.style.width = svPct + '%';
+      if (barTaxEl) barTaxEl.style.width = taxPct + '%';
+      if (legNetEl) legNetEl.textContent = 'Net ' + netPct + '%';
+      if (legSvEl) legSvEl.textContent = 'Social security ' + svPct + '%';
+      if (legTaxEl) legTaxEl.textContent = 'Tax ' + taxPct + '%';
+      if (linkEl) {
+        linkEl.setAttribute('href', 'articles/salary-calculator-austria.html?gross=' + Math.round(gross) + '&year=' + activeYear);
+      }
+
+      presetBtns.forEach(function (btn) {
+        btn.classList.toggle('is-active', Number(btn.getAttribute('data-mini-preset')) === Math.round(gross));
+      });
+    }
+
+    var miniTimer = null;
+    function trackMini() {
+      clearTimeout(miniTimer);
+      miniTimer = setTimeout(function () {
+        trackEvent('mini_salary_preview_update', {
+          gross_monthly: Math.round(Number(inputEl.value) || 0),
+          tax_year: activeYear
+        });
+      }, 700);
+    }
+
+    inputEl.addEventListener('input', function () { render(); trackMini(); });
+
+    yearBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeYear = btn.getAttribute('data-mini-year') || '2026';
+        yearBtns.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        render();
+        trackMini();
+      });
+    });
+
+    presetBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        inputEl.value = btn.getAttribute('data-mini-preset') || '3500';
+        render();
+        trackMini();
+      });
+    });
+
+    render();
   }
 
   function setupSiteSearch() {
@@ -1048,6 +1545,8 @@
   setupBackToTop();
   setupToc();
   setupPersonaBuilder();
+  setupHomePlanRouter();
+  setupMiniSalaryPreview();
   setupSiteSearch();
   setupPrivacyConsent();
 })();

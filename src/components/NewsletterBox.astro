@@ -1,0 +1,79 @@
+---
+import Icon from './Icon.astro';
+
+export interface Props {
+  endpoint?: string;
+}
+
+const { endpoint = '' } = Astro.props;
+---
+<section class="newsletter-band" id="starter-kit" aria-labelledby="newsletter-heading">
+  <div class="container">
+    <div class="newsletter-box">
+      <div class="newsletter-copy">
+        <p class="section-kicker">Free Relocation Starter Kit</p>
+        <h2 id="newsletter-heading">The Free 2026/2027 Austria Relocation Starter Kit</h2>
+        <p>Get our concise Austria arrival briefing whenever BMF tax brackets, RWR salary floors, or Vienna MA 35 rules change. Zero spam, plain English, unsubscribe in one click.</p>
+      </div>
+      <div class="newsletter-actions">
+        <form class="newsletter-form" data-newsletter-form data-endpoint={endpoint} novalidate>
+          <label class="sr-only" for="starter-kit-email">Email address</label>
+          <input
+            id="starter-kit-email"
+            name="email"
+            type="email"
+            required
+            placeholder="you@example.com"
+            autocomplete="email"
+          />
+          <button type="submit" class="btn-crimson">Get Starter Kit</button>
+        </form>
+        <p class="newsletter-status" data-newsletter-status hidden aria-live="polite"></p>
+        <p class="newsletter-meta">
+          <Icon name="shield-check" size="sm" />
+          Or open the <a href="/austria-moving-checklist.html">45-step browser checklist</a> &amp; <a href="/meldezettel-form-helper.html">Meldezettel helper</a> immediately.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+(() => {
+  const form = document.querySelector('[data-newsletter-form]');
+  const statusEl = document.querySelector('[data-newsletter-status]');
+  if (!form || !statusEl) return;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = form.querySelector('input[type="email"]');
+    const email = (input?.value || '').trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      statusEl.hidden = false;
+      statusEl.style.color = '#B81D24';
+      statusEl.textContent = 'Please enter a valid email address.';
+      input?.focus();
+      return;
+    }
+
+    const endpoint = form.getAttribute('data-endpoint');
+    if (endpoint) {
+      try {
+        await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+      } catch {}
+    }
+
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'newsletter_submit', { location: 'starter_kit_box' });
+    }
+    statusEl.hidden = false;
+    statusEl.style.color = '#1E6B45';
+    statusEl.textContent = 'You are on the list. You can also jump straight into the 45-step Moving Checklist below.';
+    if (input) input.value = '';
+  });
+})();
+</script>

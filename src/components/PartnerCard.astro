@@ -1,0 +1,46 @@
+---
+import { PARTNERS, resolvePartnerHref } from '../data/partners';
+import Icon from './Icon.astro';
+
+export interface Props {
+  partnerKey: keyof typeof PARTNERS | string;
+  customSummary?: string;
+  customBadge?: string;
+  placement?: string;
+}
+
+const { partnerKey, customSummary, customBadge, placement = 'editorial-card' } = Astro.props;
+const partner = PARTNERS[partnerKey];
+const link = partner ? resolvePartnerHref(partner) : null;
+---
+{partner && link && (
+  <aside class="partner-editorial-card" aria-label={`Recommended option: ${partner.name}`}>
+    <div class="partner-editorial-head">
+      <div>
+        {(customBadge || partner.badge) && (
+          <span class="partner-editorial-badge">{customBadge || partner.badge}</span>
+        )}
+        <h3>{partner.name}</h3>
+      </div>
+      <a
+        class="btn-alpine"
+        href={link.href}
+        target="_blank"
+        rel={link.rel}
+        data-partner={partner.key}
+        data-affiliate-partner={partner.key}
+        data-ga-cta={placement}
+      >
+        {partner.ctaLabel}
+        <Icon name="chevron-right" size="sm" />
+      </a>
+    </div>
+    <p>{customSummary || partner.summary}</p>
+    <div class="partner-editorial-foot">
+      <Icon name="info" size="sm" />
+      <span>
+        Editorial pick · <a href="/affiliate-disclosure.html">How we evaluate partners</a>
+      </span>
+    </div>
+  </aside>
+)}

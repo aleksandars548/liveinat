@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PartnerCard from '../../../components/PartnerCard.astro';
+import AtAGlance from '../../../components/AtAGlance.astro';
+import Icon from '../../../components/Icon.astro';
+import { VIENNA_DISTRICTS } from '../../../data/viennaDistricts';
+import { SITE } from '../../../data/site';
+
+export async function getStaticPaths() {
+  return VIENNA_DISTRICTS.map((district, idx) => ({
+    params: { slug: district.slug },
+    props: {
+      district,
+      prev: idx > 0 ? VIENNA_DISTRICTS[idx - 1] : null,
+      next: idx < VIENNA_DISTRICTS.length - 1 ? VIENNA_DISTRICTS[idx + 1] : null
+    }
+  }));
+}
+
+const { district, prev, next } = Astro.props;
+const canonical = `https://liveinaustria.com/cities/vienna/${district.slug}.html`;
+const title = `Living in ${district.name} (${district.postcode}, ${district.number}. Bezirk) | LiveInAustria`;
+const description = `Expat guide to Vienna's ${district.number}. Bezirk (${district.name}, ${district.postcode}): 2026 rents (${district.rent1Bed}), U-Bahn transit, pros, trade-offs & MA 62 registration.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `Living in ${district.name} (${district.postcode}, Vienna ${district.number}. Bezirk)`,
+    description,
+    datePublished: '2026-12-16',
+    dateModified: '2026-12-16',
+    author: { '@type': 'Organization', name: SITE.author.name, url: 'https://liveinaustria.com/editorial-policy.html' },
+    publisher: { '@type': 'Organization', name: SITE.name, url: 'https://liveinaustria.com/' },
+    mainEntityOfPage: canonical
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://liveinaustria.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Vienna', item: 'https://liveinaustria.com/cities/vienna.html' },
+      { '@type': 'ListItem', position: 3, name: '23 Districts', item: 'https://liveinaustria.com/cities/vienna-districts.html' },
+      { '@type': 'ListItem', position: 4, name: `${district.postcode} ${district.name}`, item: canonical }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: `How much is rent in Vienna ${district.postcode} (${district.name}) in 2026?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `In 2026, typical private-market monthly warm rents in ${district.name} (${district.postcode}) range from ${district.rent1Bed} for a 1-bedroom apartment and ${district.rent2Bed} for a 2-bedroom apartment, depending on Altbau vs. Neubau condition and proximity to U-Bahn stations.`
+        }
+      },
+      {
+        '@type': 'Question',
+        name: `Which public transport lines serve ${district.name} (${district.number}. Bezirk)?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `${district.name} is served by ${district.transit}. All Vienna lines are covered by the Wiener Linien annual pass (Jahreskarte).`
+        }
+      }
+    ]
+  }
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogType="article"
+  bodyClass="flagship-article"
+  mainClass="guide-page"
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumbs container" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="/cities/vienna.html">Vienna</a></li>
+      <li><a href="/cities/vienna-districts.html">23 Districts</a></li>
+      <li>{district.postcode} {district.name}</li>
+    </ol>
+  </nav>
+
+  <header class="article-v3-header">
+    <div class="container">
+      <div class="article-v3-title">
+        <p class="eyebrow">Vienna District Guide · {district.postcode} · {district.number}. Bezirk</p>
+        <h1>Living in {district.name} ({district.postcode}), Vienna</h1>
+        <p class="lead">{district.vibe}</p>
+        <div class="article-byline">
+          <span class="author-avatar">{SITE.author.initials}</span>
+          <span>
+            <strong>{SITE.author.name}</strong>
+            <small>Verified {SITE.verifiedMonth} · {district.zone}</small>
+          </span>
+          <span class="verified-pill"><Icon name="shield-check" size="sm" />2026 Rent &amp; Transit Guide</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container narrow">
+      <AtAGlance
+        title={`${district.postcode} ${district.name} — At a Glance`}
+        items={[
+          { label: 'Postcode / District', value: `${district.postcode} (${district.number}. Bezirk)` },
+          { label: '1-Bed Rent (2026)', value: `${district.rent1Bed} / mo` },
+          { label: '2-Bed Rent (2026)', value: `${district.rent2Bed} / mo` },
+          { label: 'Zone', value: district.zone }
+        ]}
+      />
+
+      <article class="article-content guide-content">
+        <h2 id="who">Who Is {district.name} Best For?</h2>
+        <p>{district.bestFor}</p>
+
+        <h2 id="transit">Public Transport &amp; Commuting</h2>
+        <p><strong>Key Wiener Linien &amp; ÖBB connections:</strong> {district.transit}. Always test your exact door-to-door commute on the <em>WienMobil</em> app before signing a rental offer (<em>Mietanbot</em>). See our <a href="/articles/klimaticket-public-transport-austria.html">Vienna Jahreskarte &amp; KlimaTicket guide</a> for current pass prices.</p>
+
+        <h2 id="pros-cons">Strengths &amp; Honest Trade-Offs</h2>
+        <h3>Why newcomers choose {district.name}</h3>
+        <ul class="check-list">
+          {district.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+
+        <h3>What to watch out for</h3>
+        <ul>
+          {district.tradeoffs.map((t) => <li>{t}</li>)}
+        </ul>
+
+        <h2 id="registration">Meldezettel &amp; Renting Checklist for {district.postcode}</h2>
+        <p>{district.meldeamtTip}</p>
+        <p>Before paying a deposit (<em>Kaution</em>, typically 3 months’ gross rent), verify that your landlord or main tenant will sign your <a href="/articles/meldezettel-austria.html">Meldezettel form</a> within 3 days of moving in. Use our <a href="/meldezettel-form-helper.html">English-to-German Meldezettel Form Helper</a>, check total monthly costs in our <a href="/cost-of-living-calculator-austria.html">Cost of Living Estimator</a>, and review Austrian tenant rights in our <a href="/articles/renting-in-austria.html">Renting in Austria guide</a>.</p>
+
+        <PartnerCard partnerKey="spotahome" placement={`vienna-district-${district.postcode}`} />
+
+        <nav class="article-journey-bridge" aria-label="Adjacent Vienna districts">
+          {prev ? (
+            <a class="journey-link" href={`/cities/vienna/${prev.slug}.html`}>
+              <span>&larr; {prev.number}. Bezirk ({prev.postcode})</span>
+              <strong>{prev.name}</strong>
+            </a>
+          ) : (
+            <a class="journey-link" href="/cities/vienna-districts.html">
+              <span>&larr; Directory</span>
+              <strong>All 23 Vienna Districts</strong>
+            </a>
+          )}
+          {next ? (
+            <a class="journey-link journey-link--next" href={`/cities/vienna/${next.slug}.html`}>
+              <span>{next.number}. Bezirk ({next.postcode}) &rarr;</span>
+              <strong>{next.name}</strong>
+            </a>
+          ) : (
+            <a class="journey-link journey-link--next" href="/cities/vienna.html">
+              <span>City Overview &rarr;</span>
+              <strong>Living in Vienna Guide</strong>
+            </a>
+          )}
+        </nav>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

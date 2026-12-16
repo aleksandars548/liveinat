@@ -1,0 +1,17 @@
+{
+  "slug": "privacy-policy",
+  "title": "Privacy Policy & Cookie Choices | LiveInAustria",
+  "description": "Privacy Policy for Live in Austria, including localStorage checklist tools, email contact, Google Analytics and review-before-publishing language.",
+  "canonical": "https://liveinaustria.com/privacy-policy.html",
+  "robots": "noindex, follow",
+  "ogType": "website",
+  "bodyClass": "",
+  "mainClass": "",
+  "articleSlug": "",
+  "includeUtilities": false,
+  "jsonLd": [
+    "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://liveinaustria.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Privacy Policy\",\"item\":\"https://liveinaustria.com/privacy-policy.html\"}]}"
+  ],
+  "inlineScripts": [],
+  "rawMainHtml": "<nav class=\"breadcrumbs container\" aria-label=\"Breadcrumb\"><ol><li><a href=\"/\">Home</a></li><li>Privacy Policy</li></ol></nav>\r\n    <header class=\"page-header\"><div class=\"container\"><p class=\"eyebrow\">Legal</p><h1>Privacy Policy</h1><p class=\"lead\">How this static website handles local tools, optional analytics and information you send by email.</p></div></header>\r\n    <section class=\"section\"><div class=\"container article-content\"><div class=\"disclaimer-box\"><strong>Plain-language summary:</strong> This page describes the website implementation in this repository. It is not legal advice, and the policy should stay aligned with the services you actually deploy.</div><h2>Information you provide</h2><p>If you contact Live in Austria by email, you may provide your name, email address and message content.</p><h2>LocalStorage tools</h2><p>Interactive checklists and tools save progress only in your browser localStorage. This information is not sent to a server by this static website.</p><h2>Google Analytics</h2><p>Google Analytics is optional on LiveInAustria. It is not loaded until you choose “Accept analytics” in the privacy banner. If you reject analytics, the Google Analytics script is not loaded by this site. Your choice is stored locally in your browser so we can respect it on later visits.</p><p>You can clear your browser's local site data to reset that choice. We use analytics to understand aggregate site usage, not to sell personal data.</p><h2>Contact</h2><p>Email <a href=\"mailto:hello@liveinaustria.com\">hello@liveinaustria.com</a> with privacy questions.</p></div></section>"
+}

@@ -1,0 +1,159 @@
+---
+const CURATED_GUIDES = [
+  {
+    cat: 'visas',
+    catLabel: 'Documents & Visas',
+    title: 'Meldezettel Austria: 3-Day Rule & Form Guide',
+    desc: 'Register your Austrian address on time, get your landlord signature, and avoid MA 62 delays.',
+    href: '/articles/meldezettel-austria.html',
+    readTime: '7 min read'
+  },
+  {
+    cat: 'visas',
+    catLabel: 'Documents & Visas',
+    title: 'Red-White-Red Card Points & Salary Floors',
+    desc: 'Score qualifications, work experience, and German/English levels for 2026 & 2027 applications.',
+    href: '/articles/red-white-red-card-austria.html',
+    readTime: '9 min read'
+  },
+  {
+    cat: 'visas',
+    catLabel: 'Documents & Visas',
+    title: 'Anmeldebescheinigung for EU/EEA Citizens',
+    desc: 'Exact 4-month deadline, MA 35 document checklist, and proof of means requirements.',
+    href: '/articles/anmeldebescheinigung-austria.html',
+    readTime: '7 min read'
+  },
+  {
+    cat: 'housing',
+    catLabel: 'Housing & Costs',
+    title: 'Renting in Austria: Contracts, Kaution & Rights',
+    desc: 'Understand Betriebskosten, fixed-term leases (Befristung), and tenant protection under MRG.',
+    href: '/articles/renting-in-austria.html',
+    readTime: '8 min read'
+  },
+  {
+    cat: 'housing',
+    catLabel: 'Housing & Costs',
+    title: 'Cost of Living in Vienna (2026 Breakdown)',
+    desc: 'Realistic monthly budgets for singles, couples, students, and families across 23 districts.',
+    href: '/articles/cost-of-living-vienna.html',
+    readTime: '8 min read'
+  },
+  {
+    cat: 'housing',
+    catLabel: 'Housing & Costs',
+    title: 'ORF-Beitrag Austria: Rates & Exemptions',
+    desc: 'Mandatory household media contribution by state, shared-flat WG rules, and exemption steps.',
+    href: '/articles/orf-beitrag-austria.html',
+    readTime: '6 min read'
+  },
+  {
+    cat: 'work',
+    catLabel: 'Work & Money',
+    title: 'English-Speaking Jobs in Vienna',
+    desc: 'International hubs, tech & UN/OSCE employers, Austrian CV rules, and salary negotiation.',
+    href: '/articles/english-speaking-jobs-vienna.html',
+    readTime: '8 min read'
+  },
+  {
+    cat: 'work',
+    catLabel: 'Work & Money',
+    title: 'FinanzOnline & Austrian Tax Refunds',
+    desc: 'Activate your FinanzOnline login and file Arbeitnehmerveranlagung for automatic refunds.',
+    href: '/articles/finanzonline-austria.html',
+    readTime: '8 min read'
+  },
+  {
+    cat: 'work',
+    catLabel: 'Work & Money',
+    title: 'Freelancing & SVS Contributions (EPU)',
+    desc: 'Gewerbe registration, 15% Grundfreibetrag, and planning for your Year 3 SVS Nachzahlung.',
+    href: '/articles/freelancing-self-employment-austria.html',
+    readTime: '9 min read'
+  },
+  {
+    cat: 'countries',
+    catLabel: 'Origin Country',
+    title: 'Moving to Austria from the USA',
+    desc: 'RWR Card routes, Category B licence conversion, tax treaty basics, and 90-day visa-free entry rules.',
+    href: '/articles/moving-to-austria-from-usa.html',
+    readTime: '9 min read'
+  },
+  {
+    cat: 'countries',
+    catLabel: 'Origin Country',
+    title: 'Moving to Austria from the UK (Post-Brexit)',
+    desc: 'Third-country residence tracks, exam-exempt UK licence swap, and healthcare onboarding.',
+    href: '/articles/moving-to-austria-from-uk.html',
+    readTime: '9 min read'
+  },
+  {
+    cat: 'countries',
+    catLabel: 'Origin Country',
+    title: 'Moving to Austria from India',
+    desc: 'Apostille & document legalization, RWR Card skilled worker track, and Vienna arrival costs.',
+    href: '/articles/moving-to-austria-from-india.html',
+    readTime: '9 min read'
+  }
+];
+---
+<section class="home-band home-band--surface" id="latest-guides" aria-labelledby="filter-guides-heading">
+  <div class="container">
+    <div class="band-header">
+      <div>
+        <p class="section-kicker">Curated Library</p>
+        <h2 id="filter-guides-heading">Browse guides by relocation topic</h2>
+      </div>
+      <a class="text-link" href="/blog.html">Browse all 60+ guides &rarr;</a>
+    </div>
+
+    <div class="home-filter-tabs" role="tablist" aria-label="Filter relocation guides">
+      <button type="button" class="home-filter-tab is-active" role="tab" aria-selected="true" data-guide-filter="all">All Featured</button>
+      <button type="button" class="home-filter-tab" role="tab" aria-selected="false" data-guide-filter="visas">Documents &amp; Visas</button>
+      <button type="button" class="home-filter-tab" role="tab" aria-selected="false" data-guide-filter="housing">Housing &amp; Costs</button>
+      <button type="button" class="home-filter-tab" role="tab" aria-selected="false" data-guide-filter="work">Work &amp; Money</button>
+      <button type="button" class="home-filter-tab" role="tab" aria-selected="false" data-guide-filter="countries">Origin Countries</button>
+    </div>
+
+    <div class="home-filter-grid" data-guide-grid>
+      {CURATED_GUIDES.map((g, idx) => (
+        <a class="home-guide-card" href={g.href} data-cat={g.cat} hidden={idx >= 6}>
+          <span class="guide-cat">{g.catLabel}</span>
+          <h3>{g.title}</h3>
+          <p>{g.desc}</p>
+          <span class="guide-foot">{g.readTime} &middot; Read guide &rarr;</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+(() => {
+  const tabs = document.querySelectorAll('[data-guide-filter]');
+  const cards = document.querySelectorAll('[data-guide-grid] .home-guide-card');
+  if (!tabs.length || !cards.length) return;
+
+  function applyFilter(cat) {
+    let shown = 0;
+    cards.forEach((card) => {
+      const match = cat === 'all' ? shown < 6 : card.getAttribute('data-cat') === cat;
+      card.hidden = !match;
+      if (match) shown++;
+    });
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const cat = tab.getAttribute('data-guide-filter') || 'all';
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      applyFilter(cat);
+    });
+  });
+})();
+</script>

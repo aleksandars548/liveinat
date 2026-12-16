@@ -1,0 +1,17 @@
+{
+  "slug": "disclaimer",
+  "title": "Legal Disclaimer & Information Notice | LiveInAustria",
+  "description": "Disclaimer for Live in Austria explaining that content is informational only and not legal, tax, immigration, medical, financial or professional advice.",
+  "canonical": "https://liveinaustria.com/disclaimer.html",
+  "robots": "index,follow,max-image-preview:large",
+  "ogType": "website",
+  "bodyClass": "",
+  "mainClass": "",
+  "articleSlug": "",
+  "includeUtilities": false,
+  "jsonLd": [
+    "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://liveinaustria.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Disclaimer\",\"item\":\"https://liveinaustria.com/disclaimer.html\"}]}"
+  ],
+  "inlineScripts": [],
+  "rawMainHtml": "<nav class=\"breadcrumbs container\" aria-label=\"Breadcrumb\"><ol><li><a href=\"/\">Home</a></li><li>Disclaimer</li></ol></nav>\r\n    <header class=\"page-header\"><div class=\"container\"><p class=\"eyebrow\">Important</p><h1>Disclaimer</h1><p class=\"lead\">Live in Austria is informational only.</p></div></header>\r\n    <section class=\"section\"><div class=\"container article-content\"><p>Content on Live in Austria is for general information and practical orientation only. It is not legal, tax, immigration, medical, financial or professional advice.</p><p>Rules, forms, fees, eligibility and procedures can change. Individual situations differ. Always check official Austrian sources or speak with a qualified professional before making important decisions.</p><p>External links are provided to help readers find official or useful information. Live in Austria is not responsible for external website content.</p></div></section>"
+}

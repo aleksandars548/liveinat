@@ -1,0 +1,63 @@
+---
+---
+<div class="mini-salary-widget" data-mini-salary>
+  <div class="mini-salary-head">
+    <div>
+      <p class="section-kicker" style="margin-bottom:2px !important;">Live 14-Salary Preview</p>
+      <h3>Austrian Gross-to-Net Estimator</h3>
+    </div>
+    <div class="mini-salary-year-toggle" role="group" aria-label="Tax year">
+      <button type="button" data-mini-year="2026" aria-pressed="true">2026</button>
+      <button type="button" data-mini-year="2027" aria-pressed="false">2027</button>
+    </div>
+  </div>
+
+  <div class="mini-salary-input-row">
+    <div class="mini-salary-input-box">
+      <label class="sr-only" for="mini-gross-input">Monthly gross salary in EUR (14x)</label>
+      <span aria-hidden="true">€</span>
+      <input id="mini-gross-input" type="number" min="500" max="25000" step="100" value="3500" inputmode="numeric" />
+    </div>
+    <div class="mini-salary-presets" aria-label="Quick salary presets">
+      <button type="button" data-mini-preset="2500">€2,500</button>
+      <button type="button" class="is-active" data-mini-preset="3500">€3,500</button>
+      <button type="button" data-mini-preset="5000">€5,000</button>
+    </div>
+  </div>
+
+  <div class="mini-salary-kpis" aria-live="polite">
+    <div class="mini-salary-kpi mini-salary-kpi--primary">
+      <span>Monthly Net (12×)</span>
+      <strong data-mini-net-month>€2,461</strong>
+      <small>Standard regular month</small>
+    </div>
+    <div class="mini-salary-kpi">
+      <span>13th &amp; 14th Net</span>
+      <strong data-mini-net-bonus>€2,747</strong>
+      <small>Each bonus (lower tax)</small>
+    </div>
+    <div class="mini-salary-kpi">
+      <span>Annual Net (14×)</span>
+      <strong data-mini-net-annual>€35,024</strong>
+      <small>Total yearly take-home</small>
+    </div>
+  </div>
+
+  <div>
+    <div class="mini-salary-bar" aria-hidden="true">
+      <div class="mini-salary-bar-net" data-mini-bar-net style="width:71%"></div>
+      <div class="mini-salary-bar-sv" data-mini-bar-sv style="width:18%"></div>
+      <div class="mini-salary-bar-tax" data-mini-bar-tax style="width:11%"></div>
+    </div>
+    <div class="mini-salary-legend">
+      <span><i style="background:#34A874"></i><b data-mini-leg-net>Net 71%</b></span>
+      <span><i style="background:#5B8CA6"></i><b data-mini-leg-sv>Social security 18%</b></span>
+      <span><i style="background:#D95359"></i><b data-mini-leg-tax>Tax 11%</b></span>
+    </div>
+  </div>
+
+  <div class="mini-salary-footer">
+    <small>Standard employee estimate (BMF &amp; ÖGK, 14 monthly payments). Open full tool for table &amp; deductions.</small>
+    <a class="button" href="/articles/salary-calculator-austria.html?gross=3500&year=2026" data-mini-full-link>Full 14-Salary Breakdown</a>
+  </div>
+</div>

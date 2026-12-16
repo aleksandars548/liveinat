@@ -1,0 +1,109 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site';
+
+export interface TocItem {
+  id: string;
+  label: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  slug: string;
+  crumbLabel: string;
+  eyebrow: string;
+  h1: string;
+  lead: string;
+  checkedDate?: string;
+  toc?: TocItem[];
+  bodyClass?: string;
+  jsonLd?: Array<string | Record<string, unknown>>;
+  rawMainHtml?: string;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  slug,
+  crumbLabel,
+  eyebrow,
+  h1,
+  lead,
+  checkedDate = SITE.verifiedDate,
+  toc = [],
+  bodyClass = 'flagship-article',
+  jsonLd = [],
+  rawMainHtml
+} = Astro.props;
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogType="article"
+  bodyClass={bodyClass}
+  mainClass="guide-page"
+  articleSlug={slug}
+  jsonLd={jsonLd}
+>
+  {rawMainHtml ? (
+    <Fragment set:html={rawMainHtml} />
+  ) : (
+    <>
+      <nav class="breadcrumbs container" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/blog.html">Guides</a></li>
+          <li>{crumbLabel}</li>
+        </ol>
+      </nav>
+
+      <header class="article-v3-header">
+        <div class="container">
+          <div class="article-v3-title">
+            <p class="eyebrow">{eyebrow}</p>
+            <h1>{h1}</h1>
+            <p class="lead">{lead}</p>
+            <div class="article-byline">
+              <span class="author-avatar">{SITE.author.initials}</span>
+              <span>
+                <strong>{SITE.author.name}</strong>
+                <small>Last checked against official sources: {checkedDate}</small>
+              </span>
+              <span class="verified-pill">
+                <Icon name="shield-check" size="sm" />
+                Official sources checked
+              </span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="guide-section container">
+        {toc.length > 0 && (
+          <details class="guide-toc" open>
+            <summary>
+              <span class="toc-title-wrap">
+                <Icon name="list" size="sm" />
+                In this guide
+              </span>
+            </summary>
+            <nav aria-label="Table of contents">
+              {toc.map((item) => (
+                <a href={`#${item.id}`}>{item.label}</a>
+              ))}
+            </nav>
+          </details>
+        )}
+
+        <article class="article-content guide-content">
+          <slot />
+        </article>
+      </section>
+    </>
+  )}
+</BaseLayout>

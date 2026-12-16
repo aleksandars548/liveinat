@@ -35,7 +35,7 @@ const errors = [];
 const warnings = [];
 
 // 1. JS syntax checks
-for (const jsFile of ['assets/js/partners.js', 'assets/js/articles.20260902-2041.js', 'assets/js/main.20260902-2041.js', 'assets/js/design.js']) {
+for (const jsFile of ['assets/js/partners.js', 'assets/js/articles.20260902-2041.js', 'assets/js/main.20260902-2041.js', 'assets/js/design.js', 'assets/js/utilities.js']) {
   try {
     execFileSync(process.execPath, ['--check', path.join(root, jsFile)], { stdio: 'pipe' });
   } catch (e) {
@@ -141,6 +141,12 @@ for (const p of pages) {
   const adsenseHead = [...headHtml.matchAll(/<script\s+async\s+src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-3315778921859949"[\s\r\n]+crossorigin="anonymous"><\/script>/g)].length;
   if (adsenseHead !== 1 || adsenseAll !== 1) {
     errors.push(`${rel}: expected exact AdSense script once in <head> (head=${adsenseHead}, total=${adsenseAll})`);
+  }
+
+  // Zero OS emojis / raw UI glyphs check
+  const emojiMatches = raw.match(/(?:[\u{1F1E6}-\u{1F1FF}]{2}|[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B50}\u{2B55}\u{FE0F}])/gu);
+  if (emojiMatches) {
+    errors.push(`${rel}: contains forbidden OS emoji/symbol (${[...new Set(emojiMatches)].join(' ')})`);
   }
 
   // External images check

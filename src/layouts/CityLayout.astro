@@ -1,0 +1,28 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { CITY_IMAGES } from '../data/site';
+
+export interface Props {
+  slug: 'vienna' | 'graz' | 'salzburg' | 'innsbruck' | 'linz';
+  title: string;
+  description: string;
+  canonical: string;
+  jsonLd?: Array<string | Record<string, unknown>>;
+  rawMainHtml: string;
+}
+
+const { slug, title, description, canonical, jsonLd = [], rawMainHtml } = Astro.props;
+const cityImg = CITY_IMAGES[slug];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogType="website"
+  bodyClass="city-v3"
+  preloadImage={cityImg?.src}
+  jsonLd={jsonLd}
+>
+  <Fragment set:html={rawMainHtml} />
+  <slot />
+</BaseLayout>

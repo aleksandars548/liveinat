@@ -1,0 +1,46 @@
+---
+import { getEntry } from 'astro:content';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+
+const record = await getEntry('pages', 'salary-calculator-austria');
+if (!record) {
+  throw new Error('Missing salary-calculator-austria content entry');
+}
+const entry = record.data;
+---
+<ToolLayout
+  title={entry.title}
+  description={entry.description}
+  canonical={entry.canonical}
+  bodyClass={entry.bodyClass}
+  mainClass={entry.mainClass}
+  articleSlug={entry.articleSlug || 'salary-calculator-austria'}
+  includeUtilities={entry.includeUtilities}
+  jsonLd={entry.jsonLd}
+>
+  <Fragment set:html={entry.rawMainHtml} />
+
+  <section class="section section-soft" aria-label="Popular Austrian salary breakdowns">
+    <div class="container">
+      <div class="band-header">
+        <div>
+          <p class="section-kicker">Instant 2026 &amp; 2027 Net Breakdowns</p>
+          <h2>Explore exact gross-to-net salary tables</h2>
+        </div>
+        <a class="text-link" href="/salaries.html">View all 25 salary brackets &rarr;</a>
+      </div>
+      <div class="city-links-bar">
+        <a href="/salaries/35000-euro-salary-austria.html">€35,000 Gross</a>
+        <a href="/salaries/40000-euro-salary-austria.html">€40,000 Gross</a>
+        <a href="/salaries/45000-euro-salary-austria.html">€45,000 Gross</a>
+        <a href="/salaries/50000-euro-salary-austria.html">€50,000 Gross</a>
+        <a href="/salaries/55000-euro-salary-austria.html">€55,000 Gross</a>
+        <a href="/salaries/60000-euro-salary-austria.html">€60,000 Gross</a>
+        <a href="/salaries/70000-euro-salary-austria.html">€70,000 Gross</a>
+        <a href="/salaries/80000-euro-salary-austria.html">€80,000 Gross</a>
+        <a href="/salaries/100000-euro-salary-austria.html">€100,000 Gross</a>
+        <a href="/salaries/120000-euro-salary-austria.html">€120,000 Gross</a>
+      </div>
+    </div>
+  </section>
+</ToolLayout>

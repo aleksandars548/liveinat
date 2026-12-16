@@ -1,0 +1,17 @@
+{
+  "slug": "contact",
+  "title": "Contact Us: Corrections & Feedback | LiveInAustria",
+  "description": "Contact LiveInAustria by email for guide corrections, official source updates, newcomer feedback, or thoughtful partnership inquiries.",
+  "canonical": "https://liveinaustria.com/contact.html",
+  "robots": "index,follow,max-image-preview:large",
+  "ogType": "website",
+  "bodyClass": "",
+  "mainClass": "",
+  "articleSlug": "",
+  "includeUtilities": false,
+  "jsonLd": [
+    "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://liveinaustria.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Contact\",\"item\":\"https://liveinaustria.com/contact.html\"}]}"
+  ],
+  "inlineScripts": [],
+  "rawMainHtml": "<nav class=\"breadcrumbs container\" aria-label=\"Breadcrumb\"><ol><li><a href=\"/\">Home</a></li><li>Contact</li></ol></nav>\r\n    <header class=\"page-header\"><div class=\"container\"><p class=\"eyebrow\">Contact</p><h1>Contact</h1><p class=\"lead\">Send corrections, feedback or thoughtful partnership questions.</p></div></header>\r\n    <section class=\"section\"><div class=\"container grid grid-2\"><div class=\"card\"><h2>Email</h2><p><a href=\"mailto:hello@liveinaustria.com\">hello@liveinaustria.com</a></p><p>For article corrections, include the page URL and the official source you are referencing.</p></div><form class=\"card form-grid\" action=\"mailto:hello@liveinaustria.com\" method=\"post\" enctype=\"text/plain\"><div class=\"field\"><label for=\"contact-name\">Name</label><input id=\"contact-name\" name=\"name\" autocomplete=\"name\" required></div><div class=\"field\"><label for=\"contact-email\">Email</label><input id=\"contact-email\" name=\"email\" type=\"email\" autocomplete=\"email\" required></div><div class=\"field\"><label for=\"contact-topic\">Topic</label><input id=\"contact-topic\" name=\"topic\" required></div><div class=\"field\"><label for=\"contact-message\">Message</label><textarea id=\"contact-message\" name=\"message\" required></textarea></div><button class=\"button\" type=\"submit\">Open Email App</button><p class=\"form-message\">This form opens your email app using a mailto fallback.</p></form></div></section>"
+}

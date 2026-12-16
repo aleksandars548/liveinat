@@ -1,0 +1,38 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  bodyClass?: string;
+  mainClass?: string;
+  articleSlug?: string;
+  includeUtilities?: boolean;
+  jsonLd?: Array<string | Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  bodyClass = '',
+  mainClass = '',
+  articleSlug,
+  includeUtilities = false,
+  jsonLd = []
+} = Astro.props;
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogType="website"
+  bodyClass={bodyClass}
+  mainClass={mainClass}
+  articleSlug={articleSlug}
+  includeUtilities={includeUtilities}
+  jsonLd={jsonLd}
+>
+  <slot />
+</BaseLayout>

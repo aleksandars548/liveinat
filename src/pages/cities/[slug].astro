@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import CityLayout from '../../layouts/CityLayout.astro';
+import { VIENNA_DISTRICTS } from '../../data/viennaDistricts';
+
+export async function getStaticPaths() {
+  const cities = await getCollection('cities');
+  return cities.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry: entry.data }
+  }));
+}
+
+const { entry } = Astro.props;
+const slug = entry.slug as 'vienna' | 'graz' | 'salzburg' | 'innsbruck' | 'linz';
+---
+<CityLayout
+  slug={slug}
+  title={entry.title}
+  description={entry.description}
+  canonical={entry.canonical}
+  jsonLd={entry.jsonLd}
+  rawMainHtml={entry.rawMainHtml}
+>
+  {slug === 'vienna' && (
+    <section class="section section-soft" aria-label="All 23 Vienna District Guides">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <p class="section-kicker">Neighborhood Guides · 1010–1230</p>
+            <h2>Explore all 23 Vienna districts</h2>
+          </div>
+          <a class="text-link" href="/cities/vienna-districts.html">Compare all 23 Bezirke &rarr;</a>
+        </div>
+        <div class="city-links-bar">
+          {VIENNA_DISTRICTS.map((d) => (
+            <a href={`/cities/vienna/${d.slug}.html`}>{d.postcode} {d.name}</a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</CityLayout>

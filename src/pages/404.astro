@@ -1,0 +1,21 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const record = await getEntry('pages', '404');
+if (!record) {
+  throw new Error('Missing 404 content entry');
+}
+const entry = record.data;
+---
+<BaseLayout
+  title={entry.title}
+  description={entry.description}
+  canonical={entry.canonical || 'https://liveinaustria.com/404.html'}
+  robots="noindex,follow"
+  bodyClass={entry.bodyClass}
+  mainClass={entry.mainClass}
+  jsonLd={entry.jsonLd}
+>
+  <Fragment set:html={entry.rawMainHtml} />
+</BaseLayout>

@@ -1111,7 +1111,7 @@ textarea {
 .home-hero-photo {
   position: absolute;
   inset: 0 0 0 39%;
-  background-image: url('../img/home/vienna-hero.jpg');
+  background-image: url('../../images/hero-vienna.webp');
   background-repeat: no-repeat;
   background-position: center right;
   background-size: cover;

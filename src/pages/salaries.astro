@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { SALARY_BRACKETS, calculateAustrianSalaryExact, fmtEur } from '../data/salaryEngine';
+
+const rows = SALARY_BRACKETS.map((b) => {
+  const c26 = calculateAustrianSalaryExact(b.annualGross / 14, '2026', 'standard');
+  const c27 = calculateAustrianSalaryExact(b.annualGross / 14, '2027', 'standard');
+  return { ...b, c26, c27 };
+});
+
+const canonical = 'https://liveinaustria.com/salaries.html';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Austria Net Salary Tables (2026 & 2027): €28,000 to €120,000',
+    description: 'Complete 2026 and 2027 Austria gross-to-net salary reference across 25 annual brackets including 13th and 14th bonus payments, social security, and income tax.',
+    url: canonical
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://liveinaustria.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Salary Calculator', item: 'https://liveinaustria.com/articles/salary-calculator-austria.html' },
+      { '@type': 'ListItem', position: 3, name: 'Net Salary Breakdowns', item: canonical }
+    ]
+  }
+];
+---
+<BaseLayout
+  title="Austria Net Salary Tables 2026 & 2027 (€28k–€120k) | LiveInAustria"
+  description="Compare exact 2026 & 2027 net monthly pay, 13th & 14th bonuses, social security, and tax across 25 Austrian gross salary brackets from €28,000 to €120,000."
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumbs container" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="/articles/salary-calculator-austria.html">Salary Calculator</a></li>
+      <li>Net Salary Tables</li>
+    </ol>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <p class="eyebrow">2026 &amp; 2027 BMF &amp; ÖGK Payroll Reference</p>
+      <h1>Austria Gross-to-Net Salary Tables (€28,000–€120,000)</h1>
+      <p class="lead">Instant 14-salary take-home breakdowns for standard Austrian employees. Click any annual gross bracket to view monthly deductions, 13th/14th holiday &amp; Christmas bonuses, 2026 vs 2027 tax changes, and Vienna affordability.</p>
+      <div class="verified-row">
+        <span><Icon name="shield-check" size="sm" />2026 &amp; 2027 BMF tax brackets</span>
+        <span><Icon name="check" size="sm" />Includes 13th &amp; 14th Sonderzahlungen</span>
+        <span><Icon name="calculator" size="sm" /><a href="/articles/salary-calculator-austria.html" style="color:inherit;text-decoration:underline;">Open custom salary calculator</a></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Annual Gross (14×)</th>
+              <th>Monthly Gross</th>
+              <th>Regular Net (12×, 2026)</th>
+              <th>13th / 14th Net (each)</th>
+              <th>Annual Net (2026)</th>
+              <th>Annual Net (2027 est.)</th>
+              <th>Effective Deduction</th>
+              <th>Full Breakdown</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <td><strong>{fmtEur(r.annualGross)}</strong></td>
+                <td>{fmtEur(r.c26.monthlyGross)}</td>
+                <td><strong>{fmtEur(r.c26.regularMonthlyNet)}</strong></td>
+                <td>{fmtEur(r.c26.szSingleNet)}</td>
+                <td>{fmtEur(r.c26.annualNet)}</td>
+                <td>{fmtEur(r.c27.annualNet)}</td>
+                <td>{r.c26.effectiveDeductionPct.toFixed(1)}%</td>
+                <td><a href={`/salaries/${r.slug}.html`}>View {fmtEur(r.annualGross)} &rarr;</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,303 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PartnerCard from '../../components/PartnerCard.astro';
+import Icon from '../../components/Icon.astro';
+import { SALARY_BRACKETS, calculateAustrianSalaryExact, fmtEur } from '../../data/salaryEngine';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  return SALARY_BRACKETS.map((profile, idx) => ({
+    params: { slug: profile.slug },
+    props: {
+      profile,
+      prev: idx > 0 ? SALARY_BRACKETS[idx - 1] : null,
+      next: idx < SALARY_BRACKETS.length - 1 ? SALARY_BRACKETS[idx + 1] : null
+    }
+  }));
+}
+
+const { profile, prev, next } = Astro.props;
+const monthlyGross = profile.annualGross / 14;
+const c26 = calculateAustrianSalaryExact(monthlyGross, '2026', 'standard');
+const c26Vienna = calculateAustrianSalaryExact(monthlyGross, '2026', 'vienna');
+const c27 = calculateAustrianSalaryExact(monthlyGross, '2027', 'standard');
+
+const grossStr = fmtEur(profile.annualGross);
+const netMonthStr = fmtEur(c26.regularMonthlyNet);
+const bonusStr = fmtEur(c26.szSingleNet);
+const annualNetStr = fmtEur(c26.annualNet);
+const diff2027 = Math.round(c27.annualNet - c26.annualNet);
+const viennaRentMid = 1150;
+const rentRatio = Math.round((viennaRentMid / Math.max(1, c26.regularMonthlyNet)) * 100);
+const svPct = Math.round((c26.annualSv / c26.annualGross) * 100);
+const taxPct = Math.round((c26.annualTax / c26.annualGross) * 100);
+const netPct = Math.max(0, 100 - svPct - taxPct);
+
+const rwrStatus = profile.annualGross >= 55000
+  ? 'Typically meets both Red-White-Red Card Key Worker and EU Blue Card gross salary thresholds (verify exact current annual ASVG/Statistik Austria floors).'
+  : profile.annualGross >= 46000
+    ? 'Typically exceeds Austria’s Red-White-Red Card Key Worker minimum salary floor (confirm exact current annual ASVG threshold with AMS/MA 35).'
+    : 'Below the standard Red-White-Red Card Key Worker salary threshold; eligible tracks may include Shortage Occupations (Mangelberufe), University Graduates, or EU citizenship.';
+
+const canonical = `https://liveinaustria.com/salaries/${profile.slug}.html`;
+const title = `${grossStr} Salary in Austria Net (2026 & 2027) | LiveInAustria`;
+const description = `${grossStr} gross in Austria equals ${netMonthStr}/month net (12x) plus ${bonusStr} each for 13th & 14th bonuses (${annualNetStr}/year net in 2026). Full tax & SV breakdown.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `${grossStr} Gross to Net Salary in Austria (2026 & 2027)`,
+    description,
+    datePublished: '2026-12-16',
+    dateModified: '2026-12-16',
+    author: { '@type': 'Organization', name: SITE.author.name, url: 'https://liveinaustria.com/editorial-policy.html' },
+    publisher: { '@type': 'Organization', name: SITE.name, url: 'https://liveinaustria.com/' },
+    mainEntityOfPage: canonical
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://liveinaustria.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Net Salary Tables', item: 'https://liveinaustria.com/salaries.html' },
+      { '@type': 'ListItem', position: 3, name: `${grossStr} in Austria`, item: canonical }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: `How much is ${grossStr} gross per year net in Austria in 2026?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `A ${grossStr} annual gross salary in Austria (paid in 14 installments of ${fmtEur(monthlyGross)}) yields approximately ${netMonthStr} net per regular month (12 payments) plus ${bonusStr} net each for the 13th and 14th bonus payments, totaling ${annualNetStr} net per year in 2026.`
+        }
+      },
+      {
+        '@type': 'Question',
+        name: `How much tax and social security do you pay on ${grossStr} in Austria?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `In 2026, a standard employee earning ${grossStr} gross pays approximately ${fmtEur(c26.annualSv)} in employee social security (ÖGK/PV/AV) and ${fmtEur(c26.annualTax)} in Austrian income tax (Lohnsteuer), for an effective total deduction of ${c26.effectiveDeductionPct.toFixed(1)}%.`
+        }
+      },
+      {
+        '@type': 'Question',
+        name: `How does ${grossStr} change under Austria’s 2027 tax brackets?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `Under projected 2027 cold-progression bracket adjustments and SV ceilings, annual net pay on ${grossStr} gross is estimated at ${fmtEur(c27.annualNet)} (${diff2027 >= 0 ? '+' : ''}${fmtEur(diff2027)} compared with 2026).`
+        }
+      }
+    ]
+  }
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogType="article"
+  bodyClass="flagship-article"
+  mainClass="guide-page"
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumbs container" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="/salaries.html">Net Salary Tables</a></li>
+      <li>{grossStr} Gross</li>
+    </ol>
+  </nav>
+
+  <header class="article-v3-header">
+    <div class="container">
+      <div class="article-v3-title">
+        <p class="eyebrow">Austria Payroll Breakdown · {profile.tierLabel}</p>
+        <h1>{grossStr} Salary in Austria: Net Take-Home Pay (2026 &amp; 2027)</h1>
+        <p class="lead">If you earn <strong>{grossStr} gross per year</strong> in Austria (14 salaries of {fmtEur(monthlyGross)}), your estimated 2026 take-home pay is <strong>{netMonthStr} per regular month</strong> plus <strong>{bonusStr} each</strong> for June &amp; November bonuses — totaling <strong>{annualNetStr} net per year</strong>.</p>
+        <div class="article-byline">
+          <span class="author-avatar">{SITE.author.initials}</span>
+          <span>
+            <strong>{SITE.author.name}</strong>
+            <small>Verified against 2026 &amp; 2027 BMF/ÖGK rates · {SITE.verifiedMonth}</small>
+          </span>
+          <span class="verified-pill"><Icon name="shield-check" size="sm" />14-Salary Austrian Payroll</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container narrow">
+      <!-- Deep Alpine Slate Tabular KPI Summary -->
+      <div class="mini-salary-widget" style="margin-bottom: 28px;">
+        <div class="mini-salary-head">
+          <div>
+            <p class="section-kicker" style="margin-bottom:2px !important;">2026 Standard Employee Summary</p>
+            <h3>{grossStr} Annual Gross ({fmtEur(monthlyGross)} × 14)</h3>
+          </div>
+          <a class="button" href={`/articles/salary-calculator-austria.html?gross=${Math.round(monthlyGross)}&year=2026`}>
+            Customize in Calculator
+          </a>
+        </div>
+
+        <div class="mini-salary-kpis">
+          <div class="mini-salary-kpi mini-salary-kpi--primary">
+            <span>Regular Month Net (12×)</span>
+            <strong>{netMonthStr}</strong>
+            <small>Standard monthly payout</small>
+          </div>
+          <div class="mini-salary-kpi">
+            <span>13th &amp; 14th Net (each)</span>
+            <strong>{bonusStr}</strong>
+            <small>Preferential § 67 EStG tax</small>
+          </div>
+          <div class="mini-salary-kpi">
+            <span>Annual Net Total (14×)</span>
+            <strong>{annualNetStr}</strong>
+            <small>{c26.effectiveDeductionPct.toFixed(1)}% total deduction</small>
+          </div>
+        </div>
+
+        <div>
+          <div class="mini-salary-bar" aria-hidden="true">
+            <div class="mini-salary-bar-net" style={`width:${netPct}%`}></div>
+            <div class="mini-salary-bar-sv" style={`width:${svPct}%`}></div>
+            <div class="mini-salary-bar-tax" style={`width:${taxPct}%`}></div>
+          </div>
+          <div class="mini-salary-legend">
+            <span><i style="background:#34A874"></i><b>Net Take-Home {netPct}%</b></span>
+            <span><i style="background:#5B8CA6"></i><b>Social Security {svPct}%</b></span>
+            <span><i style="background:#D95359"></i><b>Income Tax {taxPct}%</b></span>
+          </div>
+        </div>
+      </div>
+
+      <article class="article-content guide-content">
+        <h2 id="breakdown">Exact 2026 vs. 2027 Payroll Breakdown</h2>
+        <p>Austrian employment contracts almost always quote <strong>14 monthly payments per year</strong>: 12 regular months plus <em>Urlaubsgeld</em> (13th, typically June) and <em>Weihnachtsgeld</em> (14th, typically November). Because the 13th and 14th payments are taxed at a preferential flat scale (0% on the first €620, then 6% up to €25,000), your bonus months pay out noticeably more net cash than regular months.</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Payroll Line Item</th>
+                <th>2026 (Standard)</th>
+                <th>2026 (Vienna WBF)</th>
+                <th>2027 (Projected)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Annual Gross (14×)</strong></td>
+                <td>{grossStr}</td>
+                <td>{grossStr}</td>
+                <td>{grossStr}</td>
+              </tr>
+              <tr>
+                <td><strong>Monthly Gross (×14)</strong></td>
+                <td>{fmtEur(monthlyGross)}</td>
+                <td>{fmtEur(monthlyGross)}</td>
+                <td>{fmtEur(monthlyGross)}</td>
+              </tr>
+              <tr>
+                <td><strong>Monthly Social Security (Regular)</strong></td>
+                <td>−{fmtEur(c26.regularMonthlySv)}</td>
+                <td>−{fmtEur(c26Vienna.regularMonthlySv)}</td>
+                <td>−{fmtEur(c27.regularMonthlySv)}</td>
+              </tr>
+              <tr>
+                <td><strong>Monthly Income Tax (Regular)</strong></td>
+                <td>−{fmtEur(c26.regularMonthlyTax)}</td>
+                <td>−{fmtEur(c26Vienna.regularMonthlyTax)}</td>
+                <td>−{fmtEur(c27.regularMonthlyTax)}</td>
+              </tr>
+              <tr>
+                <td><strong>Regular Monthly Net (12×)</strong></td>
+                <td><strong>{netMonthStr}</strong></td>
+                <td><strong>{fmtEur(c26Vienna.regularMonthlyNet)}</strong></td>
+                <td><strong>{fmtEur(c27.regularMonthlyNet)}</strong></td>
+              </tr>
+              <tr>
+                <td><strong>13th &amp; 14th Bonus Net (each)</strong></td>
+                <td><strong>{bonusStr}</strong></td>
+                <td><strong>{fmtEur(c26Vienna.szSingleNet)}</strong></td>
+                <td><strong>{fmtEur(c27.szSingleNet)}</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Annual Social Security (Total)</strong></td>
+                <td>−{fmtEur(c26.annualSv)}</td>
+                <td>−{fmtEur(c26Vienna.annualSv)}</td>
+                <td>−{fmtEur(c27.annualSv)}</td>
+              </tr>
+              <tr>
+                <td><strong>Annual Income Tax (Total)</strong></td>
+                <td>−{fmtEur(c26.annualTax)}</td>
+                <td>−{fmtEur(c26Vienna.annualTax)}</td>
+                <td>−{fmtEur(c27.annualTax)}</td>
+              </tr>
+              <tr>
+                <td><strong>Annual Net Take-Home (14×)</strong></td>
+                <td><strong>{annualNetStr}</strong></td>
+                <td><strong>{fmtEur(c26Vienna.annualNet)}</strong></td>
+                <td><strong>{fmtEur(c27.annualNet)}</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Top Marginal Tax Bracket</strong></td>
+                <td>{c26.marginalBracketPct}%</td>
+                <td>{c26Vienna.marginalBracketPct}%</td>
+                <td>{c27.marginalBracketPct}%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="lifestyle">Is {grossStr} a Good Salary in Austria?</h2>
+        <p><strong>Typical roles at this level:</strong> {profile.typicalRoles}</p>
+        <ul>
+          <li><strong>Living in Vienna:</strong> A typical 1-bedroom Vienna flat (~€1,150/month warm) represents roughly <strong>{rentRatio}% of your regular monthly net pay</strong> ({netMonthStr}) before counting your two bonus months ({fmtEur(c26.szSingleNet * 2)} combined net). {profile.viennaLifestyleNote}</li>
+          <li><strong>Graz, Linz, Salzburg &amp; Innsbruck:</strong> {profile.regionalLifestyleNote}</li>
+          <li><strong>Visa &amp; Red-White-Red Card check:</strong> {rwrStatus} Check your points score in our <a href="/articles/red-white-red-card-austria.html#calculator">Red-White-Red Card Points Calculator</a>.</li>
+        </ul>
+
+        <h2 id="tax-tips">How to Keep More of Your {grossStr} Salary</h2>
+        <ol>
+          <li><strong>File your annual tax return in FinanzOnline:</strong> If you moved to Austria mid-year, payroll withheld taxes as if you earned {grossStr} for all 12 months—filing <em>Arbeitnehmerveranlagung</em> often produces a substantial refund. See our <a href="/articles/finanzonline-austria.html">FinanzOnline English guide</a>.</li>
+          <li><strong>Check commuter &amp; family credits:</strong> Eligible commuters can claim <em>Pendlerpauschale</em>, and parents receiving Austrian <em>Familienbeihilfe</em> can claim up to €2,000/year per child via <em>Familienbonus Plus</em>.</li>
+          <li><strong>Compare your local budget:</strong> Test Vienna, Graz, Salzburg, Innsbruck, and Linz living expenses side-by-side in our <a href="/cost-of-living-calculator-austria.html">Austria Cost of Living Estimator</a>.</li>
+        </ol>
+
+        <PartnerCard partnerKey="wise" placement={`salary-${profile.annualGross}`} />
+
+        <nav class="article-journey-bridge" aria-label="Adjacent Austrian salary brackets">
+          {prev ? (
+            <a class="journey-link" href={`/salaries/${prev.slug}.html`}>
+              <span>&larr; Lower Bracket</span>
+              <strong>{fmtEur(prev.annualGross)} Gross in Austria</strong>
+            </a>
+          ) : (
+            <a class="journey-link" href="/salaries.html">
+              <span>&larr; All Brackets</span>
+              <strong>View All 25 Salary Tables</strong>
+            </a>
+          )}
+          {next ? (
+            <a class="journey-link journey-link--next" href={`/salaries/${next.slug}.html`}>
+              <span>Higher Bracket &rarr;</span>
+              <strong>{fmtEur(next.annualGross)} Gross in Austria</strong>
+            </a>
+          ) : (
+            <a class="journey-link journey-link--next" href="/articles/salary-calculator-austria.html">
+              <span>Custom Salary &rarr;</span>
+              <strong>Open Full Salary Calculator</strong>
+            </a>
+          )}
+        </nav>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

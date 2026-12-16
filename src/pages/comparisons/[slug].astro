@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const comparisons = await getCollection('comparisons');
+  return comparisons.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry: entry.data }
+  }));
+}
+
+const { entry } = Astro.props;
+---
+<BaseLayout
+  title={entry.title}
+  description={entry.description}
+  canonical={entry.canonical}
+  robots={entry.robots}
+  ogType={entry.ogType || 'article'}
+  bodyClass={entry.bodyClass}
+  mainClass={entry.mainClass}
+  articleSlug={entry.articleSlug}
+  includeUtilities={entry.includeUtilities}
+  jsonLd={entry.jsonLd}
+>
+  <Fragment set:html={entry.rawMainHtml} />
+</BaseLayout>

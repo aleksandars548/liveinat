@@ -57,6 +57,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: 'Living in Austria hub', href: '/living-in-austria.html' },
       { label: 'Renting & housing rights', href: '/articles/renting-in-austria.html' },
+      { label: 'Household insurance (Haushaltsversicherung)', href: '/comparisons/household-insurance-austria.html' },
       { label: 'Finding an apartment in Vienna', href: '/articles/apartment-vienna.html' },
       { label: 'Vienna city guide', href: '/cities/vienna.html' },
       { label: 'All 23 Vienna districts (1010–1230)', href: '/cities/vienna-districts.html' },

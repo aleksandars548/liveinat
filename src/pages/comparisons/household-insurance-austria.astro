@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AtAGlance from '../../components/AtAGlance.astro';
+import PartnerCard from '../../components/PartnerCard.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../data/site';
+
+const canonical = 'https://liveinaustria.com/comparisons/household-insurance-austria.html';
+const title = 'Household Insurance Austria (Haushaltsversicherung) 2026 | LiveInAustria';
+const description = 'Compare Austrian Haushaltsversicherung & Privathaftpflicht (personal liability) for expats: typical €6–€15/mo costs, lease rules, English options & cancellation traps.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Household & Personal Liability Insurance in Austria (Haushaltsversicherung): 2026 Expat Comparison',
+    description,
+    datePublished: '2026-12-16',
+    dateModified: '2026-12-16',
+    author: { '@type': 'Organization', name: SITE.author.name, url: 'https://liveinaustria.com/editorial-policy.html' },
+    publisher: { '@type': 'Organization', name: SITE.name, url: 'https://liveinaustria.com/' },
+    mainEntityOfPage: canonical
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://liveinaustria.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Renting in Austria', item: 'https://liveinaustria.com/articles/renting-in-austria.html' },
+      { '@type': 'ListItem', position: 3, name: 'Household Insurance (Haushaltsversicherung)', item: canonical }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Is Haushaltsversicherung legally mandatory in Austria?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Haushaltsversicherung is not required by Austrian federal statute, but the vast majority of private rental contracts (Mietverträge) contractually require tenants to hold active household and water-damage coverage before key handover.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'How much does Haushaltsversicherung cost in Austria in 2026?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'For a standard 45–65 m² apartment in Vienna, Graz, or Linz, basic Austrian household insurance including personal liability (Privathaftpflicht) typically costs €6 to €15 per month (€75–€180/year), depending on floor area, district, deductible, and add-ons like glass or bicycle theft.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'Does Austrian household insurance include personal liability (Privathaftpflicht)?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes—unlike Germany where personal liability (Privathaftpflichtversicherung) is usually sold separately, Austrian Haushaltsversicherung policies almost always bundle worldwide private personal liability covering accidental damage you cause to third parties, rented flats, or while cycling/skiing.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'Watch out for 10-year contracts (Dauerrabatt) in Austria?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Traditional Austrian insurers frequently offer a 10-year commitment discount (Dauerrabatt). Under Austrian insurance law (VersVG), consumers can still cancel after 3 years, but cancelling early can trigger a clawback of the multi-year discount. Always check whether the policy is 1-year rolling before signing.'
+        }
+      }
+    ]
+  }
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogType="article"
+  bodyClass="flagship-article"
+  mainClass="guide-page"
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumbs container" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="/articles/renting-in-austria.html">Renting &amp; Housing</a></li>
+      <li>Household Insurance (Haushaltsversicherung)</li>
+    </ol>
+  </nav>
+
+  <header class="article-v3-header">
+    <div class="container">
+      <div class="article-v3-title">
+        <p class="eyebrow">Independent Comparison · Housing &amp; Insurance</p>
+        <h1>Household Insurance in Austria (Haushaltsversicherung): 2026 Expat Guide</h1>
+        <p class="lead">Almost every Austrian rental lease requires <strong>Haushaltsversicherung</strong> before key handover. Here is what it covers, why Austrian policies bundle personal liability (<em>Privathaftpflicht</em>), typical 2026 costs (€6–€15/month), and the 10-year contract trap to avoid.</p>
+        <div class="article-byline">
+          <span class="author-avatar">{SITE.author.initials}</span>
+          <span>
+            <strong>{SITE.author.name}</strong>
+            <small>Verified {SITE.verifiedMonth} · Independent comparison</small>
+          </span>
+          <span class="verified-pill"><Icon name="shield-check" size="sm" />Includes German &amp; English options</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="wirecutter-bar" style="margin-bottom: 22px;">
+        <span><Icon name="info" size="sm" />We compare public portals and English-friendly providers independently. Some links may earn a commission at zero extra cost to you.</span>
+        <a href="/affiliate-disclosure.html">Affiliate disclosure</a>
+      </div>
+
+      <AtAGlance
+        title="Austrian Haushaltsversicherung — At a Glance"
+        items={[
+          { label: 'Typical Cost (50 m²)', value: '€6–€15 / month' },
+          { label: 'Required by Lease?', value: 'Usually yes (Mietvertrag)' },
+          { label: 'Includes Liability?', value: 'Yes (Privathaftpflicht bundled)' },
+          { label: 'Key Contract Trap', value: 'Avoid 10-yr Dauerrabatt lock-ins' }
+        ]}
+      />
+
+      <article class="article-content guide-content">
+        <h2 id="compare">2026 Austrian Household Insurance Options Compared</h2>
+        <p>In Austria, household insurance protects two things at once: your personal belongings inside the flat (fire, tap-water burst, storm, burglary) <strong>and</strong> your personal liability (<em>Privathaftpflichtversicherung</em>) if you accidentally flood a neighbor’s ceiling, break a landlord’s ceramic stove, or injure someone while cycling or skiing.</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Provider / Platform</th>
+                <th>Best For</th>
+                <th>Language</th>
+                <th>Typical Cost (50 m²)</th>
+                <th>Contract Flexibility</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Durchblicker.at</strong></td>
+                <td>Comparing 15+ Austrian insurers side by side</td>
+                <td>German (Chrome Translate works well)</td>
+                <td>from €6–€11 / mo</td>
+                <td>Filterable for 1-year / annual cancellation</td>
+                <td><a href="https://durchblicker.at/haushaltsversicherung" target="_blank" rel="nofollow noopener" data-partner-key="durchblicker_insurance">Compare on Durchblicker &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>Feather Insurance</strong></td>
+                <td>100% English onboarding, claims &amp; digital policy docs</td>
+                <td>English</td>
+                <td>€8–€16 / mo (varies by plan)</td>
+                <td>Flexible digital cancellation</td>
+                <td><a href="https://feather-insurance.com/" target="_blank" rel="nofollow noopener" data-partner-key="feather_insurance">Visit Feather &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>Allianz / Wiener Städtische / UNIQA</strong></td>
+                <td>Traditional Austrian branch &amp; bundle customers</td>
+                <td>German (selected English agents)</td>
+                <td>€10–€20 / mo</td>
+                <td>Watch for 10-year <em>Dauerrabatt</em> clauses</td>
+                <td>Direct via Austrian insurers</td>
+              </tr>
+              <tr>
+                <td><strong>Wüstenrot / Zurich / Donau</strong></td>
+                <td>Competitive online tariffs with strong water/glass cover</td>
+                <td>German</td>
+                <td>€7–€14 / mo</td>
+                <td>Check annual renewal &amp; deductible</td>
+                <td>Via Durchblicker or direct</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="must-check">5 Clauses Every Expat Must Check Before Signing</h2>
+        <ol>
+          <li><strong>Gross Negligence (<em>Grobfahrlässigkeit</em>):</strong> Always include it. Without it, an insurer can refuse to pay if a dishwasher hose bursts while you left the flat or a candle starts a kitchen fire.</li>
+          <li><strong>Underinsurance Waiver (<em>Unterversicherungsverzicht</em>):</strong> Calculates insured value automatically from your apartment’s square meters (<em>Wohnfläche</em>) so the insurer cannot cut payouts claiming you underestimated your furniture’s value.</li>
+          <li><strong>Personal Liability Limit (<em>Privathaftpflicht</em>):</strong> Look for at least <strong>€1,500,000 to €3,000,000</strong> lump-sum coverage (<em>Pauschalversicherungssumme</em>), including rental-property damage (<em>Mietsachschäden</em>).</li>
+          <li><strong>Contract Term &amp; <em>Dauerrabatt</em>:</strong> Austrian brokers love 10-year policies with a 20% “loyalty discount.” If you leave Austria after 2 years, you can legally cancel on moving abroad (<em>Wegfall des Risikos</em> with your <em>Abmeldung</em>), or after 3 years as a consumer—but early cancellation without moving can trigger discount clawbacks. Prefer a 1-year contract if unsure.</li>
+          <li><strong>Glass &amp; Ceran Stove Cover (<em>Glasbruch</em>):</strong> Often an inexpensive add-on that covers cracked induction/glass-ceramic stovetops—one of the most common deposit deductions in Vienna rentals.</li>
+        </ol>
+
+        <h2 id="shared-flat">Living in a Shared Flat (WG) or Furnished Mid-Term Rental?</h2>
+        <p>If you book a furnished mid-term room or studio via <a href="/articles/renting-in-austria.html">verified housing platforms</a> before finding a long-term Austrian lease, check whether the landlord already carries building/contents insurance. Remember that <em>Haushaltsversicherung</em> is completely separate from mandatory <a href="/articles/health-insurance-austria.html">Austrian health insurance (ÖGK/SVS)</a> or arrival medical cover.</p>
+
+        <div class="grid grid-2" style="margin-top: 24px;">
+          <PartnerCard partnerKey="housinganywhere" placement="comparison-household-housing" />
+          <PartnerCard partnerKey="safetywing" placement="comparison-household-insurance" />
+        </div>
+
+        <h2 id="next">Related Housing &amp; Moving Guides</h2>
+        <div class="related-v3">
+          <a href="/articles/renting-in-austria.html"><span>01</span><strong>Renting in Austria</strong><small>Lease types, Kaution &amp; tenant rights</small></a>
+          <a href="/comparisons/electricity-austria.html"><span>02</span><strong>Electricity &amp; Gas</strong><small>Set up power via E-Control</small></a>
+          <a href="/cities/vienna-districts.html"><span>03</span><strong>All 23 Vienna Districts</strong><small>Compare 2026 rents by postcode</small></a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

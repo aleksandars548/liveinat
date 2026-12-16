@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import PartnerCard from '../components/PartnerCard.astro';
 import { CITY_IMAGES } from '../data/site';
 
 export interface Props {
@@ -13,6 +14,7 @@ export interface Props {
 
 const { slug, title, description, canonical, jsonLd = [], rawMainHtml } = Astro.props;
 const cityImg = CITY_IMAGES[slug];
+const cityLabel = slug.charAt(0).toUpperCase() + slug.slice(1);
 ---
 <BaseLayout
   title={title}
@@ -24,5 +26,22 @@ const cityImg = CITY_IMAGES[slug];
   jsonLd={jsonLd}
 >
   <Fragment set:html={rawMainHtml} />
+
+  <section class="section" aria-label={`Recommended relocation services for ${cityLabel}`}>
+    <div class="container">
+      <div class="band-header">
+        <div>
+          <p class="section-kicker">Arrival Essentials · {cityLabel}</p>
+          <h2>Set up housing &amp; arrival cover before you land</h2>
+        </div>
+        <a class="text-link" href="/affiliate-disclosure.html">How we review partners</a>
+      </div>
+      <div class="grid grid-2">
+        <PartnerCard partnerKey="housinganywhere" placement={`city-${slug}-housing`} />
+        <PartnerCard partnerKey="safetywing" placement={`city-${slug}-insurance`} />
+      </div>
+    </div>
+  </section>
+
   <slot />
 </BaseLayout>

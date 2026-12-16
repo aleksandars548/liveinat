@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PartnerCard from '../components/PartnerCard.astro';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
@@ -13,6 +14,13 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
+const toolPartnerMap: Record<string, { primary: string; secondary?: string }> = {
+  'austria-moving-checklist': { primary: 'safetywing', secondary: 'housinganywhere' },
+  'cost-of-living-calculator-austria': { primary: 'housinganywhere', secondary: 'safetywing' },
+  'meldezettel-form-helper': { primary: 'housinganywhere', secondary: 'safetywing_complete' },
+  'austria-letter-generator': { primary: 'housinganywhere' }
+};
+const toolPartners = toolPartnerMap[entry.slug];
 ---
 <BaseLayout
   title={entry.title}
@@ -27,4 +35,17 @@ const { entry } = Astro.props;
   jsonLd={entry.jsonLd}
 >
   <Fragment set:html={entry.rawMainHtml} />
+
+  {toolPartners && (
+    <section class="section" aria-label="Recommended relocation setup partners">
+      <div class="container">
+        <div class={toolPartners.secondary ? 'grid grid-2' : 'narrow'}>
+          <PartnerCard partnerKey={toolPartners.primary} placement={`tool-${entry.slug}-primary`} />
+          {toolPartners.secondary && (
+            <PartnerCard partnerKey={toolPartners.secondary} placement={`tool-${entry.slug}-secondary`} />
+          )}
+        </div>
+      </div>
+    </section>
+  )}
 </BaseLayout>
